@@ -711,7 +711,7 @@
                 </div>
                 <div class="flex items-start gap-3">
                     <span class="w-6 h-6 rounded-full bg-amber-500/15 text-amber-400 text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">4</span>
-                    <p class="text-zinc-300 text-sm leading-snug"><span class="text-white font-medium">Use it on a future order.</span> Message us on WhatsApp with your email and order reference.</p>
+                    <p class="text-zinc-300 text-sm leading-snug"><span class="text-white font-medium">Use it on a future order.</span> Enter your email at checkout, verify with the code we send you, and tap Apply.</p>
                 </div>
                 </div>
             </div>
@@ -744,6 +744,7 @@
                     <p class="text-sm text-zinc-500 mb-1">Order Reference</p>
                     <p class="font-mono text-white text-sm" id="successReference">-</p>
                 </div>
+                <p class="hidden text-green-400 text-sm mb-6" id="successCbUsedA"></p>
                 <button onclick="closeSuccessModal()" class="magnetic-btn bg-white text-black px-8 py-3 rounded-full font-semibold w-full">
                     Continue Shopping
                 </button>
@@ -766,7 +767,7 @@
                         </p>
                         <span class="font-display text-2xl font-bold text-amber-400" id="cashbackEarnedAmount">NGN 0</span>
                     </div>
-                    <p class="text-zinc-500 text-xs leading-relaxed">This has been added to your Timenon wallet. Use it on any future order by contacting us with your email and order reference.</p>
+                    <p class="text-zinc-500 text-xs leading-relaxed">This has been added to your Timenon wallet. Use it at checkout on your next order: enter this email, verify the code we send you, and tap Apply.</p>
                 </div>
 
                 <!-- Order info -->
@@ -779,11 +780,8 @@
                         <span class="text-zinc-500">Order Total</span>
                         <span class="text-white font-semibold" id="successOrderTotal">-</span>
                     </div>
-                    <div class="flex justify-between text-sm">
-                        <span class="text-zinc-500">Wallet Balance</span>
-                        <span class="text-amber-400 font-semibold" id="successWalletBalance">-</span>
-                    </div>
                 </div>
+                <p class="hidden text-green-400 text-xs text-center mb-4" id="successCbUsedB"></p>
 
                 <!-- Saving indicator -->
                 <div class="flex items-center justify-center gap-2 text-zinc-500 text-xs mb-5" id="savingIndicator">
@@ -868,6 +866,13 @@
                         <span class="text-zinc-400">Shipping</span>
                         <span id="shippingDisplay" class="text-zinc-500">Enter address below</span>
                     </div>
+                    <div class="flex justify-between text-sm hidden" id="cashbackUsedLine">
+                        <span class="text-zinc-400 flex items-center gap-1">
+                            <i data-lucide="wallet" class="w-3 h-3"></i>
+                            Cashback applied
+                        </span>
+                        <span id="cashbackUsedAmount" class="text-green-400 font-semibold">-NGN 0</span>
+                    </div>
                     <div class="flex justify-between text-amber-400 text-sm hidden" id="discountLine">
                         <span class="flex items-center gap-1">
                             <i data-lucide="gift" class="w-3 h-3"></i>
@@ -886,6 +891,7 @@
                 <p class="text-xs text-zinc-500 uppercase tracking-wider font-medium">Your Details</p>
                 <input type="text" id="customerName" placeholder="Full Name" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:border-white transition-colors text-sm">
                 <input type="email" id="customerEmail" placeholder="Email Address" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:border-white transition-colors text-sm">
+                <p class="hidden text-amber-400 text-xs -mt-1" id="cbHint">🎁 You have cashback. <a href="#cashbackPanel" onclick="event.preventDefault(); document.getElementById('cashbackPanel').scrollIntoView({behavior:'smooth', block:'center'});" class="underline underline-offset-2 font-semibold">Use it below ↓</a></p>
                 <input type="tel" id="customerPhone" placeholder="Phone Number (e.g. +234...)" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:border-white transition-colors text-sm">
 
                 <!-- Address -->
@@ -963,6 +969,47 @@
                         <i data-lucide="x-circle" class="w-4 h-4 text-red-400 flex-shrink-0"></i>
                         <p class="text-red-400 text-xs font-medium">Invalid referral code. Please check and try again.</p>
                     </div>
+                </div>
+            </div>
+
+            <!-- Cashback wallet: appears when the email entered above has cashback -->
+            <div class="px-6 pb-2 hidden" id="cashbackPanel">
+                <div class="bg-amber-500/5 border border-amber-500/20 rounded-2xl p-4 space-y-3">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="wallet" class="w-4 h-4 text-amber-400"></i>
+                        <p class="text-xs text-amber-400 uppercase tracking-wider font-semibold">Your Cashback</p>
+                    </div>
+
+                    <!-- 1. offer -->
+                    <div id="cbOffer" class="hidden">
+                        <p class="text-white text-sm font-semibold mb-1">You have cashback available 🎁</p>
+                        <p class="text-zinc-500 text-xs leading-relaxed mb-3">Verify your email to see your balance and use it on this order.</p>
+                        <button type="button" id="cbSendBtn" onclick="cbSendCode()" class="w-full bg-amber-500 hover:bg-amber-400 text-black py-2.5 rounded-xl text-sm font-semibold transition-colors">Email me a code</button>
+                    </div>
+
+                    <!-- 2. enter the code -->
+                    <div id="cbCode" class="hidden">
+                        <p class="text-zinc-400 text-xs mb-2">Enter the 6-digit code we emailed you.</p>
+                        <div class="flex gap-2">
+                            <input type="text" id="cbCodeInput" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" class="flex-1 min-w-0 bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-2.5 text-white placeholder-zinc-600 focus:outline-none focus:border-white transition-colors text-sm tracking-[0.3em] text-center" onkeydown="if(event.key==='Enter'){cbVerify();}">
+                            <button type="button" id="cbVerifyBtn" onclick="cbVerify()" class="flex-shrink-0 bg-amber-500 hover:bg-amber-400 text-black px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors">Verify</button>
+                        </div>
+                        <button type="button" onclick="cbSendCode()" class="text-zinc-500 hover:text-white text-xs mt-2 underline underline-offset-2 transition-colors">Resend code</button>
+                    </div>
+
+                    <!-- 3. verified: balance + apply -->
+                    <div id="cbVerified" class="hidden">
+                        <div class="flex items-center justify-between gap-3">
+                            <div>
+                                <p class="text-zinc-500 text-xs uppercase tracking-wider">Available balance</p>
+                                <p class="font-display text-xl font-bold text-amber-400" id="cbBalance">NGN 0</p>
+                            </div>
+                            <button type="button" id="cbApplyBtn" onclick="cbToggleApply()" class="flex-shrink-0 bg-amber-500 hover:bg-amber-400 text-black px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors">Apply</button>
+                        </div>
+                        <p class="text-zinc-500 text-xs leading-relaxed mt-2" id="cbNote"></p>
+                    </div>
+
+                    <p class="hidden text-xs leading-relaxed" id="cbMsg"></p>
                 </div>
             </div>
 
@@ -1787,7 +1834,7 @@
         const PAYSTACK_PUBLIC_KEY = 'pk_live_dddd0bb5c51763facd994b693d6f59066dc32321';
         const CASHBACK_PERCENT = 0.10;
         // Paste your Google Apps Script Web App URL here after deploying it
-        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzZ071MlGnKPxDHEN14hDrt-zZA6_R9YICE9ou5OtnOzH3Cs4LPx0avK3Gr0uIePj3dAA/exec';
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzIsnTmBY0LxPjZn5kunSRCzvak_dsDwuPK33wAtXHOTJJXTlptGp6c1ZSky5SQKykHkQ/exec';
 
         // ---- GOOGLE SHEETS CONFIG ----
         // Step 1: Set your Sheet ID here (copy from your sheet's URL)
@@ -1885,6 +1932,143 @@
         // ════════════════════════════════════════
         let appliedReferralCode = null;
         let cashbackApplied = false;
+
+        // ════════════════════════════════════════
+        // CASHBACK AT CHECKOUT (verified by a code emailed to the customer)
+        // ════════════════════════════════════════
+        const CB_MIN_PAYABLE = 100; // Paystack cannot charge less than this
+        let cb = { email: '', hasBalance: false, codeSent: false, verified: false, token: '', balance: 0, apply: false, busy: false };
+
+        function cbEl(id) { return document.getElementById(id); }
+
+        function cbReset() {
+            cb = { email: '', hasBalance: false, codeSent: false, verified: false, token: '', balance: 0, apply: false, busy: false };
+            const input = cbEl('cbCodeInput'); if (input) input.value = '';
+            cbMsg('');
+            cbRender();
+        }
+
+        async function cbCall(params) {
+            if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.indexOf('YOUR_') === 0) throw new Error('not configured');
+            const ctl = new AbortController();
+            const timer = setTimeout(function () { ctl.abort(); }, 15000);
+            try {
+                const res = await fetch(APPS_SCRIPT_URL + '?' + new URLSearchParams(params).toString(), { signal: ctl.signal });
+                return await res.json();
+            } finally { clearTimeout(timer); }
+        }
+
+        function cbMsg(text, tone) {
+            const el = cbEl('cbMsg'); if (!el) return;
+            if (!text) { el.classList.add('hidden'); el.textContent = ''; return; }
+            el.textContent = text;
+            el.className = 'text-xs leading-relaxed ' + (tone === 'red' ? 'text-red-400' : tone === 'green' ? 'text-green-400' : 'text-zinc-400');
+        }
+
+        function cbErrorText(code) {
+            return ({
+                no_balance:   'No cashback found for this email.',
+                rate_limited: 'Too many codes requested. Please try again in an hour.',
+                bad_email:    'Please enter a valid email address.',
+                wrong_code:   "That code isn't right. Check the email and try again.",
+                expired:      'That code has expired. Tap "Resend code" for a new one.',
+                locked:       'Too many wrong attempts. Please wait 10 minutes and try again.'
+            })[code] || 'Something went wrong. Please try again.';
+        }
+
+        // Called when the email field changes: quietly checks if that email has cashback
+        async function cbOnEmailChange() {
+            const email = cbEl('customerEmail').value.trim().toLowerCase();
+            if (email && email === cb.email && (cb.hasBalance || cb.verified)) return;
+            cbReset();
+            updateCartUI();
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return;
+            cb.email = email;
+            try {
+                const r = await cbCall({ action: 'check', email: email });
+                if (cb.email !== email) return;               // email changed while waiting
+                if (r && r.ok && r.hasBalance) { cb.hasBalance = true; cbRender(); }
+            } catch (e) { /* stay hidden: checkout works exactly as before */ }
+        }
+
+        async function cbSendCode() {
+            if (cb.busy || !cb.email) return;
+            cb.busy = true; cbMsg('Sending code…'); cbRender();
+            try {
+                const r = await cbCall({ action: 'sendCode', email: cb.email });
+                if (r && r.ok) {
+                    cb.codeSent = true;
+                    cbMsg('Code sent to ' + cb.email + '. It expires in 10 minutes. Check your spam folder if you don\'t see it.', 'green');
+                } else {
+                    cbMsg(cbErrorText(r && r.error), 'red');
+                }
+            } catch (e) { cbMsg('Could not reach the server. Please try again.', 'red'); }
+            cb.busy = false; cbRender();
+            if (cb.codeSent && cbEl('cbCodeInput')) cbEl('cbCodeInput').focus();
+        }
+
+        async function cbVerify() {
+            if (cb.busy) return;
+            const code = cbEl('cbCodeInput').value.trim();
+            if (!/^\d{6}$/.test(code)) { cbMsg('Enter the 6-digit code from the email.', 'red'); return; }
+            cb.busy = true; cbMsg('Checking…'); cbRender();
+            try {
+                const r = await cbCall({ action: 'verify', email: cb.email, code: code });
+                if (r && r.ok) {
+                    cb.verified = true; cb.token = r.token; cb.balance = Number(r.balance) || 0; cb.codeSent = false;
+                    cbMsg('');
+                } else {
+                    cbMsg(cbErrorText(r && r.error), 'red');
+                }
+            } catch (e) { cbMsg('Could not reach the server. Please try again.', 'red'); }
+            cb.busy = false; cbRender(); updateCartUI();
+        }
+
+        function cbToggleApply() {
+            if (!cb.verified) return;
+            cb.apply = !cb.apply;
+            updateCartUI();
+        }
+
+        // Most cashback that can go on this order: never more than the balance or the item total,
+        // and the customer must still pay at least CB_MIN_PAYABLE
+        function cbMaxUsable(subtotal) {
+            const ship = (typeof deliveryFee !== 'undefined') ? deliveryFee : 0;
+            return Math.max(0, Math.floor(Math.min(cb.balance, subtotal, subtotal + ship - CB_MIN_PAYABLE)));
+        }
+
+        function getCashbackUsed(subtotal) {
+            return (cb.verified && cb.apply) ? cbMaxUsable(subtotal) : 0;
+        }
+
+        function cbRender() {
+            const panel = cbEl('cashbackPanel'); if (!panel) return;
+            panel.classList.toggle('hidden', !(cb.hasBalance || cb.codeSent || cb.verified));
+            const hint = cbEl('cbHint'); if (hint) hint.classList.toggle('hidden', !(cb.hasBalance && !cb.verified));
+            cbEl('cbOffer').classList.toggle('hidden', !(cb.hasBalance && !cb.codeSent && !cb.verified));
+            cbEl('cbCode').classList.toggle('hidden', !(cb.codeSent && !cb.verified));
+            cbEl('cbVerified').classList.toggle('hidden', !cb.verified);
+            ['cbSendBtn', 'cbVerifyBtn'].forEach(function (id) { const b = cbEl(id); if (b) b.disabled = cb.busy; });
+            if (!cb.verified) return;
+
+            const subtotal = cart.reduce(function (s, i) { return s + i.priceNGN * i.quantity; }, 0);
+            const maxUse   = cbMaxUsable(subtotal);
+            const btn      = cbEl('cbApplyBtn');
+            cbEl('cbBalance').textContent = formatNGN(cb.balance);
+            if (cb.apply) {
+                btn.textContent = 'Remove';
+                btn.className = 'flex-shrink-0 bg-zinc-800 hover:bg-zinc-700 border border-zinc-600 text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors';
+            } else {
+                btn.textContent = maxUse > 0 ? 'Apply ' + formatNGN(maxUse) : 'Apply';
+                btn.className = 'flex-shrink-0 bg-amber-500 hover:bg-amber-400 text-black px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors';
+            }
+            btn.disabled = (!cb.apply && maxUse <= 0);
+            let note = '';
+            if (maxUse <= 0)                 note = 'Add something to your cart to use your cashback.';
+            else if (cb.apply)               note = formatNGN(maxUse) + ' is taken off this order.' + (maxUse < cb.balance ? ' The rest stays in your wallet.' : '');
+            else if (maxUse < cb.balance)    note = 'Up to ' + formatNGN(maxUse) + ' can be used on this order. The rest stays in your wallet.';
+            cbEl('cbNote').textContent = note;
+        }
 
         async function applyReferralCode() {
             const input  = document.getElementById('referralCode');
@@ -2101,19 +2285,30 @@
 
             const subtotal  = cart.reduce((s, i) => s + (i.priceNGN * i.quantity), 0);
             const shipFee   = (typeof deliveryFee !== 'undefined') ? deliveryFee : 0;
-            const grandTotal = subtotal + shipFee;
+            const cashbackUsedNow = getCashbackUsed(subtotal);
+            const grandTotal = subtotal + shipFee - cashbackUsedNow;
 
             subtotalEl.textContent = formatNGN(subtotal);
             totalEl.textContent    = formatNGN(grandTotal);
 
-            // Show cashback indicator
+            // Cashback the customer is spending on this order
+            const usedLine = document.getElementById('cashbackUsedLine');
+            if (cashbackUsedNow > 0) {
+                usedLine.classList.remove('hidden');
+                document.getElementById('cashbackUsedAmount').textContent = '-' + formatNGN(cashbackUsedNow);
+            } else {
+                usedLine.classList.add('hidden');
+            }
+
+            // Show cashback indicator (earned on the part paid in cash)
             if (cashbackApplied) {
                 discLine.classList.remove('hidden');
-                const cashbackAmt = Math.round(subtotal * CASHBACK_PERCENT);
+                const cashbackAmt = Math.round((subtotal - cashbackUsedNow) * CASHBACK_PERCENT);
                 discAmt.textContent = formatNGN(cashbackAmt) + ' earned after purchase';
             } else {
                 discLine.classList.add('hidden');
             }
+            cbRender();
 
             lucide.createIcons();
         }
@@ -2424,11 +2619,20 @@
                 return;
             }
 
+            // Cashback must belong to the email being used to pay
+            if (cb.verified && cb.email !== email.toLowerCase()) {
+                cbReset(); updateCartUI();
+                alert('Your email changed, so your cashback was removed. Verify it again to use it.');
+                return;
+            }
+
             const subtotal     = cart.reduce((s, i) => s + (i.priceNGN * i.quantity), 0);
             const shipFee      = (typeof deliveryFee !== 'undefined' && deliveryFee > 0) ? deliveryFee : 0;
-            const grandTotal   = subtotal + shipFee;
+            const cashbackUsed = getCashbackUsed(subtotal);
+            const grandTotal   = subtotal + shipFee - cashbackUsed;
+            if (grandTotal < CB_MIN_PAYABLE) { alert('Please keep at least NGN ' + CB_MIN_PAYABLE + ' to pay by card.'); return; }
             const totalKobo    = grandTotal * 100;
-            const cashbackAmt  = cashbackApplied ? Math.round(subtotal * CASHBACK_PERCENT) : 0;
+            const cashbackAmt  = cashbackApplied ? Math.round((subtotal - cashbackUsed) * CASHBACK_PERCENT) : 0;
             const reference    = 'TIMENON_' + Date.now() + '_' + Math.floor(Math.random() * 1000000);
             const fullAddr     = `${street}, ${city}, ${state}, ${country}`;
             const orderItems   = cart.map(i => `${i.name} x${i.quantity}`).join(', ');
@@ -2449,6 +2653,7 @@
                             { display_name: 'Order Items',        variable_name: 'order_items',       value: orderItems },
                             { display_name: 'Referral Code Used', variable_name: 'referral_code',     value: appliedReferralCode || 'None' },
                             { display_name: 'Cashback Earned',    variable_name: 'cashback_earned',   value: cashbackApplied ? `NGN ${cashbackAmt.toLocaleString()} (10%)` : 'None' },
+                            { display_name: 'Cashback Used',      variable_name: 'cashback_used',     value: cashbackUsed > 0 ? `NGN ${cashbackUsed.toLocaleString()}` : 'None' },
                             { display_name: 'Delivery Fee',       variable_name: 'delivery_fee',      value: shipFee > 0 ? `NGN ${shipFee.toLocaleString()}` : 'Free' },
                             { display_name: 'Courier',            variable_name: 'courier',           value: courierName },
                         ]
@@ -2460,7 +2665,11 @@
                             customerPhone:   phone,
                             deliveryAddress: fullAddr,
                             orderReference:  response.reference,
-                            orderTotal:      subtotal,
+                            orderTotal:      subtotal - cashbackUsed,
+                            cashbackUsed:    cashbackUsed,
+                            cashbackToken:   cashbackUsed > 0 ? cb.token : '',
+                            deliveryFee:     shipFee,
+                            amountPaid:      grandTotal,
                             cashbackEarned:  cashbackAmt,
                             referralCode:    appliedReferralCode || '',
                             orderItems:      orderItems,
@@ -2486,13 +2695,21 @@
                             document.getElementById('successReference').textContent = response.reference;
                         }
 
+                        // Tell the customer how much cashback they spent
+                        ['successCbUsedA', 'successCbUsedB'].forEach(function (id) {
+                            const el = document.getElementById(id);
+                            if (!el) return;
+                            if (cashbackUsed > 0) { el.textContent = 'You used ' + formatNGN(cashbackUsed) + ' of your cashback on this order.'; el.classList.remove('hidden'); }
+                            else el.classList.add('hidden');
+                        });
+
                         document.getElementById('successModal').classList.add('active');
                         lucide.createIcons();
 
                         // ── Meta Pixel: Purchase Event ──
                         if (typeof fbq !== 'undefined') {
                             fbq('track', 'Purchase', {
-                                value:        subtotal,
+                                value:        subtotal - cashbackUsed,
                                 currency:     'NGN',
                                 content_ids:  cart.map(i => i.id),
                                 content_type: 'product',
@@ -2508,6 +2725,7 @@
 
                         // Reset cart & referral state
                         cart = []; appliedReferralCode = null; cashbackApplied = false;
+                        cbReset();
                         deliveryFee = 0; selectedCourier = null; isFreeDelivery = false;
                         updateShippingDisplay(0, false);
                         document.getElementById('referralCode').value = '';
@@ -2671,7 +2889,7 @@ Submitted via timenon.com Ambassador Form`
         function showCashbackPopup() {
             if (sessionStorage.getItem('cashbackPopupSeen')) return;
             sessionStorage.setItem('cashbackPopupSeen', '1');
-            setTimeout(function () { openPromo('cashbackOverlay'); }, 500);
+            (function show() { if (!promoCanShow()) { setTimeout(show, 3000); return; } openPromo('cashbackOverlay'); })();
         }
 
         function closeCashbackPopup() {
@@ -2684,12 +2902,23 @@ Submitted via timenon.com Ambassador Form`
             if (which === 'join') closeJoinPopup(); else closeCashbackPopup();
         }
 
+        // Never interrupt someone who is choosing a product or checking out
+        function promoCanShow() {
+            const cartOpen = document.getElementById('cartDrawer').classList.contains('open');
+            const modalOpen = ['productModal', 'successModal'].some(function (id) {
+                const el = document.getElementById(id); return el && el.classList.contains('active');
+            });
+            return !cartOpen && !modalOpen;
+        }
+
         function initJoinPopup() {
             if (sessionStorage.getItem('joinPopupDismissed')) return;
-            setTimeout(function () {
+            function tryShow() {
                 if (sessionStorage.getItem('joinPopupDismissed')) return;
+                if (!promoCanShow()) { setTimeout(tryShow, 3000); return; }  // check again shortly
                 openPromo('joinOverlay');
-            }, 8000);
+            }
+            setTimeout(tryShow, 8000);
         }
 
         initJoinPopup();
@@ -2702,6 +2931,17 @@ Submitted via timenon.com Ambassador Form`
                 const clone = card.cloneNode(true);
                 clone.setAttribute('aria-hidden', 'true');
                 track.appendChild(clone);
+            });
+        })();
+
+        // Cashback: look up the email as soon as it is entered; any edit removes verified cashback
+        (function () {
+            const em = document.getElementById('customerEmail');
+            if (!em) return;
+            em.addEventListener('change', cbOnEmailChange);
+            em.addEventListener('input', function () {
+                const v = em.value.trim().toLowerCase();
+                if ((cb.hasBalance || cb.codeSent || cb.verified) && v !== cb.email) { cbReset(); updateCartUI(); }
             });
         })();
 

@@ -261,12 +261,12 @@
                 <div class="bg-amber-500/5 border border-amber-500/15 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                     <div>
                         <p class="text-amber-400 font-semibold text-sm mb-0.5">Ready to use your cashback?</p>
-                        <p class="text-zinc-500 text-xs leading-relaxed">Contact us with your email and order reference and we'll apply your balance to your next order.</p>
+                        <p class="text-zinc-500 text-xs leading-relaxed">Enter this email at checkout, verify the code we send you, and tap Apply. It comes straight off your total. <a href="https://wa.me/2349014067515?text=Hi%20Timenon!%20I%20need%20help%20using%20my%20cashback." target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:text-white transition-colors">Need help? Message us.</a></p>
                     </div>
-                    <a href="https://wa.me/2349014067515?text=Hi%20Timenon!%20I%20want%20to%20redeem%20my%20cashback%20balance." target="_blank"
-                        class="magnetic-btn flex-shrink-0 flex items-center gap-2 bg-[#25D366] text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-[#1ebe5d] transition-colors">
-                        <svg viewBox="0 0 32 32" class="w-4 h-4 fill-white"><path d="M16.002 2C8.27 2 2 8.268 2 15.998c0 2.49.65 4.83 1.786 6.858L2 30l7.338-1.762A13.946 13.946 0 0016.002 30C23.73 30 30 23.73 30 16.002 30 8.27 23.73 2 16.002 2zm6.32 19.896c-.346-.174-2.05-1.01-2.368-1.126-.316-.114-.546-.172-.778.174-.23.346-.894 1.126-1.096 1.358-.2.23-.402.258-.748.086-.346-.174-1.46-.538-2.78-1.714-1.028-.916-1.722-2.046-1.924-2.392-.202-.346-.022-.532.152-.704.156-.156.346-.404.52-.606.172-.202.228-.346.344-.576.114-.232.058-.434-.028-.608-.088-.172-.778-1.876-1.066-2.568-.282-.674-.568-.582-.778-.592l-.664-.012c-.23 0-.604.086-.92.432-.316.346-1.208 1.18-1.208 2.876s1.236 3.336 1.408 3.566c.172.232 2.432 3.712 5.892 5.208.824.356 1.466.568 1.968.728.826.264 1.578.226 2.172.138.662-.1 2.05-.838 2.34-1.648.29-.81.29-1.504.202-1.648-.086-.144-.316-.23-.662-.404z"/></svg>
-                        Redeem on WhatsApp
+                    <a href="index.html#products"
+                        class="magnetic-btn flex-shrink-0 flex items-center gap-2 bg-white text-black px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-zinc-200 transition-colors">
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                        Shop &amp; use it
                     </a>
                 </div>
             </div>
@@ -338,6 +338,7 @@
         // ════════════════════════════════════════
         const SHEET_ID       = '1JySdDWNHp9Ja6S_00EwVU8N1IlvGpf24CQTpbo8wmMw';
         const CASHBACK_URL   = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Cashback%20Ledger`;
+        const REDEMPTIONS_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Cashback%20Redemptions`;
 
         let currentEmail = '';
 
@@ -392,6 +393,23 @@
         // ════════════════════════════════════════
         // LOAD WALLET
         // ════════════════════════════════════════
+        // Earned cashback rows + what has been spent at checkout, for one email
+        async function fetchWalletData(email) {
+            const stamp = '&t=' + Date.now();
+            const [earnedCsv, spentCsv] = await Promise.all([
+                fetch(CASHBACK_URL + stamp).then(r => r.text()),
+                fetch(REDEMPTIONS_URL + stamp).then(r => r.text()).catch(() => '')
+            ]);
+            const mine = r => (r['Customer Email'] || '').toLowerCase().trim() === email;
+            const rows = parseCSV(earnedCsv).filter(mine);
+            let spent = [];
+            try {
+                // the tab only exists after the first checkout redemption; ignore anything that isn't that tab
+                spent = parseCSV(spentCsv).filter(r => ('Amount Used (NGN)' in r) && mine(r));
+            } catch (e) { spent = []; }
+            return { rows, spent };
+        }
+
         async function loadWallet() {
             const email = document.getElementById('emailInput').value.trim().toLowerCase();
             if (!email || !email.includes('@')) {
@@ -406,14 +424,7 @@
             hideError();
 
             try {
-                const res  = await fetch(CASHBACK_URL + '&t=' + Date.now());
-                const csv  = await res.text();
-                const rows = parseCSV(csv);
-
-                // Filter rows for this email (case-insensitive)
-                const myRows = rows.filter(row =>
-                    (row['Customer Email'] || '').toLowerCase().trim() === email
-                );
+                const { rows: myRows, spent } = await fetchWalletData(email);
 
                 if (myRows.length === 0) {
                     showError('No cashback found for this email. Make sure you used a referral code at checkout.');
@@ -424,7 +435,7 @@
 
                 currentEmail = email;
                 sessionStorage.setItem('cbEmail', email);
-                renderWallet(email, myRows);
+                renderWallet(email, myRows, spent);
 
             } catch (err) {
                 console.error(err);
@@ -437,18 +448,22 @@
         // ════════════════════════════════════════
         // RENDER WALLET
         // ════════════════════════════════════════
-        function renderWallet(email, rows) {
+        function renderWallet(email, rows, spent) {
+            spent = spent || [];
             const pending  = rows.filter(r => (r['Status'] || '').toUpperCase() !== 'REDEEMED')
                                  .reduce((s, r) => s + (parseFloat(r['Cashback Earned (NGN)']) || 0), 0);
             const redeemed = rows.filter(r => (r['Status'] || '').toUpperCase() === 'REDEEMED')
                                  .reduce((s, r) => s + (parseFloat(r['Cashback Earned (NGN)']) || 0), 0);
-            const total    = pending + redeemed;
+            // cashback already spent at checkout comes off the available balance
+            const usedAtCheckout = spent.reduce((s, r) => s + (parseFloat(r['Amount Used (NGN)']) || 0), 0);
+            const available      = Math.max(0, pending - usedAtCheckout);
+            const redeemedTotal  = redeemed + usedAtCheckout;
 
             document.getElementById('walletEmail').textContent      = email;
-            document.getElementById('walletBalance').textContent    = formatNGN(pending);
+            document.getElementById('walletBalance').textContent    = formatNGN(available);
             document.getElementById('walletOrderCount').textContent = rows.length;
-            document.getElementById('walletPending').textContent    = formatNGN(pending);
-            document.getElementById('walletRedeemed').textContent   = formatNGN(redeemed);
+            document.getElementById('walletPending').textContent    = formatNGN(available);
+            document.getElementById('walletRedeemed').textContent   = formatNGN(redeemedTotal);
             document.getElementById('lastUpdated').textContent      = new Date().toLocaleTimeString('en-NG');
 
             // Render history table
@@ -461,6 +476,21 @@
             } else {
                 document.getElementById('tableEmpty').classList.add('hidden');
                 document.getElementById('tableContainer').classList.remove('hidden');
+
+                // cashback spent at checkout, newest first, above the earnings
+                [...spent].reverse().forEach(row => {
+                    const tr = document.createElement('tr');
+                    tr.className = 'history-row';
+                    tr.innerHTML = `
+                        <td class="px-6 py-4 text-zinc-400 text-sm whitespace-nowrap">${formatDate(row['Date'])}</td>
+                        <td class="px-6 py-4 text-zinc-500 text-xs font-mono hidden md:table-cell">${shortenRef(row['Order Reference'])}</td>
+                        <td class="px-6 py-4 text-zinc-600 text-sm text-right hidden md:table-cell">Used at checkout</td>
+                        <td class="px-6 py-4 text-green-400 font-semibold text-sm text-right">-${formatNGN(row['Amount Used (NGN)'])}</td>
+                        <td class="px-6 py-4 text-center">
+                            <span class="text-xs font-semibold px-3 py-1.5 rounded-full badge-redeemed">USED</span>
+                        </td>`;
+                    tbody.appendChild(tr);
+                });
 
                 const sorted = [...rows].reverse();
                 sorted.forEach(row => {
@@ -521,13 +551,8 @@
                 currentEmail = savedEmail;
                 document.getElementById('emailInput').value = savedEmail;
                 try {
-                    const res  = await fetch(CASHBACK_URL + '&t=' + Date.now());
-                    const csv  = await res.text();
-                    const rows = parseCSV(csv);
-                    const myRows = rows.filter(r =>
-                        (r['Customer Email'] || '').toLowerCase().trim() === savedEmail
-                    );
-                    if (myRows.length > 0) renderWallet(savedEmail, myRows);
+                    const { rows: myRows, spent } = await fetchWalletData(savedEmail);
+                    if (myRows.length > 0) renderWallet(savedEmail, myRows, spent);
                 } catch(e) { console.warn('Auto-login failed', e); }
             }
         });
