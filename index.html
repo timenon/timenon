@@ -1636,7 +1636,7 @@
                                 </div>
                                 <div>
                                     <p class="font-semibold mb-1">Get Paid</p>
-                                    <p class="text-zinc-500 text-sm leading-relaxed">Earnings are tracked and paid out to you monthly. No minimums, no nonsense.</p>
+                                    <p class="text-zinc-500 text-sm leading-relaxed">Earnings are tracked on your dashboard. Request a withdrawal on the 10th of every month. No minimums, no nonsense.</p>
                                 </div>
                             </div>
                         </div>
@@ -1733,8 +1733,7 @@
 
                             <!-- Agreement -->
                             <div class="bg-zinc-900 rounded-xl p-4 text-xs text-zinc-500 leading-relaxed border border-zinc-800">
-                                By submitting this form, you agree that Timenon will review your application and contact you at the email provided. Your unique referral code will be emailed to you upon approval. Referral earnings (10% per referred order) are paid monthly.
-                            </div>
+                                By submitting this form, you agree that Timenon will review your application and contact you at the email provided. Your unique referral code will be emailed to you upon approval. Referral earnings (10% per referred order) can be withdrawn on the 10th of every month from your ambassador dashboard, where you sign in with a code we email you.</div>
 
                             <button onclick="submitAmbassadorForm()" class="pulse-ring w-full bg-white text-black py-4 rounded-full font-semibold flex items-center justify-center gap-2 hover:bg-zinc-100 transition-colors mt-2">
                                 <i data-lucide="send" class="w-4 h-4"></i>
@@ -2773,8 +2772,10 @@
                 saved.classList.add('flex');
             }
             // Update wallet balance (cumulative from localStorage)
-            const walletKey = 'timenonWallet_' + document.getElementById('customerEmail') ? 
-                              (document.getElementById('customerEmail').value || 'guest') : 'guest';
+            const walletEmail = document.getElementById('customerEmail')
+                ? (document.getElementById('customerEmail').value.trim() || 'guest')
+                : 'guest';
+            const walletKey = 'timenonWallet_' + walletEmail;
             const existing  = parseInt(localStorage.getItem(walletKey) || '0');
             const newBal    = existing + cashbackAmt;
             localStorage.setItem(walletKey, newBal);

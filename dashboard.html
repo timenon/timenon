@@ -137,7 +137,20 @@
             20% { transform: translate(2px,-2px); }
             60% { transform: translate(-2px,-2px); }
         }
-    </style>
+    
+        /* ── withdrawal + login additions ── */
+        .field-input {
+            width: 100%; background: #09090b; border: 1px solid #3f3f46; border-radius: 12px;
+            padding: 13px 16px; color: #fff; font-size: 0.9rem; outline: none; transition: border-color .2s ease;
+        }
+        .field-input:focus { border-color: #ffffff; }
+        .field-input::placeholder { color: #52525b; }
+        .field-input.invalid { border-color: #ef4444; }
+        .otp-input { text-align: center; letter-spacing: 0.5em; font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; font-weight: 700; }
+        .badge-requested { background: rgba(251,191,36,0.1); color: #fbbf24; border: 1px solid rgba(251,191,36,0.2); }
+        .badge-other { background: rgba(161,161,170,0.1); color: #a1a1aa; border: 1px solid rgba(161,161,170,0.2); }
+
+</style>
 </head>
 <body class="bg-black text-white min-h-screen overflow-x-hidden selection:bg-white selection:text-black">
     <div class="noise"></div>
@@ -155,56 +168,63 @@
         </div>
     </nav>
 
-    <!-- ══════════════════════════════════════════ -->
-    <!-- LOGIN SCREEN                              -->
-    <!-- ══════════════════════════════════════════ -->
+    <!-- ══════════ LOGIN (referral code, then emailed code) ══════════ -->
     <div id="loginScreen" class="min-h-screen flex items-center justify-center px-4 pt-20">
         <div class="w-full max-w-md">
-            <!-- Logo area -->
             <div class="text-center mb-10 fade-in">
                 <div class="w-16 h-16 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-center mx-auto mb-5">
-                    <i data-lucide="users" class="w-7 h-7 text-zinc-300"></i>
+                    <i data-lucide="shield-check" class="w-7 h-7 text-zinc-300"></i>
                 </div>
                 <h1 class="font-display text-3xl font-bold mb-2">Ambassador Dashboard</h1>
-                <p class="text-zinc-500 text-sm">Enter your referral code to view your earnings and stats.</p>
+                <p class="text-zinc-500 text-sm">Sign in with your referral code. We'll email you a verification code.</p>
             </div>
 
-            <!-- Login card -->
             <div class="login-card rounded-2xl p-8 fade-in fade-delay-1">
-                <label class="block text-xs text-zinc-500 uppercase tracking-wider mb-3 font-medium">Your Referral Code</label>
-                <input type="text" id="codeInput" class="code-input mb-2"
-                    placeholder="e.g. TIMENON-YOURNAME"
-                    onkeydown="if(event.key==='Enter') loadDashboard()"
-                    oninput="this.value=this.value.toUpperCase()">
-                <p class="text-zinc-600 text-xs mb-6 text-center">This is the code we sent to your email when you were approved.</p>
-
-                <!-- Error message -->
-                <div class="hidden mb-4 bg-red-500/10 border border-red-500/20 rounded-xl px-4 py-3 flex items-center gap-2" id="loginError">
-                    <i data-lucide="alert-circle" class="w-4 h-4 text-red-400 flex-shrink-0"></i>
-                    <p class="text-red-400 text-sm" id="loginErrorMsg">Code not found. Check your email and try again.</p>
+                <!-- Step 1 -->
+                <div id="stepCode">
+                    <label class="block text-xs text-zinc-500 uppercase tracking-wider mb-3 font-medium" for="codeInput">Your Referral Code</label>
+                    <input type="text" id="codeInput" class="code-input mb-2" placeholder="e.g. TIMENON-YOURNAME" autocomplete="off" autocapitalize="characters">
+                    <p class="text-zinc-600 text-xs mb-6 text-center">We'll send a 6-digit code to the email you applied with.</p>
+                    <button type="button" id="sendBtn" class="magnetic-btn w-full bg-white text-black py-4 rounded-full font-semibold flex items-center justify-center gap-2 hover:bg-zinc-200 transition-all">
+                        <span id="sendBtnText">Email me a code</span>
+                        <i data-lucide="mail" class="w-4 h-4"></i>
+                    </button>
                 </div>
 
-                <button onclick="loadDashboard()" id="loginBtn"
-                    class="magnetic-btn w-full bg-white text-black py-4 rounded-full font-semibold flex items-center justify-center gap-2 hover:bg-zinc-200 transition-all">
-                    <span id="loginBtnText">View My Dashboard</span>
-                    <i data-lucide="arrow-right" class="w-4 h-4" id="loginBtnIcon"></i>
-                </button>
+                <!-- Step 2 -->
+                <div id="stepOtp" class="hidden">
+                    <p class="text-zinc-300 text-sm text-center mb-1">We sent a 6-digit code to</p>
+                    <p class="text-white font-semibold text-center mb-5" id="emailHint">-</p>
+                    <label class="block text-xs text-zinc-500 uppercase tracking-wider mb-3 font-medium" for="otpInput">Verification Code</label>
+                    <input type="text" id="otpInput" class="code-input otp-input mb-2" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000">
+                    <p class="text-zinc-600 text-xs mb-6 text-center">It expires in 10 minutes. Check your spam folder if you can't see it.</p>
+                    <button type="button" id="verifyBtn" class="magnetic-btn w-full bg-white text-black py-4 rounded-full font-semibold flex items-center justify-center gap-2 hover:bg-zinc-200 transition-all">
+                        <span id="verifyBtnText">Verify and open dashboard</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                    <div class="flex justify-between mt-5 text-xs">
+                        <button type="button" id="resendBtn" class="text-zinc-500 hover:text-white underline underline-offset-2 transition-colors">Resend code</button>
+                        <button type="button" id="changeCodeBtn" class="text-zinc-500 hover:text-white underline underline-offset-2 transition-colors">Use a different code</button>
+                    </div>
+                </div>
+
+                <div class="hidden mt-5 bg-red-500/10 border border-red-500/20 rounded-xl px-4 py-3" id="loginError">
+                    <p class="text-red-400 text-sm" id="loginErrorMsg"></p>
+                    <a id="loginHelp" class="hidden mt-2 inline-block text-white text-sm underline underline-offset-2" target="_blank" rel="noopener noreferrer"
+                       href="https://wa.me/2349014067515?text=Hi%20Timenon!%20Please%20add%20my%20email%20to%20my%20ambassador%20account.">Message us on WhatsApp</a>
+                </div>
             </div>
 
             <p class="text-center text-zinc-700 text-xs mt-6 fade-in fade-delay-2">
-                Not an ambassador yet?
-                <a href="index.html#ambassador" class="text-zinc-400 hover:text-white transition-colors underline underline-offset-2">Apply here</a>
+                Not an ambassador yet? <a href="index.html#ambassador" class="text-zinc-400 hover:text-white transition-colors underline underline-offset-2">Apply here</a>
             </p>
         </div>
     </div>
 
-    <!-- ══════════════════════════════════════════ -->
-    <!-- DASHBOARD SCREEN                          -->
-    <!-- ══════════════════════════════════════════ -->
+    <!-- ══════════ DASHBOARD ══════════ -->
     <div id="dashboardScreen" class="hidden min-h-screen pt-24 pb-16 px-4">
         <div class="max-w-6xl mx-auto">
 
-            <!-- Header -->
             <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-10 fade-in">
                 <div>
                     <p class="text-zinc-500 text-sm tracking-wider uppercase mb-1">Welcome back</p>
@@ -217,458 +237,439 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-3">
-                    <button onclick="refreshDashboard()" class="flex items-center gap-2 bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-600 px-4 py-2.5 rounded-full text-sm transition-all">
-                        <i data-lucide="refresh-cw" class="w-4 h-4" id="refreshIcon"></i>
-                        Refresh
+                    <button type="button" id="refreshBtn" class="flex items-center gap-2 bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-600 px-4 py-2.5 rounded-full text-sm transition-all">
+                        <i data-lucide="refresh-cw" class="w-4 h-4" id="refreshIcon"></i> Refresh
                     </button>
-                    <button onclick="logout()" class="flex items-center gap-2 bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-600 px-4 py-2.5 rounded-full text-sm transition-all">
-                        <i data-lucide="log-out" class="w-4 h-4"></i>
-                        Sign Out
+                    <button type="button" id="logoutBtn" class="flex items-center gap-2 bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-600 px-4 py-2.5 rounded-full text-sm transition-all">
+                        <i data-lucide="log-out" class="w-4 h-4"></i> Sign Out
                     </button>
                 </div>
             </div>
 
-            <!-- Stats Grid -->
+            <!-- Stats -->
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-                <!-- Total Earnings -->
                 <div class="stat-card p-6 col-span-2 fade-in fade-delay-1">
                     <div class="flex items-start justify-between mb-4">
-                        <div class="w-10 h-10 rounded-xl bg-white/5 border border-zinc-800 flex items-center justify-center">
-                            <i data-lucide="trending-up" class="w-5 h-5 text-white"></i>
-                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-white/5 border border-zinc-800 flex items-center justify-center"><i data-lucide="trending-up" class="w-5 h-5 text-white"></i></div>
                         <span class="text-xs text-zinc-600 uppercase tracking-wider">All time</span>
                     </div>
                     <p class="text-zinc-500 text-xs uppercase tracking-wider mb-1">Total Earnings</p>
                     <p class="font-display text-3xl font-bold" id="statTotalEarnings">NGN 0</p>
-                    <div class="mt-3 h-1.5 bg-zinc-800 rounded-full overflow-hidden">
-                        <div class="progress-bar h-full" id="earningsBar" style="width: 0%"></div>
-                    </div>
+                    <div class="mt-3 h-1.5 bg-zinc-800 rounded-full overflow-hidden"><div class="progress-bar h-full" id="earningsBar" style="width: 0%"></div></div>
                 </div>
-
-                <!-- Unpaid -->
                 <div class="stat-card p-6 fade-in fade-delay-2">
-                    <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center mb-4">
-                        <i data-lucide="clock" class="w-5 h-5 text-amber-400"></i>
-                    </div>
-                    <p class="text-zinc-500 text-xs uppercase tracking-wider mb-1">Pending Payout</p>
-                    <p class="font-display text-2xl font-bold text-amber-400" id="statUnpaid">NGN 0</p>
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center mb-4"><i data-lucide="wallet" class="w-5 h-5 text-amber-400"></i></div>
+                    <p class="text-zinc-500 text-xs uppercase tracking-wider mb-1">Available Balance</p>
+                    <p class="font-display text-2xl font-bold text-amber-400" id="statAvailable">NGN 0</p>
                 </div>
-
-                <!-- Paid Out -->
                 <div class="stat-card p-6 fade-in fade-delay-2">
-                    <div class="w-10 h-10 rounded-xl bg-green-500/10 border border-green-500/20 flex items-center justify-center mb-4">
-                        <i data-lucide="check-circle" class="w-5 h-5 text-green-400"></i>
-                    </div>
+                    <div class="w-10 h-10 rounded-xl bg-green-500/10 border border-green-500/20 flex items-center justify-center mb-4"><i data-lucide="check-circle" class="w-5 h-5 text-green-400"></i></div>
                     <p class="text-zinc-500 text-xs uppercase tracking-wider mb-1">Total Paid Out</p>
                     <p class="font-display text-2xl font-bold text-green-400" id="statPaid">NGN 0</p>
                 </div>
-
-                <!-- Total Referrals -->
                 <div class="stat-card p-6 fade-in fade-delay-3">
-                    <div class="w-10 h-10 rounded-xl bg-white/5 border border-zinc-800 flex items-center justify-center mb-4">
-                        <i data-lucide="users" class="w-5 h-5 text-zinc-300"></i>
-                    </div>
+                    <div class="w-10 h-10 rounded-xl bg-white/5 border border-zinc-800 flex items-center justify-center mb-4"><i data-lucide="users" class="w-5 h-5 text-zinc-300"></i></div>
                     <p class="text-zinc-500 text-xs uppercase tracking-wider mb-1">Total Referrals</p>
                     <p class="font-display text-2xl font-bold" id="statReferrals">0</p>
                 </div>
-
-                <!-- Orders Value -->
                 <div class="stat-card p-6 fade-in fade-delay-3">
-                    <div class="w-10 h-10 rounded-xl bg-white/5 border border-zinc-800 flex items-center justify-center mb-4">
-                        <i data-lucide="shopping-bag" class="w-5 h-5 text-zinc-300"></i>
-                    </div>
+                    <div class="w-10 h-10 rounded-xl bg-white/5 border border-zinc-800 flex items-center justify-center mb-4"><i data-lucide="shopping-bag" class="w-5 h-5 text-zinc-300"></i></div>
                     <p class="text-zinc-500 text-xs uppercase tracking-wider mb-1">Orders Generated</p>
                     <p class="font-display text-2xl font-bold" id="statOrdersValue">NGN 0</p>
                 </div>
-
-                <!-- Latest Payout -->
                 <div class="stat-card p-6 fade-in fade-delay-3">
-                    <div class="w-10 h-10 rounded-xl bg-white/5 border border-zinc-800 flex items-center justify-center mb-4">
-                        <i data-lucide="calendar" class="w-5 h-5 text-zinc-300"></i>
-                    </div>
+                    <div class="w-10 h-10 rounded-xl bg-white/5 border border-zinc-800 flex items-center justify-center mb-4"><i data-lucide="calendar" class="w-5 h-5 text-zinc-300"></i></div>
                     <p class="text-zinc-500 text-xs uppercase tracking-wider mb-1">Last Referral</p>
-                    <p class="font-display text-lg font-bold" id="statLastReferral">—</p>
+                    <p class="font-display text-lg font-bold" id="statLastReferral">-</p>
                 </div>
             </div>
 
-            <!-- Payout notice -->
-            <div class="bg-amber-500/5 border border-amber-500/15 rounded-2xl p-5 mb-8 flex items-start gap-4 fade-in fade-delay-3">
-                <i data-lucide="info" class="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5"></i>
-                <div>
-                    <p class="text-amber-400 font-semibold text-sm mb-1">Monthly Payouts</p>
-                    <p class="text-zinc-500 text-sm leading-relaxed">Earnings marked <span class="text-amber-400 font-medium">PENDING</span> are paid out at the end of every month. If you have questions about your payout, contact us at <a href="mailto:timenontheconfidencebrand@gmail.com" class="text-white underline underline-offset-2 hover:text-zinc-300 transition-colors">timenontheconfidencebrand@gmail.com</a></p>
-                </div>
-            </div>
-
-            <!-- Referral Orders Table -->
-            <div class="stat-card overflow-hidden fade-in fade-delay-4">
-                <div class="p-6 border-b border-zinc-800 flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+            <!-- Withdrawals -->
+            <div class="stat-card p-6 md:p-8 mb-8 fade-in fade-delay-3" id="withdrawCard">
+                <div class="flex items-start gap-4 mb-5">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center flex-shrink-0"><i data-lucide="banknote" class="w-5 h-5 text-amber-400"></i></div>
                     <div>
-                        <h3 class="font-display text-xl font-bold">Your Referrals</h3>
-                        <p class="text-zinc-500 text-sm mt-1">Every order made with your code</p>
-                    </div>
-                    <div class="flex items-center gap-2 text-xs text-zinc-500">
-                        <div class="w-2 h-2 rounded-full bg-amber-400"></div> Pending
-                        <div class="w-2 h-2 rounded-full bg-green-400 ml-2"></div> Paid
+                        <h3 class="font-display text-xl font-bold">Withdraw your earnings</h3>
+                        <p class="text-zinc-500 text-sm mt-1">Withdrawals open on the 10th of every month.</p>
                     </div>
                 </div>
 
-                <!-- Loading state -->
-                <div class="flex items-center justify-center py-16 hidden" id="tableLoading">
-                    <div class="spinner"></div>
+                <div id="wdClosed" class="hidden bg-zinc-900 border border-zinc-800 rounded-2xl p-5">
+                    <p class="text-zinc-300 text-sm font-semibold mb-1">Withdrawals are closed today</p>
+                    <p class="text-zinc-500 text-sm" id="wdClosedText"></p>
                 </div>
 
-                <!-- Empty state -->
-                <div class="flex flex-col items-center justify-center py-16 hidden" id="tableEmpty">
+                <div id="wdPending" class="hidden bg-amber-500/5 border border-amber-500/20 rounded-2xl p-5">
+                    <p class="text-amber-400 text-sm font-semibold mb-1">Withdrawal requested</p>
+                    <p class="text-zinc-400 text-sm" id="wdPendingText"></p>
+                </div>
+
+                <div id="wdNone" class="hidden bg-zinc-900 border border-zinc-800 rounded-2xl p-5">
+                    <p class="text-zinc-300 text-sm font-semibold mb-1">Nothing to withdraw yet</p>
+                    <p class="text-zinc-500 text-sm">Your available balance is NGN 0. Earn 10% on every order placed with your code.</p>
+                </div>
+
+                <div id="wdSuccess" class="hidden bg-green-500/10 border border-green-500/20 rounded-2xl p-5">
+                    <p class="text-green-400 text-sm font-semibold mb-1">Request sent</p>
+                    <p class="text-zinc-400 text-sm" id="wdSuccessText"></p>
+                </div>
+
+                <form id="wdForm" class="hidden space-y-4" novalidate>
+                    <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 flex items-center justify-between gap-3">
+                        <div>
+                            <p class="text-zinc-500 text-xs uppercase tracking-wider">You are withdrawing</p>
+                            <p class="font-display text-2xl font-bold text-amber-400" id="wdAmount">NGN 0</p>
+                        </div>
+                        <p class="text-zinc-600 text-xs text-right max-w-[11rem]">Your full available balance</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs text-zinc-500 uppercase tracking-wider mb-2" for="wdFullName">Full name</label>
+                        <input type="text" id="wdFullName" class="field-input" placeholder="Exactly as on your bank account" autocomplete="name">
+                        <p class="text-zinc-600 text-xs mt-1">Must match the name on the account you're paying into.</p>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs text-zinc-500 uppercase tracking-wider mb-2" for="wdPhone">Phone number</label>
+                            <input type="tel" id="wdPhone" class="field-input" placeholder="08012345678" autocomplete="tel">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-zinc-500 uppercase tracking-wider mb-2" for="wdEmail">Email address</label>
+                            <input type="email" id="wdEmail" class="field-input" placeholder="you@email.com" autocomplete="email">
+                            <p class="text-zinc-600 text-xs mt-1" id="wdEmailHint"></p>
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs text-zinc-500 uppercase tracking-wider mb-2" for="wdAccount">Account number</label>
+                            <input type="text" id="wdAccount" class="field-input" inputmode="numeric" maxlength="10" placeholder="10-digit account number" autocomplete="off">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-zinc-500 uppercase tracking-wider mb-2" for="wdBank">Bank name</label>
+                            <input type="text" id="wdBank" class="field-input" list="bankList" placeholder="e.g. GTBank" autocomplete="off">
+                            <datalist id="bankList">
+                                <option value="Access Bank"><option value="GTBank"><option value="Zenith Bank"><option value="First Bank of Nigeria">
+                                <option value="UBA"><option value="Opay"><option value="PalmPay"><option value="Kuda Bank"><option value="Moniepoint">
+                                <option value="Sterling Bank"><option value="Fidelity Bank"><option value="Union Bank"><option value="Wema Bank">
+                                <option value="Polaris Bank"><option value="Stanbic IBTC"><option value="FCMB"><option value="Ecobank">
+                                <option value="Keystone Bank"><option value="Providus Bank"><option value="Unity Bank"><option value="Jaiz Bank">
+                            </datalist>
+                        </div>
+                    </div>
+
+                    <label class="flex items-start gap-3 cursor-pointer">
+                        <input type="checkbox" id="wdConfirm" class="mt-1 w-4 h-4 accent-white">
+                        <span class="text-zinc-400 text-sm leading-relaxed">I confirm these details are correct and the account name matches my full name.</span>
+                    </label>
+
+                    <div class="hidden bg-red-500/10 border border-red-500/20 rounded-xl px-4 py-3" id="wdError"><p class="text-red-400 text-sm" id="wdErrorMsg"></p></div>
+
+                    <button type="submit" id="wdSubmit" class="magnetic-btn w-full bg-white text-black py-4 rounded-full font-semibold flex items-center justify-center gap-2 hover:bg-zinc-200 transition-all">
+                        <span id="wdSubmitText">Request withdrawal</span>
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                    </button>
+                    <p class="text-zinc-600 text-xs text-center">Your bank details go straight to the Timenon team. They are not shown on this page or stored on the website.</p>
+                </form>
+            </div>
+
+            <!-- Withdrawal history -->
+            <div class="stat-card overflow-hidden mb-8 hidden" id="wdHistoryCard">
+                <div class="p-6 border-b border-zinc-800"><h3 class="font-display text-xl font-bold">Your Withdrawals</h3></div>
+                <div class="overflow-x-auto custom-scroll">
+                    <table class="w-full text-sm">
+                        <thead><tr class="border-b border-zinc-800">
+                            <th class="text-left text-zinc-500 text-xs uppercase tracking-wider font-medium px-6 py-4">Date</th>
+                            <th class="text-left text-zinc-500 text-xs uppercase tracking-wider font-medium px-6 py-4">Request</th>
+                            <th class="text-right text-zinc-500 text-xs uppercase tracking-wider font-medium px-6 py-4">Amount</th>
+                            <th class="text-center text-zinc-500 text-xs uppercase tracking-wider font-medium px-6 py-4">Status</th>
+                        </tr></thead>
+                        <tbody id="wdHistoryBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Referrals -->
+            <div class="stat-card overflow-hidden fade-in fade-delay-4">
+                <div class="p-6 border-b border-zinc-800">
+                    <h3 class="font-display text-xl font-bold">Your Referrals</h3>
+                    <p class="text-zinc-500 text-sm mt-1">Every order made with your code</p>
+                </div>
+                <div class="hidden flex-col items-center justify-center py-16" id="tableEmpty">
                     <i data-lucide="inbox" class="w-10 h-10 text-zinc-700 mb-3"></i>
                     <p class="text-zinc-500 font-medium">No referrals yet</p>
                     <p class="text-zinc-700 text-sm mt-1">Share your code to start earning</p>
                 </div>
-
-                <!-- Table -->
                 <div class="overflow-x-auto custom-scroll" id="tableContainer">
-                    <table class="w-full text-sm" id="earningsTable">
-                        <thead>
-                            <tr class="border-b border-zinc-800">
-                                <th class="text-left text-zinc-500 text-xs uppercase tracking-wider font-medium px-6 py-4">Date</th>
-                                <th class="text-left text-zinc-500 text-xs uppercase tracking-wider font-medium px-6 py-4">Customer</th>
-                                <th class="text-left text-zinc-500 text-xs uppercase tracking-wider font-medium px-6 py-4 hidden md:table-cell">Order Ref</th>
-                                <th class="text-right text-zinc-500 text-xs uppercase tracking-wider font-medium px-6 py-4 hidden md:table-cell">Order Total</th>
-                                <th class="text-right text-zinc-500 text-xs uppercase tracking-wider font-medium px-6 py-4">Your Cut</th>
-                                <th class="text-center text-zinc-500 text-xs uppercase tracking-wider font-medium px-6 py-4">Status</th>
-                            </tr>
-                        </thead>
+                    <table class="w-full text-sm">
+                        <thead><tr class="border-b border-zinc-800">
+                            <th class="text-left text-zinc-500 text-xs uppercase tracking-wider font-medium px-6 py-4">Date</th>
+                            <th class="text-left text-zinc-500 text-xs uppercase tracking-wider font-medium px-6 py-4">Customer</th>
+                            <th class="text-left text-zinc-500 text-xs uppercase tracking-wider font-medium px-6 py-4 hidden md:table-cell">Order Ref</th>
+                            <th class="text-right text-zinc-500 text-xs uppercase tracking-wider font-medium px-6 py-4 hidden md:table-cell">Order Total</th>
+                            <th class="text-right text-zinc-500 text-xs uppercase tracking-wider font-medium px-6 py-4">Your Cut</th>
+                            <th class="text-center text-zinc-500 text-xs uppercase tracking-wider font-medium px-6 py-4">Status</th>
+                        </tr></thead>
                         <tbody id="earningsTableBody"></tbody>
                     </table>
                 </div>
             </div>
 
-            <!-- Share your code -->
+            <!-- Share -->
             <div class="mt-8 stat-card p-6 fade-in fade-delay-4">
                 <h3 class="font-display text-lg font-bold mb-4">Share Your Code</h3>
                 <div class="flex flex-col sm:flex-row gap-3">
                     <div class="flex-1 bg-zinc-900 border border-zinc-800 rounded-xl px-5 py-3 flex items-center justify-between gap-4">
                         <span class="font-mono font-bold tracking-widest text-white" id="shareCodeDisplay">TIMENON-XXX</span>
-                        <button onclick="copyCode()" class="text-zinc-400 hover:text-white transition-colors flex items-center gap-1.5 text-sm flex-shrink-0" id="copyBtn">
-                            <i data-lucide="copy" class="w-4 h-4"></i>
-                            <span id="copyBtnText">Copy</span>
-                        </button>
+                        <button type="button" id="copyBtn" class="text-zinc-400 hover:text-white transition-colors flex items-center gap-1.5 text-sm flex-shrink-0"><i data-lucide="copy" class="w-4 h-4"></i><span id="copyBtnText">Copy</span></button>
                     </div>
-                    <a id="whatsappShareBtn" href="#" target="_blank"
-                        class="magnetic-btn flex items-center justify-center gap-2 bg-[#25D366] text-white px-6 py-3 rounded-xl font-semibold text-sm hover:bg-[#1ebe5d] transition-colors flex-shrink-0">
-                        <svg viewBox="0 0 32 32" class="w-4 h-4 fill-white"><path d="M16.002 2C8.27 2 2 8.268 2 15.998c0 2.49.65 4.83 1.786 6.858L2 30l7.338-1.762A13.946 13.946 0 0016.002 30C23.73 30 30 23.73 30 16.002 30 8.27 23.73 2 16.002 2zm6.32 19.896c-.346-.174-2.05-1.01-2.368-1.126-.316-.114-.546-.172-.778.174-.23.346-.894 1.126-1.096 1.358-.2.23-.402.258-.748.086-.346-.174-1.46-.538-2.78-1.714-1.028-.916-1.722-2.046-1.924-2.392-.202-.346-.022-.532.152-.704.156-.156.346-.404.52-.606.172-.202.228-.346.344-.576.114-.232.058-.434-.028-.608-.088-.172-.778-1.876-1.066-2.568-.282-.674-.568-.582-.778-.592l-.664-.012c-.23 0-.604.086-.92.432-.316.346-1.208 1.18-1.208 2.876s1.236 3.336 1.408 3.566c.172.232 2.432 3.712 5.892 5.208.824.356 1.466.568 1.968.728.826.264 1.578.226 2.172.138.662-.1 2.05-.838 2.34-1.648.29-.81.29-1.504.202-1.648-.086-.144-.316-.23-.662-.404z"/></svg>
-                        Share on WhatsApp
-                    </a>
+                    <a id="whatsappShareBtn" href="#" target="_blank" rel="noopener noreferrer" class="magnetic-btn flex items-center justify-center gap-2 bg-[#25D366] text-white px-6 py-3 rounded-xl font-semibold text-sm hover:bg-[#1ebe5d] transition-colors flex-shrink-0">Share on WhatsApp</a>
                 </div>
-                <p class="text-zinc-600 text-xs mt-3">When someone uses your code at checkout, they earn 10% cashback and you earn 10% of their order — automatically tracked here.</p>
+                <p class="text-zinc-600 text-xs mt-3">When someone uses your code at checkout, they earn 10% cashback and you earn 10% of their order.</p>
             </div>
 
-            <p class="text-center text-zinc-700 text-xs mt-10">
-                Data refreshes from the Timenon spreadsheet in real time.
-                Last updated: <span id="lastUpdated">—</span>
-            </p>
+            <p class="text-center text-zinc-700 text-xs mt-10">Last updated: <span id="lastUpdated">-</span></p>
         </div>
     </div>
 
     <script>
+    (function () {
+        'use strict';
         lucide.createIcons();
 
-        // ════════════════════════════════════════
-        // CONFIG — same sheet as the main site
-        // ════════════════════════════════════════
-        const SHEET_ID = '1JySdDWNHp9Ja6S_00EwVU8N1IlvGpf24CQTpbo8wmMw';
+        var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzIsnTmBY0LxPjZn5kunSRCzvak_dsDwuPK33wAtXHOTJJXTlptGp6c1ZSky5SQKykHkQ/exec';
+        var $ = function (id) { return document.getElementById(id); };
+        var S = { token: '', code: '', data: null, busy: false };
 
-        const AMBASSADOR_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Ambassador%20Earnings`;
-        const CODES_CSV_URL      = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Codes`;
+        // ── helpers ──
+        function ngn(n) { return 'NGN ' + (Number(n) || 0).toLocaleString('en-NG', { maximumFractionDigits: 0 }); }
+        function show(el, on) { el.classList.toggle('hidden', !on); }
+        function getJson(params) {
+            return fetch(APPS_SCRIPT_URL + '?' + new URLSearchParams(params).toString()).then(function (r) { return r.json(); });
+        }
+        function postJson(body) {   // plain-text body keeps this a "simple" request, so the browser lets us read the reply
+            return fetch(APPS_SCRIPT_URL, { method: 'POST', body: JSON.stringify(body) }).then(function (r) { return r.json(); });
+        }
+        function td(text, cls) { var c = document.createElement('td'); c.className = cls || 'px-6 py-4'; c.textContent = text; return c; }
+        function badge(text, kind) {
+            var c = document.createElement('td'); c.className = 'px-6 py-4 text-center';
+            var s = document.createElement('span'); s.className = 'text-xs font-semibold px-3 py-1.5 rounded-full ' + kind; s.textContent = text;
+            c.appendChild(s); return c;
+        }
+        function niceDate(iso) {
+            var d = new Date(iso + 'T00:00:00Z');
+            return isNaN(d) ? iso : d.toLocaleDateString('en-NG', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+        }
+        function daysBetween(aIso, bIso) { return Math.round((new Date(bIso + 'T00:00:00Z') - new Date(aIso + 'T00:00:00Z')) / 86400000); }
 
-        let currentCode = '';
-        let currentName = '';
+        // ── login ──
+        var LOGIN_ERRORS = {
+            unknown_code: "We couldn't find an active ambassador with that code. Check it and try again.",
+            no_email_on_file: "We don't have an email on file for this code yet.",
+            rate_limited: 'Too many codes requested. Please try again in an hour.',
+            wrong_code: "That code isn't right. Check the email and try again.",
+            expired: 'That code has expired. Tap "Resend code" for a new one.',
+            locked: 'Too many wrong attempts. Please wait 10 minutes and try again.',
+            inactive: 'This ambassador account is not active.'
+        };
+        function loginError(code) {
+            $('loginErrorMsg').textContent = LOGIN_ERRORS[code] || 'Something went wrong. Please try again.';
+            show($('loginHelp'), code === 'no_email_on_file');
+            show($('loginError'), true);
+        }
+        function clearLoginError() { show($('loginError'), false); }
+        function setBusy(btnTextId, text, busy) { S.busy = busy; $(btnTextId).textContent = text; }
 
-        // ════════════════════════════════════════
-        // CSV PARSER
-        // ════════════════════════════════════════
-        function parseCSV(csv) {
-            const lines = csv.trim().split('\n');
-            const headers = parseCSVLine(lines[0]);
-            return lines.slice(1).map(line => {
-                const values = parseCSVLine(line);
-                const obj = {};
-                headers.forEach((h, i) => obj[h.trim()] = (values[i] || '').trim());
-                return obj;
-            }).filter(row => Object.values(row).some(v => v));
+        function sendCode(isResend) {
+            var code = $('codeInput').value.trim().toUpperCase();
+            if (!code) { loginError('unknown_code'); return; }
+            if (S.busy) return;
+            clearLoginError(); setBusy('sendBtnText', 'Sending…', true);
+            getJson({ action: 'ambSendCode', code: code }).then(function (r) {
+                setBusy('sendBtnText', 'Email me a code', false);
+                if (r && r.ok) {
+                    S.code = code; $('emailHint').textContent = r.hint || 'your email';
+                    show($('stepCode'), false); show($('stepOtp'), true); $('otpInput').value = ''; $('otpInput').focus();
+                    if (isResend) { $('loginErrorMsg').textContent = ''; }
+                } else { loginError(r && r.error); }
+            }).catch(function () { setBusy('sendBtnText', 'Email me a code', false); loginError('network'); });
         }
 
-        function parseCSVLine(line) {
-            const result = [];
-            let current = '';
-            let inQuotes = false;
-            for (let i = 0; i < line.length; i++) {
-                if (line[i] === '"') {
-                    inQuotes = !inQuotes;
-                } else if (line[i] === ',' && !inQuotes) {
-                    result.push(current);
-                    current = '';
-                } else {
-                    current += line[i];
-                }
-            }
-            result.push(current);
-            return result;
+        function verifyCode() {
+            var otp = $('otpInput').value.trim();
+            if (!/^\d{6}$/.test(otp)) { $('loginErrorMsg').textContent = 'Enter the 6-digit code from the email.'; show($('loginHelp'), false); show($('loginError'), true); return; }
+            if (S.busy) return;
+            clearLoginError(); setBusy('verifyBtnText', 'Checking…', true);
+            getJson({ action: 'ambVerify', code: S.code, otp: otp }).then(function (r) {
+                setBusy('verifyBtnText', 'Verify and open dashboard', false);
+                if (r && r.ok) { S.token = r.token; sessionStorage.setItem('ambToken', r.token); render(r); }
+                else loginError(r && r.error);
+            }).catch(function () { setBusy('verifyBtnText', 'Verify and open dashboard', false); loginError('network'); });
         }
 
-        // ════════════════════════════════════════
-        // FORMAT HELPERS
-        // ════════════════════════════════════════
-        function formatNGN(amount) {
-            const num = parseFloat(amount) || 0;
-            return 'NGN ' + num.toLocaleString('en-NG', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
-        }
-
-        function formatDate(dateStr) {
-            if (!dateStr) return '—';
-            try {
-                const d = new Date(dateStr);
-                if (isNaN(d)) return dateStr.split(',')[0] || dateStr;
-                return d.toLocaleDateString('en-NG', { day: 'numeric', month: 'short', year: 'numeric' });
-            } catch { return dateStr; }
-        }
-
-        function shortenRef(ref) {
-            if (!ref) return '—';
-            return ref.length > 18 ? ref.slice(0, 8) + '...' + ref.slice(-6) : ref;
-        }
-
-        // ════════════════════════════════════════
-        // LOAD DASHBOARD
-        // ════════════════════════════════════════
-        async function loadDashboard() {
-            const code = document.getElementById('codeInput').value.trim().toUpperCase();
-            if (!code) {
-                showLoginError('Please enter your referral code.');
-                return;
-            }
-
-            // Loading state
-            const btn     = document.getElementById('loginBtn');
-            const btnText = document.getElementById('loginBtnText');
-            const btnIcon = document.getElementById('loginBtnIcon');
-            btn.disabled  = true;
-            btnText.textContent = 'Loading...';
-            btnIcon.className   = 'w-4 h-4 animate-spin';
-            hideLoginError();
-
-            try {
-                // 1. Verify code exists in Codes sheet
-                const codesRes  = await fetch(CODES_CSV_URL + '&t=' + Date.now());
-                const codesCSV  = await codesRes.text();
-                const codesData = parseCSV(codesCSV);
-
-                const codeRow = codesData.find(row =>
-                    (row['Code'] || '').toUpperCase() === code &&
-                    (row['Status'] || '').toUpperCase() === 'ACTIVE'
-                );
-
-                if (!codeRow) {
-                    showLoginError('Code not found or inactive. Check your email and try again.');
-                    btn.disabled = false;
-                    btnText.textContent = 'View My Dashboard';
-                    btnIcon.className   = 'w-4 h-4';
-                    return;
-                }
-
-                // 2. Fetch ambassador earnings
-                const ambRes  = await fetch(AMBASSADOR_CSV_URL + '&t=' + Date.now());
-                const ambCSV  = await ambRes.text();
-                const allRows = parseCSV(ambCSV);
-
-                // Filter rows for this ambassador
-                const myRows = allRows.filter(row =>
-                    (row['Referral Code'] || '').toUpperCase() === code
-                );
-
-                // Store for session
-                currentCode = code;
-                currentName = codeRow['Ambassador Name'] || code;
-                sessionStorage.setItem('ambCode', code);
-                sessionStorage.setItem('ambName', currentName);
-
-                // Show dashboard
-                renderDashboard(currentName, code, myRows);
-
-            } catch (err) {
-                console.error(err);
-                showLoginError('Could not load data. Make sure the sheet is published to web.');
-                btn.disabled = false;
-                btnText.textContent = 'View My Dashboard';
-                btnIcon.className   = 'w-4 h-4';
-            }
-        }
-
-        // ════════════════════════════════════════
-        // RENDER DASHBOARD
-        // ════════════════════════════════════════
-        function renderDashboard(name, code, rows) {
-            // Calculate stats
-            const totalEarnings  = rows.reduce((s, r) => s + (parseFloat(r['Ambassador Earning (NGN)']) || 0), 0);
-            const unpaidEarnings = rows.filter(r => (r['Payout Status'] || '').toUpperCase() !== 'PAID')
-                                       .reduce((s, r) => s + (parseFloat(r['Ambassador Earning (NGN)']) || 0), 0);
-            const paidEarnings   = rows.filter(r => (r['Payout Status'] || '').toUpperCase() === 'PAID')
-                                       .reduce((s, r) => s + (parseFloat(r['Ambassador Earning (NGN)']) || 0), 0);
-            const totalOrders    = rows.reduce((s, r) => s + (parseFloat(r['Order Total (NGN)']) || 0), 0);
-            const lastReferral   = rows.length > 0 ? formatDate(rows[rows.length - 1]['Date']) : '—';
-
-            // Update stat cards
-            document.getElementById('dashAmbassadorName').textContent = name;
-            document.getElementById('dashCode').textContent           = code;
-            document.getElementById('shareCodeDisplay').textContent   = code;
-            document.getElementById('statTotalEarnings').textContent  = formatNGN(totalEarnings);
-            document.getElementById('statUnpaid').textContent         = formatNGN(unpaidEarnings);
-            document.getElementById('statPaid').textContent           = formatNGN(paidEarnings);
-            document.getElementById('statReferrals').textContent      = rows.length;
-            document.getElementById('statOrdersValue').textContent    = formatNGN(totalOrders);
-            document.getElementById('statLastReferral').textContent   = lastReferral;
-            document.getElementById('lastUpdated').textContent        = new Date().toLocaleTimeString('en-NG');
-
-            // Progress bar — relative to NGN 500k milestone
-            const barPct = Math.min((totalEarnings / 500000) * 100, 100);
-            setTimeout(() => {
-                document.getElementById('earningsBar').style.width = barPct + '%';
-            }, 300);
-
-            // WhatsApp share link
-            const waMsg = encodeURIComponent(`Hey! I'm a Timenon Ambassador 🖤\n\nUse my referral code *${code}* when you shop at timenon.com and you'll earn 10% cashback on your order!\n\nShop here: https://timenon.com\n\n*Difficult, Not Impossible.* 🔥`);
-            document.getElementById('whatsappShareBtn').href = `https://wa.me/?text=${waMsg}`;
-
-            // Render table
-            const tbody = document.getElementById('earningsTableBody');
-            tbody.innerHTML = '';
-
-            if (rows.length === 0) {
-                document.getElementById('tableEmpty').classList.remove('hidden');
-                document.getElementById('tableContainer').classList.add('hidden');
-            } else {
-                document.getElementById('tableEmpty').classList.add('hidden');
-                document.getElementById('tableContainer').classList.remove('hidden');
-
-                // Sort newest first
-                const sorted = [...rows].reverse();
-                sorted.forEach((row, i) => {
-                    const isPaid   = (row['Payout Status'] || '').toUpperCase() === 'PAID';
-                    const customer = row['Referred Customer'] || '—';
-                    const firstName = customer.split(' ')[0];
-                    const tr = document.createElement('tr');
-                    tr.className = 'earning-row';
-                    tr.innerHTML = `
-                        <td class="px-6 py-4 text-zinc-400 text-sm whitespace-nowrap">${formatDate(row['Date'])}</td>
-                        <td class="px-6 py-4">
-                            <div class="flex items-center gap-3">
-                                <div class="w-8 h-8 rounded-full bg-zinc-800 flex items-center justify-center text-xs font-bold text-zinc-300 flex-shrink-0">
-                                    ${firstName.charAt(0).toUpperCase()}
-                                </div>
-                                <div>
-                                    <p class="text-white text-sm font-medium">${firstName}</p>
-                                    <p class="text-zinc-600 text-xs">${row['Referred Customer Email'] || ''}</p>
-                                </div>
-                            </div>
-                        </td>
-                        <td class="px-6 py-4 text-zinc-500 text-xs font-mono hidden md:table-cell">${shortenRef(row['Order Reference'])}</td>
-                        <td class="px-6 py-4 text-zinc-400 text-sm text-right hidden md:table-cell">${formatNGN(row['Order Total (NGN)'])}</td>
-                        <td class="px-6 py-4 text-white font-semibold text-sm text-right">${formatNGN(row['Ambassador Earning (NGN)'])}</td>
-                        <td class="px-6 py-4 text-center">
-                            <span class="text-xs font-semibold px-3 py-1.5 rounded-full ${isPaid ? 'badge-paid' : 'badge-unpaid'}">
-                                ${isPaid ? 'PAID' : 'PENDING'}
-                            </span>
-                        </td>`;
-                    tbody.appendChild(tr);
-                });
-            }
-
-            // Switch screens
-            document.getElementById('loginScreen').classList.add('hidden');
-            document.getElementById('dashboardScreen').classList.remove('hidden');
-            lucide.createIcons();
-        }
-
-        // ════════════════════════════════════════
-        // REFRESH
-        // ════════════════════════════════════════
-        async function refreshDashboard() {
-            const icon = document.getElementById('refreshIcon');
-            icon.classList.add('animate-spin');
-            await loadDashboardSilent();
-            icon.classList.remove('animate-spin');
-            document.getElementById('lastUpdated').textContent = new Date().toLocaleTimeString('en-NG');
-        }
-
-        async function loadDashboardSilent() {
-            try {
-                const ambRes  = await fetch(AMBASSADOR_CSV_URL + '&t=' + Date.now());
-                const ambCSV  = await ambRes.text();
-                const allRows = parseCSV(ambCSV);
-                const myRows  = allRows.filter(row =>
-                    (row['Referral Code'] || '').toUpperCase() === currentCode
-                );
-                renderDashboard(currentName, currentCode, myRows);
-            } catch(err) { console.error('Refresh failed:', err); }
-        }
-
-        // ════════════════════════════════════════
-        // COPY CODE
-        // ════════════════════════════════════════
-        function copyCode() {
-            navigator.clipboard.writeText(currentCode).then(() => {
-                const btn  = document.getElementById('copyBtnText');
-                btn.textContent = 'Copied!';
-                setTimeout(() => btn.textContent = 'Copy', 2000);
-            });
-        }
-
-        // ════════════════════════════════════════
-        // LOGIN HELPERS
-        // ════════════════════════════════════════
-        function showLoginError(msg) {
-            const el = document.getElementById('loginError');
-            document.getElementById('loginErrorMsg').textContent = msg;
-            el.classList.remove('hidden');
-            el.classList.add('flex');
-        }
-        function hideLoginError() {
-            const el = document.getElementById('loginError');
-            el.classList.add('hidden');
-            el.classList.remove('flex');
+        function backToLogin(message) {
+            S.token = ''; S.data = null; sessionStorage.removeItem('ambToken');
+            show($('dashboardScreen'), false); show($('loginScreen'), true);
+            show($('stepOtp'), false); show($('stepCode'), true); $('otpInput').value = '';
+            if (message) { $('loginErrorMsg').textContent = message; show($('loginHelp'), false); show($('loginError'), true); } else clearLoginError();
         }
 
         function logout() {
-            sessionStorage.removeItem('ambCode');
-            sessionStorage.removeItem('ambName');
-            currentCode = '';
-            currentName = '';
-            document.getElementById('codeInput').value = '';
-            document.getElementById('dashboardScreen').classList.add('hidden');
-            document.getElementById('loginScreen').classList.remove('hidden');
+            var t = S.token; if (t) getJson({ action: 'ambLogout', token: t }).catch(function () {});
+            $('codeInput').value = ''; backToLogin();
         }
 
-        // ════════════════════════════════════════
-        // AUTO LOGIN from session
-        // ════════════════════════════════════════
-        window.addEventListener('load', async () => {
-            const savedCode = sessionStorage.getItem('ambCode');
-            const savedName = sessionStorage.getItem('ambName');
-            if (savedCode) {
-                currentCode = savedCode;
-                currentName = savedName || savedCode;
-                document.getElementById('codeInput').value = savedCode;
-                try {
-                    const ambRes  = await fetch(AMBASSADOR_CSV_URL + '&t=' + Date.now());
-                    const ambCSV  = await ambRes.text();
-                    const allRows = parseCSV(ambCSV);
-                    const myRows  = allRows.filter(row =>
-                        (row['Referral Code'] || '').toUpperCase() === savedCode
-                    );
-                    renderDashboard(currentName, savedCode, myRows);
-                } catch(e) { console.warn('Auto-login failed', e); }
+        // ── dashboard ──
+        function refresh(silent) {
+            if (!S.token) return Promise.resolve();
+            var icon = $('refreshIcon'); if (!silent) icon.classList.add('animate-spin');
+            return getJson({ action: 'ambData', token: S.token }).then(function (r) {
+                icon.classList.remove('animate-spin');
+                if (r && r.ok) render(r); else backToLogin('Your session ended. Please sign in again.');
+            }).catch(function () { icon.classList.remove('animate-spin'); });
+        }
+
+        function render(d) {
+            S.data = d;
+            var st = d.stats, w = d.withdrawal;
+            $('dashAmbassadorName').textContent = d.name; $('dashCode').textContent = d.code; $('shareCodeDisplay').textContent = d.code;
+            $('statTotalEarnings').textContent = ngn(st.totalEarnings); $('statAvailable').textContent = ngn(st.available);
+            $('statPaid').textContent = ngn(st.paidOut); $('statReferrals').textContent = st.referrals;
+            $('statOrdersValue').textContent = ngn(st.ordersValue); $('statLastReferral').textContent = st.lastReferral || '-';
+            $('lastUpdated').textContent = new Date().toLocaleTimeString('en-NG');
+            setTimeout(function () { $('earningsBar').style.width = Math.min((st.totalEarnings / 500000) * 100, 100) + '%'; }, 250);
+            $('whatsappShareBtn').href = 'https://wa.me/?text=' + encodeURIComponent('Hey! I\'m a Timenon Ambassador 🖤\n\nUse my referral code *' + d.code + '* at timenon.org and you\'ll earn 10% cashback on your order!\n\nDifficult, Not Impossible. 🔥');
+
+            renderWithdrawal(w, st);
+
+            // withdrawal history
+            var hb = $('wdHistoryBody'); hb.innerHTML = '';
+            d.withdrawals.forEach(function (x) {
+                var tr = document.createElement('tr'); tr.className = 'earning-row';
+                tr.appendChild(td(x.date, 'px-6 py-4 text-zinc-400 whitespace-nowrap'));
+                tr.appendChild(td(x.id, 'px-6 py-4 text-zinc-500 text-xs font-mono'));
+                tr.appendChild(td(ngn(x.amount), 'px-6 py-4 text-white font-semibold text-right'));
+                tr.appendChild(badge(x.status === 'PAID' ? 'PAID' : x.status === 'REQUESTED' ? 'REQUESTED' : x.status || '-', x.status === 'PAID' ? 'badge-paid' : x.status === 'REQUESTED' ? 'badge-requested' : 'badge-other'));
+                hb.appendChild(tr);
+            });
+            show($('wdHistoryCard'), d.withdrawals.length > 0);
+
+            // referrals (built with textContent: customer names are typed by customers)
+            var tb = $('earningsTableBody'); tb.innerHTML = '';
+            d.referrals.forEach(function (x) {
+                var tr = document.createElement('tr'); tr.className = 'earning-row';
+                tr.appendChild(td(x.date, 'px-6 py-4 text-zinc-400 whitespace-nowrap'));
+                tr.appendChild(td(x.customer, 'px-6 py-4 text-white font-medium'));
+                tr.appendChild(td(x.ref.length > 18 ? x.ref.slice(0, 8) + '...' + x.ref.slice(-6) : x.ref, 'px-6 py-4 text-zinc-500 text-xs font-mono hidden md:table-cell'));
+                tr.appendChild(td(ngn(x.orderTotal), 'px-6 py-4 text-zinc-400 text-right hidden md:table-cell'));
+                tr.appendChild(td(ngn(x.earning), 'px-6 py-4 text-white font-semibold text-right'));
+                tr.appendChild(badge(x.paid ? 'PAID' : 'EARNED', x.paid ? 'badge-paid' : 'badge-requested'));
+                tb.appendChild(tr);
+            });
+            show($('tableEmpty'), d.referrals.length === 0); $('tableEmpty').classList.toggle('flex', d.referrals.length === 0);
+            show($('tableContainer'), d.referrals.length > 0);
+
+            show($('loginScreen'), false); show($('dashboardScreen'), true); lucide.createIcons();
+        }
+
+        function renderWithdrawal(w, st) {
+            ['wdClosed', 'wdPending', 'wdNone', 'wdForm'].forEach(function (id) { show($(id), false); });
+            if (w.openRequest) {
+                $('wdPendingText').textContent = 'You asked for ' + ngn(w.openRequest.amount) + ' (' + w.openRequest.id + '). We\'ll pay it to the account you gave us and update this page.';
+                show($('wdPending'), true);
+            } else if (!w.windowOpen) {
+                var n = daysBetween(w.today, w.nextWindow);
+                $('wdClosedText').textContent = 'Next withdrawal day: ' + niceDate(w.nextWindow) + ' (' + (n === 1 ? 'tomorrow' : 'in ' + n + ' days') + '). Your available balance is ' + ngn(w.available) + '.';
+                show($('wdClosed'), true);
+            } else if (w.available <= 0) {
+                show($('wdNone'), true);
+            } else {
+                $('wdAmount').textContent = ngn(w.available);
+                $('wdSubmitText').textContent = 'Request withdrawal of ' + ngn(w.available);
+                $('wdEmailHint').textContent = w.emailHint ? 'Use the email we sent your login code to (' + w.emailHint + ').' : '';
+                show($('wdForm'), true);
             }
+        }
+
+        // ── withdrawal form ──
+        var FIELD_IDS = { fullName: 'wdFullName', phone: 'wdPhone', email: 'wdEmail', accountNumber: 'wdAccount', bankName: 'wdBank' };
+        var FIELD_MSG = {
+            fullName: 'Enter your first and last name, as it appears on your bank account.',
+            phone: 'Enter a valid phone number (10 to 15 digits).',
+            email: 'Enter a valid email address.',
+            accountNumber: 'Account number must be exactly 10 digits.',
+            bankName: 'Enter your bank name.'
+        };
+        function wdError(msg, field) {
+            Object.keys(FIELD_IDS).forEach(function (k) { $(FIELD_IDS[k]).classList.remove('invalid'); });
+            if (field && FIELD_IDS[field]) { $(FIELD_IDS[field]).classList.add('invalid'); $(FIELD_IDS[field]).focus(); }
+            $('wdErrorMsg').textContent = msg || ''; show($('wdError'), !!msg);
+        }
+        function readForm() {
+            return {
+                fullName: $('wdFullName').value.trim().replace(/\s+/g, ' '), phone: $('wdPhone').value.trim(), email: $('wdEmail').value.trim().toLowerCase(),
+                accountNumber: $('wdAccount').value.replace(/\s+/g, ''), bankName: $('wdBank').value.trim()
+            };
+        }
+        function checkForm(f) {
+            if (!/^[A-Za-z][A-Za-z .'\-]{2,}$/.test(f.fullName) || f.fullName.split(' ').length < 2) return 'fullName';
+            if (!/^\+?\d{10,15}$/.test(f.phone.replace(/[\s\-()]/g, ''))) return 'phone';
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) return 'email';
+            if (!/^\d{10}$/.test(f.accountNumber)) return 'accountNumber';
+            if (f.bankName.length < 2) return 'bankName';
+            return '';
+        }
+        function wdSuccess(r) {
+            show($('wdForm'), false);
+            $('wdSuccessText').textContent = 'We received your request for ' + ngn(r.amount) + ' (' + r.requestId + '). A confirmation is on its way to your email. We\'ll pay it to the account you gave us.';
+            show($('wdSuccess'), true); refresh(true);
+        }
+        function submitWithdrawal(ev) {
+            ev.preventDefault(); if (S.busy) return;
+            wdError('');
+            var f = readForm(), bad = checkForm(f);
+            if (bad) { wdError(FIELD_MSG[bad], bad); return; }
+            if (!$('wdConfirm').checked) { wdError('Please confirm your details are correct.'); return; }
+            S.busy = true; $('wdSubmit').disabled = true; $('wdSubmitText').textContent = 'Sending…';
+            var body = Object.assign({ action: 'withdrawal', token: S.token }, f);
+            postJson(body).then(function (r) {
+                if (r && r.ok) { wdSuccess(r); return; }
+                var e = r && r.error;
+                if (e === 'session_expired') { backToLogin('Your session ended. Please sign in again.'); return; }
+                if (e === 'invalid_field') { wdError(FIELD_MSG[r.field] || 'Please check your details.', r.field); return; }
+                if (e === 'email_mismatch') { wdError('That is not the email we have on file. Use ' + (r.hint || 'the email you applied with') + '.', 'email'); return; }
+                if (e === 'window_closed' || e === 'request_pending' || e === 'no_balance') { refresh(true); wdError(e === 'window_closed' ? 'Withdrawals are only open on the 10th of the month.' : e === 'request_pending' ? 'You already have a withdrawal waiting to be paid.' : 'You have no balance to withdraw.'); return; }
+                if (e === 'no_email_on_file') { wdError("We don't have an email on file for you yet. Message us on WhatsApp and we'll add it."); return; }
+                wdError('We could not send your request. Please try again in a moment.');
+            }).catch(function () {
+                // The request may have reached us even though the reply didn't: check before telling the ambassador to retry
+                refresh(true).then(function () {
+                    if (S.data && S.data.withdrawal && S.data.withdrawal.openRequest) { wdSuccess({ amount: S.data.withdrawal.openRequest.amount, requestId: S.data.withdrawal.openRequest.id }); }
+                    else wdError('We could not confirm your request. Check your connection and try again.');
+                });
+            }).then(function () { S.busy = false; $('wdSubmit').disabled = false; if (S.data && S.data.withdrawal) $('wdSubmitText').textContent = 'Request withdrawal of ' + ngn(S.data.withdrawal.available); });
+        }
+
+        // ── wire up ──
+        $('sendBtn').addEventListener('click', function () { sendCode(false); });
+        $('codeInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') sendCode(false); });
+        $('codeInput').addEventListener('input', function () { this.value = this.value.toUpperCase(); });
+        $('verifyBtn').addEventListener('click', verifyCode);
+        $('otpInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') verifyCode(); });
+        $('otpInput').addEventListener('input', function () { this.value = this.value.replace(/\D/g, '').slice(0, 6); });
+        $('resendBtn').addEventListener('click', function () { sendCode(true); });
+        $('changeCodeBtn').addEventListener('click', function () { backToLogin(); });
+        $('refreshBtn').addEventListener('click', function () { refresh(false); });
+        $('logoutBtn').addEventListener('click', logout);
+        $('wdForm').addEventListener('submit', submitWithdrawal);
+        $('copyBtn').addEventListener('click', function () {
+            if (!S.data) return;
+            navigator.clipboard.writeText(S.data.code).then(function () { $('copyBtnText').textContent = 'Copied!'; setTimeout(function () { $('copyBtnText').textContent = 'Copy'; }, 2000); });
         });
+
+        // reopen with the saved session (it lasts 2 hours)
+        var saved = sessionStorage.getItem('ambToken');
+        if (saved) { S.token = saved; refresh(true).then(function () { if (!S.data) backToLogin(); }); }
+    })();
     </script>
 </body>
 </html>
