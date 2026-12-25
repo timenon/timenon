@@ -603,6 +603,68 @@
             0%, 100% { transform: scale(1); }
             50%       { transform: scale(1.2); }
         }
+    
+        /* ── Timenon light editorial theme ── */
+        body.light-theme { background:#fff !important; color:#171717 !important; }
+        body.light-theme .noise { opacity:.012; }
+        body.light-theme [class~="bg-black"], body.light-theme [class~="bg-zinc-950"], body.light-theme [class~="bg-zinc-900"], body.light-theme [class~="bg-zinc-800"] { background-color:#fff !important; }
+        body.light-theme [class~="bg-zinc-950/90"], body.light-theme [class~="bg-black/90"], body.light-theme [class~="bg-black/80"] { background-color:rgba(255,255,255,.94) !important; }
+        body.light-theme [class~="text-white"], body.light-theme [class~="text-zinc-100"], body.light-theme [class~="text-zinc-200"], body.light-theme [class~="text-zinc-300"] { color:#171717 !important; }
+        body.light-theme [class~="text-zinc-400"], body.light-theme [class~="text-zinc-500"], body.light-theme [class~="text-zinc-600"] { color:#737373 !important; }
+        body.light-theme [class~="border-zinc-700"], body.light-theme [class~="border-zinc-800"], body.light-theme [class~="border-zinc-900"] { border-color:#e5e5e5 !important; }
+        body.light-theme .hero-text { background:linear-gradient(180deg,#171717 0%,#737373 100%); -webkit-background-clip:text; background-clip:text; }
+        body.light-theme .magnetic-btn.bg-white, body.light-theme a.bg-white, body.light-theme button.bg-white { background:#171717 !important; color:#fff !important; }
+        body.light-theme .magnetic-btn.bg-white:hover, body.light-theme a.bg-white:hover, body.light-theme button.bg-white:hover { background:#404040 !important; }
+        body.light-theme .paystack-btn { color:#fff !important; }
+        body.light-theme .ambassador-card { background:#fff; border-color:#e5e5e5; }
+        body.light-theme .perk-pill { background:#f5f5f5; border-color:#e5e5e5; }
+        body.light-theme .amb-form-input { background:#fafafa; border-color:#d4d4d4; color:#171717; }
+        body.light-theme .amb-form-input::placeholder { color:#a3a3a3; }
+        body.light-theme .cart-scroll-area { scrollbar-color:#d4d4d4 #f5f5f5; }
+        body.light-theme .cart-scroll-area::-webkit-scrollbar-track { background:#f5f5f5; }
+        body.light-theme .cart-scroll-area::-webkit-scrollbar-thumb { background:#d4d4d4; }
+        body.light-theme .courier-option { background:#fff; border-color:#e5e5e5; }
+        body.light-theme .courier-option.selected { background:#f5f5f5; border-color:#171717; }
+        body.light-theme .size-option.selected { background:#171717; color:#fff; border-color:#171717; }
+        body.light-theme .gallery-overlay { background:linear-gradient(to top,rgba(0,0,0,.65),transparent); }
+        body.light-theme .sidebar-trigger { color:#171717; border-color:#d4d4d4; background:#fff; }
+        body.light-theme footer a:has(i[data-lucide]) { color:#171717 !important; }
+        body.light-theme .store-product-card { min-width:0; }
+        body.light-theme .store-product-card img { transition:transform .5s ease; }
+        body.light-theme .store-product-card button:hover img { transform:scale(1.025); }
+        body.light-theme .paystack-btn { background:#000 !important; color:#fff !important; }
+        .sidebar-backdrop { position:fixed; inset:0; z-index:90; background:rgba(0,0,0,.35); opacity:0; visibility:hidden; transition:opacity .25s ease,visibility .25s ease; }
+        .sidebar-backdrop.open { opacity:1; visibility:visible; }
+        .site-sidebar { position:fixed; z-index:100; top:0; right:0; width:min(390px,88vw); height:100dvh; padding:30px; background:#fff; color:#171717; box-shadow:-20px 0 60px rgba(0,0,0,.12); transform:translateX(105%); transition:transform .35s cubic-bezier(.2,.8,.2,1); display:flex; flex-direction:column; }
+        .site-sidebar.open { transform:translateX(0); }
+        .sidebar-links a { display:flex; align-items:center; justify-content:space-between; padding:17px 0; border-bottom:1px solid #f0f0f0; font-size:1.05rem; font-weight:600; letter-spacing:-.02em; }
+        .sidebar-links a:hover { color:#737373; }
+        .sidebar-links svg { width:17px; height:17px; color:#a3a3a3; }
+        body.drawer-open { overflow:hidden; }
+        /* Dedicated ambassador page: retain the original application and scripts, hide storefront sections. */
+        body.ambassador-page > *:not(#navbar):not(#ambassador):not(footer):not(.noise):not(#sidebarBackdrop):not(#siteSidebar):not(#cartOverlay) { display:none !important; }
+        body.ambassador-page #navbar { position:relative !important; background:#fff; border-bottom:1px solid #eee; }
+        body.ambassador-page #ambassador { display:block !important; padding-top:5rem; background:#fff !important; }
+        body.ambassador-page footer { display:block !important; background:#fafafa !important; }
+        body.ambassador-page #cartOverlay { display:none !important; }
+        @media (max-width:767px) { .site-sidebar { padding:24px; } body.light-theme #navbar { padding-left:1rem; padding-right:1rem; } }
+        
+
+        /* Final storefront refinements */
+        .site-sidebar { left:0; right:auto; transform:translateX(-105%); box-shadow:20px 0 60px rgba(0,0,0,.12); }
+        .site-sidebar.open { transform:translateX(0); }
+        .store-product-card .mt-3.w-full { border:1px solid #171717 !important; }
+        @media (max-width:767px) {
+            body.light-theme #navbar { padding-left:1rem; padding-right:1rem; }
+            #navbar .mobile-nav-inner { position:relative; display:flex; justify-content:space-between; gap:8px; }
+            #navbar .mobile-brand { position:absolute; left:50%; transform:translateX(-50%); white-space:nowrap; font-size:1.2rem; }
+            #navbar #sidebarToggle { flex:0 0 40px; width:40px; height:40px; }
+            #navbar .mobile-cart-button { flex:0 0 auto; padding:.65rem .9rem; }
+            #navbar .desktop-nav-links { display:none !important; }
+        }
+        @media (min-width:768px) {
+            #navbar .mobile-brand { margin-right:auto; margin-left:1.5rem; }
+        }
     </style>
     <!-- Meta Pixel Code -->
     <script>
@@ -622,7 +684,31 @@
     /></noscript>
     <!-- End Meta Pixel Code -->
 </head>
-<body class="bg-black text-white overflow-x-hidden selection:bg-white selection:text-black">
+<body class="light-theme bg-white text-neutral-900 overflow-x-hidden selection:bg-neutral-900 selection:text-white">
+
+    <!-- Site navigation drawer -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" onclick="toggleSidebar(false)" aria-hidden="true"></div>
+    <aside id="siteSidebar" class="site-sidebar" aria-label="Main navigation" aria-hidden="true">
+        <div class="flex items-center justify-between pb-8 border-b border-neutral-200">
+            <a href="index.html" class="font-display text-2xl font-bold tracking-tight">TIMENON<span class="text-neutral-400">.</span></a>
+            <button type="button" onclick="toggleSidebar(false)" aria-label="Close navigation menu" class="w-10 h-10 rounded-full border border-neutral-200 flex items-center justify-center hover:bg-neutral-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <p class="text-xs uppercase tracking-[.24em] text-neutral-400 mt-8 mb-4">Explore Timenon</p>
+        <nav class="sidebar-links flex flex-col">
+            <a href="index.html">Home <i data-lucide="arrow-up-right"></i></a>
+            <a href="index.html#philosophy" onclick="toggleSidebar(false)">Philosophy <i data-lucide="arrow-up-right"></i></a>
+            <a href="index.html#products" onclick="toggleSidebar(false)">Products <i data-lucide="arrow-up-right"></i></a>
+            <a href="index.html#gallery" onclick="toggleSidebar(false)">Gallery <i data-lucide="arrow-up-right"></i></a>
+            <a href="index.html#community" onclick="toggleSidebar(false)">Community <i data-lucide="arrow-up-right"></i></a>
+            <a href="ambassador.html">Ambassador Program <i data-lucide="arrow-up-right"></i></a>
+            <a href="index.html#reviews" onclick="toggleSidebar(false)">Reviews <i data-lucide="arrow-up-right"></i></a>
+            <a href="index.html#story" onclick="toggleSidebar(false)">Our Story <i data-lucide="arrow-up-right"></i></a>
+        </nav>
+        <div class="mt-auto pt-8 border-t border-neutral-200">
+            <p class="text-sm text-neutral-500 mb-4">Difficult, Not Impossible.</p>
+            <a href="https://wa.me/2349014067515" class="inline-flex items-center gap-2 text-sm font-semibold">Contact us <i data-lucide="arrow-up-right" class="w-4 h-4"></i></a>
+        </div>
+    </aside>
 
     <div class="noise"></div>
 
@@ -1015,9 +1101,8 @@
 
             <!-- Pay Button — inside scroll so it's always reachable -->
             <div class="px-6 pt-4 pb-10">
-                <button onclick="checkoutWithPaystack()" class="paystack-btn w-full text-white py-4 rounded-full font-semibold flex items-center justify-center gap-2 transition-all hover:scale-[1.02]">
-                    <span>Pay with Paystack</span>
-                    <i data-lucide="lock" class="w-4 h-4"></i>
+                <button onclick="checkoutWithPaystack()" class="paystack-btn w-full bg-black text-white py-4 rounded-full font-semibold flex items-center justify-center gap-2 transition-all hover:bg-neutral-800">
+                    <span>Checkout</span>
                 </button>
                 <p class="text-center text-zinc-600 text-xs mt-3">Secure payment powered by Paystack</p>
             </div>
@@ -1027,18 +1112,20 @@
 
     <!-- Navigation -->
     <nav class="fixed top-0 w-full z-40 px-6 py-6 transition-all duration-300" id="navbar">
-        <div class="max-w-7xl mx-auto flex justify-between items-center">
-            <a href="#" class="font-display text-2xl font-bold tracking-tighter glitch-text" data-text="TIMENON">TIMENON</a>
-            <div class="hidden md:flex items-center gap-8">
+        <div class="max-w-7xl mx-auto flex items-center justify-between mobile-nav-inner">
+            <button type="button" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-controls="siteSidebar" aria-expanded="false" id="sidebarToggle" class="sidebar-trigger inline-flex items-center justify-center w-11 h-11 rounded-full border border-zinc-700 hover:border-white transition-colors">
+                <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+            <a href="#" class="font-display text-2xl font-bold tracking-tighter glitch-text mobile-brand" data-text="TIMENON">TIMENON</a>
+            <div class="hidden md:flex items-center gap-8 desktop-nav-links">
                 <a href="#philosophy" class="text-sm font-medium text-zinc-400 hover:text-white transition-colors">Philosophy</a>
                 <a href="#products" class="text-sm font-medium text-zinc-400 hover:text-white transition-colors">Products</a>
                 <a href="#gallery" class="text-sm font-medium text-zinc-400 hover:text-white transition-colors">Gallery</a>
                 <a href="#community" class="text-sm font-medium text-zinc-400 hover:text-white transition-colors">Community</a>
-                <a href="#ambassador" class="text-sm font-medium text-zinc-400 hover:text-white transition-colors">Ambassador</a>
                 <a href="#reviews" class="text-sm font-medium text-zinc-400 hover:text-white transition-colors">Reviews</a>
                 <a href="#story" class="text-sm font-medium text-zinc-400 hover:text-white transition-colors">Story</a>
             </div>
-            <button onclick="toggleCart()" class="relative magnetic-btn bg-white text-black px-6 py-3 rounded-full text-sm font-semibold hover:bg-zinc-200 transition-colors flex items-center gap-2">
+            <button onclick="toggleCart()" class="relative magnetic-btn bg-white text-black px-6 py-3 rounded-full text-sm font-semibold hover:bg-zinc-200 transition-colors flex items-center gap-2 mobile-cart-button">
                 <i data-lucide="shopping-bag" class="w-4 h-4"></i>
                 <span>Cart</span>
                 <span id="cartCount" class="absolute -top-2 -right-2 bg-zinc-900 text-white text-xs rounded-full w-6 h-6 flex items-center justify-center font-bold border-2 border-white hidden">0</span>
@@ -1096,267 +1183,78 @@
     </div>
 
     <!-- Products -->
-    <section id="products" class="py-32 px-6">
+    <section id="products" class="py-20 md:py-28 px-4 md:px-6">
         <div class="max-w-7xl mx-auto">
-
-            <!-- Header -->
-            <div class="text-center mb-6 reveal">
-                <p class="text-zinc-500 text-sm tracking-[0.3em] uppercase mb-4">The Collection</p>
-                <h2 class="font-display text-4xl md:text-6xl font-bold mb-4">Where are you <span class="text-zinc-500">on the journey?</span></h2>
-                <p class="text-zinc-400 max-w-2xl mx-auto text-lg">Every piece marks a stage. Pick the one that's true for you today.</p>
+            <div class="text-center mb-10 md:mb-14 reveal">
+                <p class="text-zinc-500 text-xs md:text-sm tracking-[0.3em] uppercase mb-3">The Collection</p>
+                <h2 class="font-display text-3xl md:text-5xl font-bold">The Timenon Collection</h2>
             </div>
-
-            <!-- Journey path indicator -->
-            <div class="flex items-center justify-center gap-0 mb-20 reveal">
-                <div class="flex flex-col items-center">
-                    <div class="w-10 h-10 rounded-full bg-zinc-800 border-2 border-zinc-600 flex items-center justify-center text-lg">🌱</div>
-                    <span class="text-zinc-500 text-xs mt-2 tracking-wider uppercase">Dreamer</span>
-                </div>
-                <div class="flex-1 max-w-[80px] h-px bg-gradient-to-r from-zinc-600 to-zinc-700 mx-2"></div>
-                <div class="flex flex-col items-center">
-                    <div class="w-10 h-10 rounded-full bg-zinc-800 border-2 border-zinc-500 flex items-center justify-center text-lg">⚡</div>
-                    <span class="text-zinc-500 text-xs mt-2 tracking-wider uppercase">Believer</span>
-                </div>
-                <div class="flex-1 max-w-[80px] h-px bg-gradient-to-r from-zinc-700 to-white/40 mx-2"></div>
-                <div class="flex flex-col items-center">
-                    <div class="w-10 h-10 rounded-full bg-white/10 border-2 border-white/60 flex items-center justify-center text-lg">🔥</div>
-                    <span class="text-zinc-300 text-xs mt-2 tracking-wider uppercase font-semibold">Achiever</span>
-                </div>
+            <div class="grid grid-cols-2 gap-3 sm:gap-5 md:gap-7">
+                <article class="store-product-card reveal">
+                    <button type="button" onclick="openProductModal('t1','Black')" class="block w-full text-left">
+                        <div class="aspect-[4/5] overflow-hidden rounded-xl md:rounded-2xl bg-neutral-100"><img src="assets/images/T1Black.jpg" alt="Timenon T1 Black" class="w-full h-full object-cover"></div>
+                    </button>
+                    <div class="pt-3 md:pt-4">
+                        <h3 class="font-semibold text-sm md:text-lg">Timenon T1 Black</h3>
+                        <p class="text-sm md:text-base text-neutral-600 mt-1"><span class="text-neutral-400 line-through text-xs md:text-sm mr-2">₦39,900</span><span class="font-semibold text-neutral-900">₦25,000</span></p>
+                        <button onclick="openProductModal('t1','Black')" class="mt-3 w-full bg-black text-white rounded-full py-2.5 md:py-3 text-xs md:text-sm font-semibold hover:bg-neutral-800 transition-colors">Add to Cart</button>
+                    </div>
+                </article>
+                <article class="store-product-card reveal">
+                    <button type="button" onclick="openProductModal('t1','Grey')" class="block w-full text-left">
+                        <div class="aspect-[4/5] overflow-hidden rounded-xl md:rounded-2xl bg-neutral-100"><img src="assets/images/T1Grey.jpg" alt="Timenon T1 Grey" class="w-full h-full object-cover"></div>
+                    </button>
+                    <div class="pt-3 md:pt-4">
+                        <h3 class="font-semibold text-sm md:text-lg">Timenon T1 Grey</h3>
+                        <p class="text-sm md:text-base text-neutral-600 mt-1"><span class="text-neutral-400 line-through text-xs md:text-sm mr-2">₦39,900</span><span class="font-semibold text-neutral-900">₦25,000</span></p>
+                        <button onclick="openProductModal('t1','Grey')" class="mt-3 w-full bg-black text-white rounded-full py-2.5 md:py-3 text-xs md:text-sm font-semibold hover:bg-neutral-800 transition-colors">Add to Cart</button>
+                    </div>
+                </article>
+                <article class="store-product-card reveal">
+                    <button type="button" onclick="openProductModal('t1pro','Black')" class="block w-full text-left">
+                        <div class="aspect-[4/5] overflow-hidden rounded-xl md:rounded-2xl bg-neutral-100"><img src="assets/images/proBlack.jpg" alt="Timenon T1 Pro Black" class="w-full h-full object-cover"></div>
+                    </button>
+                    <div class="pt-3 md:pt-4">
+                        <h3 class="font-semibold text-sm md:text-lg">Timenon T1 Pro Black</h3>
+                        <p class="text-sm md:text-base text-neutral-600 mt-1"><span class="text-neutral-400 line-through text-xs md:text-sm mr-2">₦49,900</span><span class="font-semibold text-neutral-900">₦30,000</span></p>
+                        <button onclick="openProductModal('t1pro','Black')" class="mt-3 w-full bg-black text-white rounded-full py-2.5 md:py-3 text-xs md:text-sm font-semibold hover:bg-neutral-800 transition-colors">Add to Cart</button>
+                    </div>
+                </article>
+                <article class="store-product-card reveal">
+                    <button type="button" onclick="openProductModal('t1pro','Grey')" class="block w-full text-left">
+                        <div class="aspect-[4/5] overflow-hidden rounded-xl md:rounded-2xl bg-neutral-100"><img src="assets/images/proGrey.jpg" alt="Timenon T1 Pro Grey" class="w-full h-full object-cover"></div>
+                    </button>
+                    <div class="pt-3 md:pt-4">
+                        <h3 class="font-semibold text-sm md:text-lg">Timenon T1 Pro Grey</h3>
+                        <p class="text-sm md:text-base text-neutral-600 mt-1"><span class="text-neutral-400 line-through text-xs md:text-sm mr-2">₦49,900</span><span class="font-semibold text-neutral-900">₦30,000</span></p>
+                        <button onclick="openProductModal('t1pro','Grey')" class="mt-3 w-full bg-black text-white rounded-full py-2.5 md:py-3 text-xs md:text-sm font-semibold hover:bg-neutral-800 transition-colors">Add to Cart</button>
+                    </div>
+                </article>
+                <article class="store-product-card reveal">
+                    <button type="button" onclick="openProductModal('aero1','Black')" class="block w-full text-left">
+                        <div class="aspect-[4/5] overflow-hidden rounded-xl md:rounded-2xl bg-neutral-100"><img src="assets/images/Timenon3.jpg" alt="Timenon Aero1 Black" class="w-full h-full object-cover"></div>
+                    </button>
+                    <div class="pt-3 md:pt-4">
+                        <h3 class="font-semibold text-sm md:text-lg">Timenon Aero1 Black</h3>
+                        <p class="text-sm md:text-base text-neutral-600 mt-1"><span class="text-neutral-400 line-through text-xs md:text-sm mr-2">₦9,900</span><span class="font-semibold text-neutral-900">₦5,000</span></p>
+                        <button onclick="openProductModal('aero1','Black')" class="mt-3 w-full bg-black text-white rounded-full py-2.5 md:py-3 text-xs md:text-sm font-semibold hover:bg-neutral-800 transition-colors">Add to Cart</button>
+                    </div>
+                </article>
+                <article class="store-product-card reveal">
+                    <button type="button" onclick="openProductModal('aero1','Grey')" class="block w-full text-left">
+                        <div class="aspect-[4/5] overflow-hidden rounded-xl md:rounded-2xl bg-neutral-100"><img src="assets/images/Timenon3Grey.jpg" alt="Timenon Aero1 Grey" class="w-full h-full object-cover"></div>
+                    </button>
+                    <div class="pt-3 md:pt-4">
+                        <h3 class="font-semibold text-sm md:text-lg">Timenon Aero1 Grey</h3>
+                        <p class="text-sm md:text-base text-neutral-600 mt-1"><span class="text-neutral-400 line-through text-xs md:text-sm mr-2">₦9,900</span><span class="font-semibold text-neutral-900">₦5,000</span></p>
+                        <button onclick="openProductModal('aero1','Grey')" class="mt-3 w-full bg-black text-white rounded-full py-2.5 md:py-3 text-xs md:text-sm font-semibold hover:bg-neutral-800 transition-colors">Add to Cart</button>
+                    </div>
+                </article>
             </div>
-
-            <!-- ── LEVEL 01: THE DREAMER ── -->
-            <div class="mb-32 reveal">
-                <div class="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
-                    <!-- Image -->
-                    <div class="product-card group order-1">
-                        <div class="aspect-[3/4] bg-zinc-900 rounded-3xl overflow-hidden relative">
-                            <img src="assets/images/Timenon3.jpg" alt="Aero1 Cap" class="product-image absolute inset-0 w-full h-full object-cover">
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div>
-                            <!-- Level badge -->
-                            <div class="absolute top-5 left-5 flex items-center gap-2 bg-black/60 backdrop-blur-md border border-zinc-700 rounded-full px-4 py-2">
-                                <span class="text-sm">🌱</span>
-                                <span class="text-white text-xs font-semibold tracking-wider uppercase">Level 01</span>
-                            </div>
-                            <!-- Color dots -->
-                            <div class="absolute bottom-5 left-5 flex gap-2">
-                                <div class="w-6 h-6 rounded-full bg-black border-2 border-white"></div>
-                                <div class="w-6 h-6 rounded-full bg-zinc-500 border-2 border-zinc-400"></div>
-                            </div>
-                            <!-- Price on image -->
-                            <div class="absolute bottom-5 right-5 bg-black/70 backdrop-blur-md rounded-xl px-4 py-2">
-                                <span class="font-mono text-white font-bold">NGN 5,000</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Content -->
-                    <div class="order-2 flex flex-col justify-center">
-                        <div class="inline-flex items-center gap-2 bg-zinc-900 border border-zinc-800 rounded-full px-4 py-2 mb-6 w-fit">
-                            <span class="text-sm">🌱</span>
-                            <span class="text-zinc-400 text-xs tracking-[0.2em] uppercase font-medium">The Dreamer</span>
-                        </div>
-                        <h3 class="font-display text-4xl md:text-5xl font-bold mb-2">Aero1 Cap</h3>
-                        <p class="text-zinc-500 text-sm mb-6 tracking-wider uppercase">One Size &nbsp;·&nbsp; Black &amp; Grey</p>
-
-                        <p class="text-zinc-300 text-lg leading-relaxed mb-8">
-                            The vision is clear. Nobody else can see it yet. Wear it as proof that you're starting.
-                        </p>
-
-                        <!-- Traits -->
-                        <div class="space-y-3 mb-10">
-                            <div class="flex items-center gap-3 text-sm text-zinc-400">
-                                <div class="w-1.5 h-1.5 rounded-full bg-zinc-500 flex-shrink-0"></div>
-                                You have a dream that most people can't see yet
-                            </div>
-                            <div class="flex items-center gap-3 text-sm text-zinc-400">
-                                <div class="w-1.5 h-1.5 rounded-full bg-zinc-500 flex-shrink-0"></div>
-                                You're at the beginning of something great
-                            </div>
-                            <div class="flex items-center gap-3 text-sm text-zinc-400">
-                                <div class="w-1.5 h-1.5 rounded-full bg-zinc-500 flex-shrink-0"></div>
-                                You refuse to let the dream stay just a dream
-                            </div>
-                        </div>
-
-                        <button onclick="openProductModal('aero1')" class="magnetic-btn bg-white text-black px-8 py-4 rounded-full font-semibold hover:bg-zinc-200 transition-all inline-flex items-center gap-2 w-fit">
-                            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
-                            I'm a Dreamer — NGN 5,000
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Divider -->
-            <div class="flex items-center gap-4 mb-32 reveal">
-                <div class="flex-1 h-px bg-zinc-800"></div>
-                <div class="flex items-center gap-2 text-zinc-600 text-xs tracking-widest uppercase">
-                    <span>Level Up</span>
-                    <i data-lucide="chevrons-right" class="w-4 h-4"></i>
-                </div>
-                <div class="flex-1 h-px bg-zinc-800"></div>
-            </div>
-
-            <!-- ── LEVEL 02: THE BELIEVER ── -->
-            <div class="mb-32 reveal">
-                <div class="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
-                    <!-- Content -->
-                    <div class="flex flex-col justify-center order-2">
-                        <div class="inline-flex items-center gap-2 bg-zinc-900 border border-zinc-800 rounded-full px-4 py-2 mb-6 w-fit">
-                            <span class="text-sm">⚡</span>
-                            <span class="text-zinc-400 text-xs tracking-[0.2em] uppercase font-medium">The Believer</span>
-                        </div>
-                        <h3 class="font-display text-4xl md:text-5xl font-bold mb-2">Timenon T1</h3>
-                        <p class="text-zinc-500 text-sm mb-6 tracking-wider uppercase">Sizes: L, XL &nbsp;·&nbsp; Black &amp; Grey</p>
-
-                        <p class="text-zinc-300 text-lg leading-relaxed mb-8">
-                            You're building, even when the results aren't showing yet. Minimal. Quiet. Intentional.
-                        </p>
-
-                        <!-- Traits -->
-                        <div class="space-y-3 mb-10">
-                            <div class="flex items-center gap-3 text-sm text-zinc-400">
-                                <div class="w-1.5 h-1.5 rounded-full bg-zinc-500 flex-shrink-0"></div>
-                                You're actively working on your dream right now
-                            </div>
-                            <div class="flex items-center gap-3 text-sm text-zinc-400">
-                                <div class="w-1.5 h-1.5 rounded-full bg-zinc-500 flex-shrink-0"></div>
-                                You believe in it even when others don't see it
-                            </div>
-                            <div class="flex items-center gap-3 text-sm text-zinc-400">
-                                <div class="w-1.5 h-1.5 rounded-full bg-zinc-500 flex-shrink-0"></div>
-                                You show up every day — in silence, with purpose
-                            </div>
-                        </div>
-
-                        <div class="flex items-center gap-4 flex-wrap">
-                            <button onclick="openProductModal('t1')" class="magnetic-btn bg-white text-black px-8 py-4 rounded-full font-semibold hover:bg-zinc-200 transition-all inline-flex items-center gap-2">
-                                <i data-lucide="shopping-bag" class="w-4 h-4"></i>
-                                I'm a Believer — NGN 25,000
-                            </button>
-                            <span class="bg-white text-black text-xs font-bold px-3 py-1.5 rounded-full">NEW</span>
-                        </div>
-                    </div>
-
-                    <!-- Image -->
-                    <div class="product-card group order-1">
-                        <div class="aspect-[3/4] bg-zinc-900 rounded-3xl overflow-hidden relative">
-                            <img src="assets/images/T1Black.jpg" alt="Timenon T1" class="product-image absolute inset-0 w-full h-full object-cover">
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div>
-                            <!-- Level badge -->
-                            <div class="absolute top-5 left-5 flex items-center gap-2 bg-black/60 backdrop-blur-md border border-zinc-700 rounded-full px-4 py-2">
-                                <span class="text-sm">⚡</span>
-                                <span class="text-white text-xs font-semibold tracking-wider uppercase">Level 02</span>
-                            </div>
-                            <!-- Color dots -->
-                            <div class="absolute bottom-5 left-5 flex gap-2">
-                                <div class="w-6 h-6 rounded-full bg-black border-2 border-white"></div>
-                                <div class="w-6 h-6 rounded-full bg-zinc-500 border-2 border-zinc-400"></div>
-                            </div>
-                            <!-- Price on image -->
-                            <div class="absolute bottom-5 right-5 bg-black/70 backdrop-blur-md rounded-xl px-4 py-2">
-                                <span class="font-mono text-white font-bold">NGN 25,000</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Divider -->
-            <div class="flex items-center gap-4 mb-32 reveal">
-                <div class="flex-1 h-px bg-gradient-to-r from-zinc-800 to-white/20"></div>
-                <div class="flex items-center gap-2 text-zinc-400 text-xs tracking-widest uppercase font-semibold">
-                    <span>The Summit</span>
-                    <i data-lucide="chevrons-right" class="w-4 h-4"></i>
-                </div>
-                <div class="flex-1 h-px bg-gradient-to-l from-zinc-800 to-white/20"></div>
-            </div>
-
-            <!-- ── LEVEL 03: THE ACHIEVER ── -->
-            <div class="mb-20 reveal">
-                <div class="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
-                    <!-- Image -->
-                    <div class="product-card group order-1 relative">
-                        <div class="aspect-[3/4] bg-zinc-900 rounded-3xl overflow-hidden relative">
-                            <img src="assets/images/proBlack.jpg" alt="Timenon T1 Pro" class="product-image absolute inset-0 w-full h-full object-cover">
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div>
-                            <!-- Level badge -->
-                            <div class="absolute top-5 left-5 flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/30 rounded-full px-4 py-2">
-                                <span class="text-sm">🔥</span>
-                                <span class="text-white text-xs font-semibold tracking-wider uppercase">Level 03</span>
-                            </div>
-                            <!-- Color dots -->
-                            <div class="absolute bottom-5 left-5 flex gap-2">
-                                <div class="w-6 h-6 rounded-full bg-black border-2 border-white"></div>
-                                <div class="w-6 h-6 rounded-full bg-zinc-500 border-2 border-zinc-400"></div>
-                            </div>
-                            <!-- Price on image -->
-                            <div class="absolute bottom-5 right-5 bg-black/70 backdrop-blur-md rounded-xl px-4 py-2">
-                                <span class="font-mono text-white font-bold">NGN 30,000</span>
-                            </div>
-                        </div>
-                        <!-- Inscription callout -->
-                        <div class="absolute -bottom-6 left-1/2 -translate-x-1/2 w-max bg-zinc-900 border border-zinc-700 rounded-full px-5 py-2 flex items-center gap-2">
-                            <i data-lucide="pen-tool" class="w-3 h-3 text-zinc-400"></i>
-                            <span class="text-zinc-400 text-xs italic">"Difficult, Not Impossible"</span>
-                            <span class="text-zinc-600 text-xs">— inscribed at the back</span>
-                        </div>
-                    </div>
-
-                    <!-- Content -->
-                    <div class="order-2 flex flex-col justify-center">
-                        <div class="inline-flex items-center gap-2 bg-white/5 border border-white/20 rounded-full px-4 py-2 mb-6 w-fit">
-                            <span class="text-sm">🔥</span>
-                            <span class="text-zinc-300 text-xs tracking-[0.2em] uppercase font-semibold">The Achiever</span>
-                        </div>
-                        <h3 class="font-display text-4xl md:text-5xl font-bold mb-2">Timenon T1 Pro</h3>
-                        <p class="text-zinc-500 text-sm mb-6 tracking-wider uppercase">Sizes: L, XL &nbsp;·&nbsp; Black &amp; Grey</p>
-
-                        <p class="text-zinc-300 text-lg leading-relaxed mb-8">
-                            Bold on the chest. “Difficult, Not Impossible” across the back. For the one building toward the summit, or already standing on it.
-                        </p>
-
-                        <!-- Traits -->
-                        <div class="space-y-3 mb-10">
-                            <div class="flex items-center gap-3 text-sm text-zinc-400">
-                                <div class="w-1.5 h-1.5 rounded-full bg-white/50 flex-shrink-0"></div>
-                                You're building toward something big, or already standing on it
-                            </div>
-                            <div class="flex items-center gap-3 text-sm text-zinc-400">
-                                <div class="w-1.5 h-1.5 rounded-full bg-white/50 flex-shrink-0"></div>
-                                You know it's difficult, not impossible
-                            </div>
-                            <div class="flex items-center gap-3 text-sm text-zinc-400">
-                                <div class="w-1.5 h-1.5 rounded-full bg-white/50 flex-shrink-0"></div>
-                                You inspire others just by showing up
-                            </div>
-                        </div>
-
-                        <button onclick="openProductModal('t1pro')" class="pulse-ring magnetic-btn bg-white text-black px-8 py-4 rounded-full font-semibold hover:bg-zinc-200 transition-all inline-flex items-center gap-2 w-fit">
-                            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
-                            I'm an Achiever — NGN 30,000
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Not sure which level -->
-            <div class="text-center reveal">
-                <p class="text-zinc-400 text-base">Not sure which level you are? <a href="https://wa.me/2349014067515?text=Hi%20Timenon!%20Help%20me%20choose%20my%20level." target="_blank" rel="noopener noreferrer" class="text-white underline underline-offset-4 hover:text-zinc-300 transition-colors">Message us on WhatsApp</a> and we'll help you choose.</p>
-            </div>
-
-            <!-- Free Shipping Banner -->
-            <div class="mt-24 reveal">
-                <div class="bg-zinc-900/50 border border-zinc-800 rounded-2xl p-8 text-center">
-                    <div class="flex items-center justify-center gap-3 mb-3">
-                        <i data-lucide="truck" class="w-6 h-6 text-green-400"></i>
-                        <h3 class="font-display text-2xl font-bold">Free Delivery in Uyo</h3>
-                    </div>
-                    <p class="text-zinc-400 mb-4">All orders within Uyo ship free. Everywhere else in Nigeria gets standard delivery rates.</p>
-                    <div class="inline-flex items-center gap-2 bg-green-500/10 border border-green-500/20 rounded-full px-5 py-2">
-                        <i data-lucide="gift" class="w-4 h-4 text-green-400"></i>
-                        <span class="text-green-400 text-sm font-medium">Free delivery nationwide on orders over NGN 100,000</span>
-                    </div>
-                </div>
+            <div class="mt-12 rounded-2xl border border-neutral-200 bg-neutral-50 p-6 md:p-8 text-center">
+                <h3 class="font-display text-xl md:text-2xl font-bold mb-2">Free Delivery in Uyo</h3>
+                <p class="text-neutral-600 text-sm md:text-base">All orders within Uyo ship free. Everywhere else in Nigeria gets standard delivery rates.</p>
+                <p class="text-neutral-700 text-sm font-medium mt-3">Free delivery nationwide on orders over ₦100,000</p>
             </div>
         </div>
     </section>
@@ -1578,182 +1476,7 @@
     <!-- ══════════════════════════════════════════ -->
     <!-- AMBASSADOR SECTION                        -->
     <!-- ══════════════════════════════════════════ -->
-    <section id="ambassador" class="py-32 px-6 bg-zinc-950 relative overflow-hidden">
-        <!-- Ambient glow -->
-        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-white/[0.02] rounded-full blur-[120px] pointer-events-none"></div>
 
-        <div class="max-w-7xl mx-auto relative z-10">
-            <!-- Header -->
-            <div class="text-center mb-20 reveal">
-                <p class="text-zinc-500 text-sm tracking-[0.3em] uppercase mb-4">Timenon Ambassador Program</p>
-                <h2 class="font-display text-4xl md:text-6xl font-bold mb-6">
-                    Wear it. Share it.<br>
-                    <span class="text-zinc-500">Earn.</span>
-                </h2>
-                <p class="text-zinc-400 max-w-2xl mx-auto text-lg leading-relaxed">
-                    Apply to become a Timenon Ambassador. Get your own code and earn <span class="text-white font-semibold">10% of every order</span> placed with it. Shoppers who use your code get 10% cashback on their next order.
-                </p>
-            </div>
-
-            <div class="grid lg:grid-cols-2 gap-12 items-start">
-
-                <!-- Left: How it works + perks -->
-                <div class="space-y-8 reveal">
-                    <!-- How it works -->
-                    <div>
-                        <h3 class="font-display text-2xl font-bold mb-6">How It Works</h3>
-                        <div class="space-y-5">
-                            <div class="flex gap-4 items-start">
-                                <div class="w-10 h-10 rounded-xl bg-white/5 border border-zinc-800 flex items-center justify-center flex-shrink-0 mt-0.5">
-                                    <span class="font-display font-bold text-sm text-zinc-300">01</span>
-                                </div>
-                                <div>
-                                    <p class="font-semibold mb-1">Apply Below</p>
-                                    <p class="text-zinc-500 text-sm leading-relaxed">Fill out the ambassador form with your details and social media handle.</p>
-                                </div>
-                            </div>
-                            <div class="flex gap-4 items-start">
-                                <div class="w-10 h-10 rounded-xl bg-white/5 border border-zinc-800 flex items-center justify-center flex-shrink-0 mt-0.5">
-                                    <span class="font-display font-bold text-sm text-zinc-300">02</span>
-                                </div>
-                                <div>
-                                    <p class="font-semibold mb-1">Receive Your Unique Code</p>
-                                    <p class="text-zinc-500 text-sm leading-relaxed">We'll email you a personal referral code (e.g. TIMENON-YOURNAME) within 48 hours.</p>
-                                </div>
-                            </div>
-                            <div class="flex gap-4 items-start">
-                                <div class="w-10 h-10 rounded-xl bg-white/5 border border-zinc-800 flex items-center justify-center flex-shrink-0 mt-0.5">
-                                    <span class="font-display font-bold text-sm text-zinc-300">03</span>
-                                </div>
-                                <div>
-                                    <p class="font-semibold mb-1">Share & Earn</p>
-                                    <p class="text-zinc-500 text-sm leading-relaxed">Every purchase made with your code puts 10% of that order value directly in your pocket.</p>
-                                </div>
-                            </div>
-                            <div class="flex gap-4 items-start">
-                                <div class="w-10 h-10 rounded-xl bg-white/5 border border-zinc-800 flex items-center justify-center flex-shrink-0 mt-0.5">
-                                    <span class="font-display font-bold text-sm text-zinc-300">04</span>
-                                </div>
-                                <div>
-                                    <p class="font-semibold mb-1">Get Paid</p>
-                                    <p class="text-zinc-500 text-sm leading-relaxed">Earnings are tracked on your dashboard. Request a withdrawal on the 10th of every month. No minimums, no nonsense.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Perks grid -->
-                    <div>
-                        <h3 class="font-display text-xl font-bold mb-4">What You Get</h3>
-                        <div class="grid grid-cols-2 gap-3">
-                            <div class="perk-pill rounded-xl p-4 flex items-start gap-3">
-                                <i data-lucide="percent" class="w-5 h-5 text-white flex-shrink-0 mt-0.5"></i>
-                                <div>
-                                    <p class="font-semibold text-sm">10% Per Referral</p>
-                                    <p class="text-zinc-500 text-xs mt-0.5">Of every referred order</p>
-                                </div>
-                            </div>
-                            <div class="perk-pill rounded-xl p-4 flex items-start gap-3">
-                                <i data-lucide="infinity" class="w-5 h-5 text-white flex-shrink-0 mt-0.5"></i>
-                                <div>
-                                    <p class="font-semibold text-sm">No Earnings Cap</p>
-                                    <p class="text-zinc-500 text-xs mt-0.5">Refer as many as you want</p>
-                                </div>
-                            </div>
-                            <div class="perk-pill rounded-xl p-4 flex items-start gap-3">
-                                <i data-lucide="users" class="w-5 h-5 text-white flex-shrink-0 mt-0.5"></i>
-                                <div>
-                                    <p class="font-semibold text-sm">Community Status</p>
-                                    <p class="text-zinc-500 text-xs mt-0.5">Official Timenon Ambassador</p>
-                                </div>
-                            </div>
-                            <div class="perk-pill rounded-xl p-4 flex items-start gap-3">
-                                <i data-lucide="tag" class="w-5 h-5 text-white flex-shrink-0 mt-0.5"></i>
-                                <div>
-                                    <p class="font-semibold text-sm">Early Access</p>
-                                    <p class="text-zinc-500 text-xs mt-0.5">New drops before anyone else</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Cashback note -->
-                    <div class="bg-amber-500/5 border border-amber-500/20 rounded-xl p-5">
-                        <div class="flex items-start gap-3">
-                            <i data-lucide="gift" class="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5"></i>
-                            <div>
-                                <p class="font-semibold text-amber-400 text-sm mb-1">Shoppers get 10% Cashback Too</p>
-                                <p class="text-zinc-500 text-sm leading-relaxed">When a customer uses a valid ambassador code at checkout, they earn 10% cashback credit redeemable on their next Timenon order—making your code even more attractive to share.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right: Application Form -->
-                <div class="reveal" style="transition-delay:150ms">
-                    <div class="ambassador-card rounded-2xl p-8">
-                        <div class="mb-6">
-                            <h3 class="font-display text-2xl font-bold mb-2">Apply to Be an Ambassador</h3>
-                            <p class="text-zinc-500 text-sm">We review every application personally. Expect a response within 48 hours.</p>
-                        </div>
-
-                        <div class="space-y-4">
-                            <div>
-                                <label class="block text-xs text-zinc-500 uppercase tracking-wider mb-2">Full Name *</label>
-                                <input type="text" id="ambName" placeholder="Your full name" class="amb-form-input">
-                            </div>
-                            <div>
-                                <label class="block text-xs text-zinc-500 uppercase tracking-wider mb-2">Email Address *</label>
-                                <input type="email" id="ambEmail" placeholder="your@email.com" class="amb-form-input">
-                            </div>
-                            <div>
-                                <label class="block text-xs text-zinc-500 uppercase tracking-wider mb-2">Social Media Handle *</label>
-                                <div class="relative">
-                                    <span class="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500 text-sm">@</span>
-                                    <input type="text" id="ambHandle" placeholder="yourhandle" class="amb-form-input" style="padding-left:2rem;">
-                                </div>
-                                <p class="text-zinc-600 text-xs mt-1">Instagram, Twitter/X, TikTok — whichever is your main platform</p>
-                            </div>
-                            <div>
-                                <label class="block text-xs text-zinc-500 uppercase tracking-wider mb-2">Platform *</label>
-                                <select id="ambPlatform" class="amb-form-input" style="appearance:none; cursor:pointer;">
-                                    <option value="" disabled selected style="color:#52525b;">Select your main platform</option>
-                                    <option value="instagram">Instagram</option>
-                                    <option value="twitter">Twitter / X</option>
-                                    <option value="tiktok">TikTok</option>
-                                    <option value="youtube">YouTube</option>
-                                    <option value="facebook">Facebook</option>
-                                    <option value="other">Other</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block text-xs text-zinc-500 uppercase tracking-wider mb-2">Tell Us About Yourself *</label>
-                                <textarea id="ambBio" placeholder="Why do you want to be a Timenon Ambassador? Tell us about your audience, your style, and how you embody the Timenon mindset..." class="amb-form-input"></textarea>
-                            </div>
-
-                            <!-- Agreement -->
-                            <div class="bg-zinc-900 rounded-xl p-4 text-xs text-zinc-500 leading-relaxed border border-zinc-800">
-                                By submitting this form, you agree that Timenon will review your application and contact you at the email provided. Your unique referral code will be emailed to you upon approval. Referral earnings (10% per referred order) can be withdrawn on the 10th of every month from your ambassador dashboard, where you sign in with a code we email you.</div>
-
-                            <button onclick="submitAmbassadorForm()" class="pulse-ring w-full bg-white text-black py-4 rounded-full font-semibold flex items-center justify-center gap-2 hover:bg-zinc-100 transition-colors mt-2">
-                                <i data-lucide="send" class="w-4 h-4"></i>
-                                Submit Application
-                            </button>
-                        </div>
-
-                        <!-- Already an ambassador -->
-                        <div class="mt-6 pt-6 border-t border-zinc-800 text-center">
-                            <p class="text-zinc-600 text-sm mb-3">Already an ambassador?</p>
-                            <a href="dashboard.html" class="magnetic-btn inline-flex items-center gap-2 bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-white px-6 py-3 rounded-full text-sm font-semibold transition-all">
-                                <i data-lucide="bar-chart-2" class="w-4 h-4"></i>
-                                View My Dashboard
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
     <!-- Story -->
     <section id="story" class="py-32 px-6 bg-zinc-950">
@@ -1767,19 +1490,6 @@
         </div>
     </section>
 
-    <!-- CTA -->
-    <section class="py-32 px-6 relative overflow-hidden">
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-zinc-800/20 via-black to-black"></div>
-        <div class="max-w-4xl mx-auto text-center relative z-10 reveal">
-            <h2 class="font-display text-5xl md:text-7xl font-bold mb-6 leading-tight">
-                Your journey doesn't start<br>when it gets <span class="text-transparent bg-clip-text bg-gradient-to-r from-zinc-400 to-white">easy.</span>
-            </h2>
-            <a href="#products" class="magnetic-btn bg-white text-black px-10 py-5 rounded-full text-lg font-semibold hover:bg-zinc-200 transition-all inline-flex items-center gap-2 mt-8">
-                Shop Timenon <i data-lucide="arrow-right" class="w-5 h-5"></i>
-            </a>
-        </div>
-    </section>
-
     <!-- Footer -->
     <footer class="border-t border-zinc-800 py-16 px-6 bg-black">
         <div class="max-w-7xl mx-auto">
@@ -1788,18 +1498,18 @@
                     <h3 class="font-display text-3xl font-bold mb-4 glitch-text" data-text="TIMENON">TIMENON</h3>
                     <p class="text-zinc-500 max-w-sm mb-6">A confidence brand. Built one customer at a time.</p>
                     <div class="flex gap-4">
-                        <a href="#" class="w-10 h-10 rounded-full bg-zinc-900 flex items-center justify-center hover:bg-zinc-800 transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
-                        <a href="#" class="w-10 h-10 rounded-full bg-zinc-900 flex items-center justify-center hover:bg-zinc-800 transition-colors"><i data-lucide="twitter" class="w-5 h-5"></i></a>
-                        <a href="#" class="w-10 h-10 rounded-full bg-zinc-900 flex items-center justify-center hover:bg-zinc-800 transition-colors"><i data-lucide="youtube" class="w-5 h-5"></i></a>
-                        <a href="#" class="w-10 h-10 rounded-full bg-zinc-900 flex items-center justify-center hover:bg-zinc-800 transition-colors"><i data-lucide="send" class="w-5 h-5"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-neutral-100 text-black flex items-center justify-center hover:bg-neutral-200 transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-neutral-100 text-black flex items-center justify-center hover:bg-neutral-200 transition-colors"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-neutral-100 text-black flex items-center justify-center hover:bg-neutral-200 transition-colors"><i data-lucide="youtube" class="w-5 h-5"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-neutral-100 text-black flex items-center justify-center hover:bg-neutral-200 transition-colors"><i data-lucide="send" class="w-5 h-5"></i></a>
                     </div>
                 </div>
                 <div>
                     <h4 class="font-semibold mb-4 text-zinc-300">Collection</h4>
                     <ul class="space-y-3 text-zinc-500 text-sm">
-                        <li><a href="#" class="hover:text-white transition-colors">Timenon T1 — NGN 25,000</a></li>
-                        <li><a href="#" class="hover:text-white transition-colors">Timenon T1 Pro — NGN 30,000</a></li>
-                        <li><a href="#" class="hover:text-white transition-colors">Aero1 Cap — NGN 5,000</a></li>
+                        <li><a href="#products" class="hover:text-black transition-colors">Timenon T1 Black / Grey — ₦25,000</a></li>
+                        <li><a href="#products" class="hover:text-black transition-colors">Timenon T1 Pro Black / Grey — ₦30,000</a></li>
+                        <li><a href="#products" class="hover:text-black transition-colors">Timenon Aero1 Black / Grey — ₦5,000</a></li>
                     </ul>
                 </div>
                 <div>
@@ -1808,7 +1518,7 @@
                         <li><a href="mailto:timenontheconfidencebrand@gmail.com" class="hover:text-white transition-colors">Contact Us</a></li>
                         <li><a href="shipping.html" class="hover:text-white transition-colors">Shipping Policy</a></li>
                         <li><a href="returns.html" class="hover:text-white transition-colors">Returns & Exchanges</a></li>
-                        <li><a href="#ambassador" class="hover:text-white transition-colors">Ambassador Program</a></li>
+                        <li><a href="ambassador.html" class="hover:text-white transition-colors">Ambassador Program</a></li>
                         <li><a href="cashback.html" class="hover:text-white transition-colors">My Cashback Wallet</a></li>
                         <li><a href="dashboard.html" class="hover:text-white transition-colors">Ambassador Dashboard</a></li>
                     </ul>
@@ -1826,6 +1536,22 @@
 
     <script>
         lucide.createIcons();
+
+        // Sidebar navigation drawer
+        function toggleSidebar(force) {
+            const drawer = document.getElementById('siteSidebar');
+            const backdrop = document.getElementById('sidebarBackdrop');
+            const trigger = document.getElementById('sidebarToggle');
+            if (!drawer || !backdrop) return;
+            const shouldOpen = typeof force === 'boolean' ? force : !drawer.classList.contains('open');
+            drawer.classList.toggle('open', shouldOpen);
+            backdrop.classList.toggle('open', shouldOpen);
+            drawer.setAttribute('aria-hidden', String(!shouldOpen));
+            if (trigger) trigger.setAttribute('aria-expanded', String(shouldOpen));
+            document.body.classList.toggle('drawer-open', shouldOpen);
+        }
+        document.addEventListener('keydown', (event) => { if (event.key === 'Escape') toggleSidebar(false); });
+
 
         // ════════════════════════════════════════
         // CONFIG
@@ -1899,7 +1625,7 @@
         // ════════════════════════════════════════
         const products = {
             t1: {
-                id: 't1', name: 'Timenon T1', description: 'Minimalist Hoodie', priceNGN: 25000,
+                id: 't1', name: 'Timenon T1', description: 'A minimalist hoodie for the Believer. Quiet, intentional design for showing up and building toward what matters.', priceNGN: 25000,
                 image: 'assets/images/T1Black.jpg', sizes: ['L', 'XL'],
                 colors: [
                     { name: 'Black', hex: '#000000', border: '#27272a', image: 'assets/images/T1Black.jpg' },
@@ -1907,7 +1633,7 @@
                 ]
             },
             t1pro: {
-                id: 't1pro', name: 'Timenon T1 Pro', description: 'Hoodie', priceNGN: 30000,
+                id: 't1pro', name: 'Timenon T1 Pro', description: 'A statement hoodie for the Achiever, featuring the Difficult, Not Impossible message across the back.', priceNGN: 30000,
                 image: 'assets/images/proBlack.jpg', sizes: ['L', 'XL'],
                 colors: [
                     { name: 'Black', hex: '#000000', border: '#27272a', image: 'assets/images/proBlack.jpg' },
@@ -1915,7 +1641,7 @@
                 ]
             },
             aero1: {
-                id: 'aero1', name: 'Aero1 Cap', description: 'Functional Cap', priceNGN: 5000,
+                id: 'aero1', name: 'Timenon Aero1', description: 'A clean, versatile cap for the Dreamer. A simple everyday piece to carry your vision with you.', priceNGN: 5000,
                 image: 'assets/images/Timenon3.jpg', sizes: ['One Size'],
                 colors: [
                     { name: 'Black', hex: '#000000', border: '#27272a', image: 'assets/images/Timenon3.jpg' },
@@ -2113,9 +1839,10 @@
         // ════════════════════════════════════════
         // PRODUCT MODAL
         // ════════════════════════════════════════
-        function openProductModal(productId) {
+        function openProductModal(productId, preferredColor) {
             const product = products[productId];
-            selectedOptions = { color: product.colors[0].name, size: product.sizes[0] };
+            selectedOptions = { color: preferredColor || product.colors[0].name, size: product.sizes[0] };
+            const initialColor = product.colors.find(c => c.name === selectedOptions.color) || product.colors[0];
 
             // Meta Pixel: ViewContent
             if (typeof fbq !== 'undefined') {
@@ -2135,7 +1862,7 @@
                 </button>
                 <div class="flex items-center gap-4 mb-6">
                     <div class="w-20 h-20 bg-zinc-800 rounded-xl overflow-hidden">
-                        <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover">
+                        <img id="productModalImage" src="${initialColor.image}" alt="${product.name} ${selectedOptions.color}" class="w-full h-full object-cover">
                     </div>
                     <div>
                         <h3 class="font-display text-2xl font-bold">${product.name}</h3>
@@ -2172,6 +1899,9 @@
         function selectColor(colorName, productId) {
             selectedOptions.color = colorName;
             document.getElementById('selectedColorName').textContent = colorName;
+            const selectedImage = products[productId].colors.find(x => x.name === colorName);
+            const modalImage = document.getElementById('productModalImage');
+            if (modalImage && selectedImage) { modalImage.src = selectedImage.image; modalImage.alt = products[productId].name + ' ' + colorName; }
             document.querySelectorAll('.color-option').forEach(btn => {
                 const c = products[productId].colors.find(x => x.name === btn.dataset.color);
                 btn.style.borderColor = btn.dataset.color === colorName ? '#ffffff' : c.border;
