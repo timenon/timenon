@@ -41,6 +41,12 @@ export const handler = async (event) => {
   if (event.httpMethod !== 'POST') return json(405, { status: 'failed', message: 'Method not allowed.' });
 
   const apiKey = process.env.SHIPBUBBLE_API_KEY;
+  console.log('[Shipbubble diagnostic]', {
+  keyExists: Boolean(apiKey),
+  keyLength: apiKey?.trim().length || 0,
+  keyStartsCorrectly: apiKey?.trim().startsWith('sb_prod_') || false,
+  senderCodeExists: Boolean(process.env.SHIPBUBBLE_SENDER_ADDRESS_CODE)
+});
   const senderAddressCode = Number(process.env.SHIPBUBBLE_SENDER_ADDRESS_CODE);
   if (!apiKey || !senderAddressCode) {
     return json(503, {
