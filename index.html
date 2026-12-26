@@ -987,7 +987,7 @@
                     <input type="text" id="city" placeholder="City" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:border-white transition-colors text-sm">
                     <div class="flex gap-2">
                         <input type="text" id="state" placeholder="State" class="flex-1 bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:border-white transition-colors text-sm">
-                        <input type="text" id="country" placeholder="Country" class="flex-1 bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:border-white transition-colors text-sm">
+                        <input type="text" id="country" value="Nigeria" placeholder="Country" class="flex-1 bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:border-white transition-colors text-sm">
                     </div>
                 </div>
 
@@ -2064,54 +2064,66 @@
         // ════════════════════════════════════════
         // ════════════════════════════════════════
         // SHIPBUBBLE DELIVERY RATES
+        // API credentials are kept server-side in Netlify environment variables.
         // ════════════════════════════════════════
-        const SHIPBUBBLE_KEY = 'sb_prod_90b8d67fc0c70382a6f5b63de7dcf9b1497a30118f7e930085086ebc80572fa2';
-        const SHIPBUBBLE_URL = '/.netlify/functions/shipbubble'; // proxied via Netlify function
+        const SHIPBUBBLE_URL = '/.netlify/functions/shipbubble';
 
         const SENDER = {
-            name:    'Timenon',
-            email:   'timenontheconfidencebrand@gmail.com',
-            phone:   '09014067515',
-            address: '48 Itiam Street',
-            city:    'Uyo',
-            state:   'Akwa Ibom',
-            country: 'NG'
+            name: 'Timenon',
+            email: 'timenontheconfidencebrand@gmail.com',
+            phone: '09014067515',
+            address: '48 Itiam Street, Uyo, Akwa Ibom, Nigeria'
         };
 
-        // Weight per product in grams
-        const PRODUCT_WEIGHTS = {
-            't1':    400,
-            't1pro': 400,
-            'aero1': 90
-        };
-
+        // IMPORTANT: confirm these are the actual packed weights/dimensions before going live.
+        const PRODUCT_WEIGHTS = { t1: 0.4, t1pro: 0.4, aero1: 0.09 }; // kilograms
+        const PACKAGE_DIMENSION = { length: 35, width: 30, height: 10 }; // centimetres
         const UYO_KEYWORDS = ['uyo', 'akwa ibom', 'akwaibom'];
 
-        let selectedCourier    = null;  // { name, price, courier_id }
-        let deliveryFee        = 0;
-        let isFreeDelivery     = false;
+        let selectedCourier = null;
+        let deliveryFee = 0;
+        let isFreeDelivery = false;
 
         function isUyoDelivery(city, state) {
             const combined = (city + ' ' + state).toLowerCase();
             return UYO_KEYWORDS.some(k => combined.includes(k));
         }
 
-        function getTotalWeightGrams() {
-            return cart.reduce((total, item) => {
-                const productId = item.id.split('_')[0]; // extract base product id
-                const weight    = PRODUCT_WEIGHTS[productId] || 300;
-                return total + (weight * item.quantity);
-            }, 0);
+        function getShippingQuoteKey() {
+            const address = ['streetAddress', 'city', 'state', 'country']
+                .map(id => document.getElementById(id).value.trim().toLowerCase()).join('|');
+            const items = cart.map(item => `${item.id}:${item.quantity}:${item.priceNGN}`).sort().join('|');
+            return `${address}::${items}`;
+        }
+
+        function getPackageItems() {
+            return cart.map(item => {
+                const productId = item.id.split('_')[0];
+                return {
+                    name: item.name,
+                    description: item.description || 'Timenon fashion item',
+                    unit_weight: String(PRODUCT_WEIGHTS[productId] || 0.3),
+                    unit_amount: String(item.priceNGN),
+                    quantity: String(item.quantity)
+                };
+            });
         }
 
         async function getDeliveryRate() {
-            const city    = document.getElementById('city').value.trim();
-            const state   = document.getElementById('state').value.trim();
-            const street  = document.getElementById('streetAddress').value.trim();
-            const country = document.getElementById('country').value.trim();
+            const name = document.getElementById('customerName').value.trim();
+            const email = document.getElementById('customerEmail').value.trim();
+            const phone = document.getElementById('customerPhone').value.trim();
+            const street = document.getElementById('streetAddress').value.trim();
+            const city = document.getElementById('city').value.trim();
+            const state = document.getElementById('state').value.trim();
+            const country = document.getElementById('country').value.trim() || 'Nigeria';
 
-            if (!city || !state) {
-                showRateError('Please enter your city and state first.');
+            if (!name || !email || !phone || !street || !city || !state) {
+                showRateError('Enter your name, email, phone number and complete delivery address before requesting rates.');
+                return;
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                showRateError('Enter a valid email address before requesting rates.');
                 return;
             }
             if (cart.length === 0) {
@@ -2119,179 +2131,118 @@
                 return;
             }
 
-            // Reset UI
             hideRateError();
             document.getElementById('freeDeliveryBadge').classList.add('hidden');
             document.getElementById('freeDeliveryBadge').classList.remove('flex');
             document.getElementById('courierList').classList.add('hidden');
+            document.getElementById('courierList').innerHTML = '';
             document.getElementById('rateLoading').classList.remove('hidden');
             document.getElementById('rateLoading').classList.add('flex');
             selectedCourier = null;
-            deliveryFee     = 0;
-            isFreeDelivery  = false;
+            deliveryFee = 0;
+            isFreeDelivery = isUyoDelivery(city, state) || cart.reduce((s, i) => s + i.priceNGN * i.quantity, 0) >= 100000;
+            updateShippingDisplay(0, false);
 
-            // Check for free delivery: Uyo or order over NGN 100,000
-            const subtotalCheck = cart.reduce((s, i) => s + (i.priceNGN * i.quantity), 0);
-            const isOver100k    = subtotalCheck >= 100000;
-
-            if (isUyoDelivery(city, state) || isOver100k) {
-                isFreeDelivery = true;
-                deliveryFee    = 0;
-                document.getElementById('rateLoading').classList.add('hidden');
-                document.getElementById('rateLoading').classList.remove('flex');
-
-                const badge = document.getElementById('freeDeliveryBadge');
-                const msg   = badge.querySelector('p');
-                if (isOver100k && !isUyoDelivery(city, state)) {
-                    msg.textContent = 'Free delivery on orders over NGN 100,000! 🎉';
-                } else if (isUyoDelivery(city, state) && isOver100k) {
-                    msg.textContent = 'Free delivery in Uyo + order over NGN 100,000! 🎉';
-                } else {
-                    msg.textContent = 'Free delivery in Uyo! Your order ships at no cost. 🎉';
-                }
-                badge.classList.remove('hidden');
-                badge.classList.add('flex');
-                updateShippingDisplay(0, true);
-                lucide.createIcons();
-                return;
-            }
-
-            // Call Shipbubble API
             try {
-                const payload = {
-                    delivery: {
-                        name:    document.getElementById('customerName').value.trim() || 'Customer',
-                        email:   document.getElementById('customerEmail').value.trim() || 'customer@email.com',
-                        phone:   document.getElementById('customerPhone').value.trim() || '08000000000',
-                        address: `${street}, ${city}, ${state}`
-                    },
-                    items: cart.map(item => ({
-                        name:        item.name,
-                        description: item.description || 'Fashion item',
-                        unit_weight: String((PRODUCT_WEIGHTS[item.id.split('_')[0]] || 300) / 1000),
-                        unit_amount: String(item.priceNGN),
-                        quantity:    String(item.quantity)
-                    })),
-                    dimension: { length: 35, width: 30, height: 10 }
-                };
-
-                console.log('[Shipbubble] Sending payload:', payload);
-
-                const res = await fetch(SHIPBUBBLE_URL, {
+                const response = await fetch(SHIPBUBBLE_URL, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
+                    body: JSON.stringify({
+                        recipient: { name, email, phone, address: `${street}, ${city}, ${state}, ${country}` },
+                        package_items: getPackageItems(),
+                        package_dimension: PACKAGE_DIMENSION
+                    })
                 });
+                const data = await response.json().catch(() => ({}));
+                if (!response.ok || data.status !== 'success' || !data.data) {
+                    throw new Error(data.message || 'Shipbubble could not return rates for this address.');
+                }
 
-                const rawText = await res.text();
-                console.log('[Shipbubble] Raw response:', rawText);
-
-                let data;
-                try { data = JSON.parse(rawText); }
-                catch(e) {
-                    throw new Error('Invalid response: ' + rawText.slice(0, 200));
+                const couriers = data.data.couriers || [];
+                const requestToken = data.data.request_token;
+                if (!couriers.length || !requestToken) {
+                    throw new Error('No courier rates are currently available for this delivery address.');
                 }
 
                 document.getElementById('rateLoading').classList.add('hidden');
                 document.getElementById('rateLoading').classList.remove('flex');
 
-                // Handle no_coverage (Uyo not in Shipbubble yet)
-                if (data && data.status === 'no_coverage') {
-                    deliveryFee = 3500;
-                    selectedCourier = { name: 'Standard Delivery', price: 3500 };
-                    updateShippingDisplay(3500, false);
-                    document.getElementById('courierList').innerHTML = `
-                        <div class="courier-option selected">
-                            <div class="flex items-center justify-between gap-3">
-                                <div class="flex items-center gap-3">
-                                    <div class="w-8 h-8 rounded-lg bg-zinc-800 flex items-center justify-center text-xs font-bold">📦</div>
-                                    <div>
-                                        <p class="text-white text-sm font-semibold">Standard Delivery</p>
-                                        <p class="text-zinc-500 text-xs">3–5 business days</p>
-                                    </div>
-                                </div>
-                                <p class="text-white font-bold text-sm">NGN 3,500</p>
-                            </div>
-                        </div>`;
-                    document.getElementById('courierList').classList.remove('hidden');
-                // Shipbubble returns data.data.couriers
-                } else if (data && data.status === 'success' && data.data) {
-                    const couriers = data.data.couriers || [];
-                    if (couriers.length > 0) {
-                        renderCourierOptions(couriers);
-                    } else {
-                        showRateError('No couriers available for this route. A flat rate of NGN 3,500 will apply.');
-                        deliveryFee = 3500;
-                        selectedCourier = { name: 'Standard Delivery', price: 3500 };
-                        updateShippingDisplay(3500, false);
-                    }
-                } else {
-                    const errMsg = data?.message || 'Could not fetch rates.';
-                    console.warn('[Shipbubble] Error:', errMsg, data?.detail);
-                    showRateError(errMsg + ' A flat rate of NGN 3,500 will apply.');
-                    deliveryFee = 3500;
-                    selectedCourier = { name: 'Standard Delivery', price: 3500 };
-                    updateShippingDisplay(3500, false);
+                if (isFreeDelivery) {
+                    const badge = document.getElementById('freeDeliveryBadge');
+                    const msg = badge.querySelector('p');
+                    msg.textContent = isUyoDelivery(city, state)
+                        ? 'Free delivery in Uyo. Choose a courier; Timenon covers the delivery cost. 🎉'
+                        : 'Free nationwide delivery on orders over NGN 100,000. Timenon covers the delivery cost. 🎉';
+                    badge.classList.remove('hidden');
+                    badge.classList.add('flex');
                 }
-
+                renderCourierOptions(couriers, requestToken);
+                lucide.createIcons();
             } catch (err) {
-                console.error('[Shipbubble] Error:', err);
+                console.error('[Shipbubble] Rate request failed:', err);
                 document.getElementById('rateLoading').classList.add('hidden');
                 document.getElementById('rateLoading').classList.remove('flex');
-                showRateError('Could not fetch rates. A flat rate of NGN 3,500 will apply.');
-                deliveryFee = 3500;
-                selectedCourier = { name: 'Standard Delivery', price: 3500 };
-                updateShippingDisplay(3500, false);
+                selectedCourier = null;
+                deliveryFee = 0;
+                isFreeDelivery = false;
+                updateShippingDisplay(0, false);
+                showRateError(err.message || 'Could not fetch live shipping rates. Please check the address and try again.');
             }
         }
 
-        function renderCourierOptions(rates) {
+        function renderCourierOptions(rates, requestToken) {
             const list = document.getElementById('courierList');
             list.innerHTML = '';
+            const sorted = [...rates].sort((a, b) => Number(a.rate_card_amount ?? a.total ?? 0) - Number(b.rate_card_amount ?? b.total ?? 0));
 
-            // Sort by price ascending
-            const sorted = [...rates].sort((a, b) => (a.total || 0) - (b.total || 0));
-
-            sorted.forEach((rate, i) => {
-                const price    = rate.rate_card_amount || rate.total || 0;
-                const name     = rate.courier_name || 'Courier';
-                const duration = rate.delivery_eta || '2-4 business days';
-                const logo     = rate.courier_image || '';
-
-                const div  = document.createElement('div');
-                div.className = 'courier-option' + (i === 0 ? ' selected' : '');
-                div.onclick   = () => selectCourier(div, name, price, rate.courier_id || rate.id || name);
+            sorted.forEach((rate, index) => {
+                const actualPrice = Number(rate.rate_card_amount ?? rate.total ?? 0);
+                const name = rate.courier_name || 'Courier';
+                const duration = rate.delivery_eta || rate.delivery_eta_time || 'Delivery estimate unavailable';
+                const logo = rate.courier_image || '';
+                const div = document.createElement('div');
+                div.className = 'courier-option' + (index === 0 ? ' selected' : '');
+                div.onclick = () => selectCourier(div, rate, requestToken);
+                const shownPrice = isFreeDelivery ? 'FREE' : formatNGN(actualPrice);
+                const logoMarkup = logo
+                    ? `<img src="${logo}" alt="" class="w-8 h-8 object-contain rounded">`
+                    : `<div class="w-8 h-8 rounded-lg bg-zinc-800 flex items-center justify-center text-xs font-bold">${String(name).charAt(0)}</div>`;
                 div.innerHTML = `
                     <div class="flex items-center justify-between gap-3">
-                        <div class="flex items-center gap-3">
-                            ${logo ? `<img src="${logo}" alt="${name}" class="w-8 h-8 object-contain rounded">` : `<div class="w-8 h-8 rounded-lg bg-zinc-800 flex items-center justify-center text-xs font-bold">${name.charAt(0)}</div>`}
-                            <div>
+                        <div class="flex items-center gap-3 min-w-0">
+                            ${logoMarkup}
+                            <div class="min-w-0">
                                 <p class="text-white text-sm font-semibold">${name}</p>
                                 <p class="text-zinc-500 text-xs">${duration}</p>
+                                <p class="text-zinc-600 text-[10px]">${rate.service_type === 'dropoff' ? 'Drop-off service' : 'Pickup service'}</p>
                             </div>
                         </div>
-                        <p class="text-white font-bold text-sm flex-shrink-0">${formatNGN(price)}</p>
+                        <p class="text-white font-bold text-sm flex-shrink-0">${shownPrice}</p>
                     </div>`;
                 list.appendChild(div);
-
-                // Auto-select cheapest
-                if (i === 0) {
-                    selectedCourier = { name, price, id: rate.courier_id || rate.id || name };
-                    deliveryFee     = price;
-                    updateShippingDisplay(price, false);
-                }
+                if (index === 0) selectCourier(div, rate, requestToken);
             });
-
             list.classList.remove('hidden');
             updateCartUI();
         }
 
-        function selectCourier(el, name, price, id) {
-            document.querySelectorAll('.courier-option').forEach(o => o.classList.remove('selected'));
+        function selectCourier(el, rate, requestToken) {
+            document.querySelectorAll('.courier-option').forEach(option => option.classList.remove('selected'));
             el.classList.add('selected');
-            selectedCourier = { name, price, id };
-            deliveryFee     = price;
-            updateShippingDisplay(price, false);
+            const actualPrice = Number(rate.rate_card_amount ?? rate.total ?? 0);
+            selectedCourier = {
+                name: rate.courier_name || 'Courier',
+                id: rate.courier_id || '',
+                serviceCode: rate.service_code || '',
+                serviceType: rate.service_type || '',
+                requestToken,
+                actualPrice,
+                price: isFreeDelivery ? 0 : actualPrice,
+                quoteKey: getShippingQuoteKey(),
+                deliveryEta: rate.delivery_eta || ''
+            };
+            deliveryFee = selectedCourier.price;
+            updateShippingDisplay(deliveryFee, isFreeDelivery);
             updateCartUI();
         }
 
@@ -2308,6 +2259,21 @@
                 el.className    = 'text-zinc-500';
             }
         }
+
+        ['streetAddress', 'city', 'state', 'country', 'customerName', 'customerEmail', 'customerPhone'].forEach(id => {
+            const field = document.getElementById(id);
+            if (field) field.addEventListener('input', () => {
+                if (selectedCourier) {
+                    selectedCourier = null;
+                    deliveryFee = 0;
+                    isFreeDelivery = false;
+                    document.getElementById('courierList').classList.add('hidden');
+                    document.getElementById('freeDeliveryBadge').classList.add('hidden');
+                    updateShippingDisplay(0, false);
+                    updateCartUI();
+                }
+            });
+        });
 
         function showRateError(msg) {
             const el = document.getElementById('rateError');
@@ -2342,8 +2308,8 @@
             if (!country){ alert('Please enter your country.');           document.getElementById('country').focus();         return; }
 
             // Validate delivery rate selected
-            if (!isFreeDelivery && !selectedCourier) {
-                alert('Please click "Get Rate" to fetch delivery rates and select a courier before paying.');
+            if (!selectedCourier || selectedCourier.quoteKey !== getShippingQuoteKey()) {
+                alert('Please fetch live delivery rates again and select a courier before paying.');
                 document.getElementById('getRateBtn').scrollIntoView({ behavior: 'smooth', block: 'center' });
                 return;
             }
@@ -2385,6 +2351,8 @@
                             { display_name: 'Cashback Used',      variable_name: 'cashback_used',     value: cashbackUsed > 0 ? `NGN ${cashbackUsed.toLocaleString()}` : 'None' },
                             { display_name: 'Delivery Fee',       variable_name: 'delivery_fee',      value: shipFee > 0 ? `NGN ${shipFee.toLocaleString()}` : 'Free' },
                             { display_name: 'Courier',            variable_name: 'courier',           value: courierName },
+                            { display_name: 'Shipbubble Service',  variable_name: 'shipbubble_service', value: selectedCourier ? selectedCourier.serviceCode : 'Free delivery policy' },
+                            { display_name: 'Shipbubble Rate Token', variable_name: 'shipbubble_rate_token', value: selectedCourier ? selectedCourier.requestToken : '' },
                         ]
                     },
                     callback: function(response) {
@@ -2402,6 +2370,12 @@
                             cashbackEarned:  cashbackAmt,
                             referralCode:    appliedReferralCode || '',
                             orderItems:      orderItems,
+                            courierName:     selectedCourier ? selectedCourier.name : courierName,
+                            courierId:       selectedCourier ? selectedCourier.id : '',
+                            courierServiceCode: selectedCourier ? selectedCourier.serviceCode : '',
+                            courierServiceType: selectedCourier ? selectedCourier.serviceType : '',
+                            shipbubbleRequestToken: selectedCourier ? selectedCourier.requestToken : '',
+                            courierQuotedRate: selectedCourier ? selectedCourier.actualPrice : 0,
                             orderDate:       new Date().toLocaleString('en-NG', { timeZone: 'Africa/Lagos' })
                         };
 
