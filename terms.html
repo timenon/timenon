@@ -6,9 +6,45 @@
     <title>Terms of Service — Timenon</title>
     <meta name="description" content="Timenon Terms of Service. Read our terms and conditions for purchasing from timenon.org.">
     <link rel="canonical" href="https://www.timenon.org/terms.html">
+    <script>(function(){try{var t=localStorage.getItem('timenonTheme');document.documentElement.classList.add(t==='dark'?'dark':'light');}catch(e){document.documentElement.classList.add('light');}})();</script>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+tailwind.config = {
+  theme: { extend: { colors: (function () {
+    var v = function (n) { return 'rgb(var(--' + n + ') / <alpha-value>)'; };
+    return {
+      black: v('c-black'), white: v('c-white'),
+      zinc: { 50: v('z50'), 100: v('z100'), 200: v('z200'), 300: v('z300'), 400: v('z400'), 500: v('z500'),
+              600: v('z600'), 700: v('z700'), 800: v('z800'), 900: v('z900'), 950: v('z950') },
+      amber: { 400: v('amber4') }, green: { 400: v('green4') }, red: { 400: v('red4') }
+    };
+  })() } }
+};
+    </script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>* { font-family: 'Inter', sans-serif; } .font-display { font-family: 'Space Grotesk', sans-serif; }</style>
+    <style>* { font-family: 'Inter', sans-serif; } .font-display { font-family: 'Space Grotesk', sans-serif; }
+        /* ── Theme: light by default, dark when <html class="dark"> ── */
+        :root {
+            --c-black: 255 255 255; --c-white: 9 9 11;
+            --z50: 9 9 11; --z100: 24 24 27; --z200: 39 39 42; --z300: 63 63 70; --z400: 82 82 91; --z500: 113 113 122;
+            --z600: 161 161 170; --z700: 212 212 216; --z800: 228 228 231; --z900: 244 244 245; --z950: 250 250 250;
+            --amber4: 180 83 9; --green4: 21 128 61; --red4: 185 28 28;
+            color-scheme: light;
+        }
+        html.dark {
+            --c-black: 0 0 0; --c-white: 255 255 255;
+            --z50: 250 250 250; --z100: 244 244 245; --z200: 228 228 231; --z300: 212 212 216; --z400: 161 161 170; --z500: 113 113 122;
+            --z600: 82 82 91; --z700: 63 63 70; --z800: 39 39 42; --z900: 24 24 27; --z950: 9 9 11;
+            --amber4: 251 191 36; --green4: 74 222 128; --red4: 248 113 113;
+            color-scheme: dark;
+        }
+        .scrim { background: rgba(0,0,0,0.78); }
+        .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .menu-label { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgb(var(--z500)); margin: 1.25rem 0 0.25rem; font-weight: 600; }
+        .menu-link { display: block; padding: 0.7rem 0; font-size: 1rem; font-weight: 500; border-bottom: 1px solid rgb(var(--z900)); }
+        .menu-link:hover { color: rgb(var(--z400)); }
+    </style>
 </head>
 <body class="bg-black text-white min-h-screen">
     <nav class="border-b border-zinc-800 px-6 py-5">
@@ -58,7 +94,7 @@
     </main>
     <footer class="border-t border-zinc-800 px-6 py-8 mt-16">
         <div class="max-w-4xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-zinc-600 text-sm">
-            <span>© 2025 Timenon. All rights reserved.</span>
+            <span>© 2026 Timenon. All rights reserved.</span>
             <div class="flex gap-6">
                 <a href="privacy.html" class="hover:text-white transition-colors">Privacy Policy</a>
                 <a href="returns.html" class="hover:text-white transition-colors">Returns</a>

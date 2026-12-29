@@ -190,20 +190,32 @@
       ]
     }
     </script>
+    <script>(function(){try{var t=localStorage.getItem('timenonTheme');document.documentElement.classList.add(t==='dark'?'dark':'light');}catch(e){document.documentElement.classList.add('light');}})();</script>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+tailwind.config = {
+  theme: { extend: { colors: (function () {
+    var v = function (n) { return 'rgb(var(--' + n + ') / <alpha-value>)'; };
+    return {
+      black: v('c-black'), white: v('c-white'),
+      zinc: { 50: v('z50'), 100: v('z100'), 200: v('z200'), 300: v('z300'), 400: v('z400'), 500: v('z500'),
+              600: v('z600'), 700: v('z700'), 800: v('z800'), 900: v('z900'), 950: v('z950') },
+      amber: { 400: v('amber4') }, green: { 400: v('green4') }, red: { 400: v('red4') }
+    };
+  })() } }
+};
+    </script>
     <script src="https://js.paystack.co/v1/inline.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
+        
         * { font-family: 'Inter', sans-serif; }
+        
         .font-display { font-family: 'Space Grotesk', sans-serif; }
-        .hero-text {
-            background: linear-gradient(180deg, #ffffff 0%, #52525b 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+        
         .noise {
             position: fixed;
             top: 0; left: 0;
@@ -213,285 +225,133 @@
             opacity: 0.03;
             background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
         }
-        .reveal {
-            opacity: 1;
-            transform: translateY(0);
-            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .js-animate .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-        }
-        .js-animate .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        .letter-card {
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .letter-card:hover {
-            transform: translateY(-10px) scale(1.05);
-        }
-        .product-card {
-            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .product-card:hover {
-            transform: translateY(-20px);
-        }
-        .product-card:hover .product-image {
-            transform: scale(1.05);
-        }
+        
         .magnetic-btn {
             transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
+        
         .magnetic-btn:hover {
             transform: scale(1.05);
             box-shadow: 0 20px 40px -10px rgba(255,255,255,0.2);
         }
-        .glitch-text {
-            position: relative;
-        }
-        .glitch-text::before, .glitch-text::after {
-            content: attr(data-text);
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            opacity: 0;
-        }
-        .glitch-text:hover::before {
-            animation: glitch-1 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
-            color: #ff0000;
-            z-index: -1;
-            opacity: 0.8;
-        }
-        .glitch-text:hover::after {
-            animation: glitch-2 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) reverse both infinite;
-            color: #00ff00;
-            z-index: -2;
-            opacity: 0.8;
-        }
-        @keyframes glitch-1 {
-            0% { transform: translate(0); }
-            20% { transform: translate(-2px, 2px); }
-            40% { transform: translate(-2px, -2px); }
-            60% { transform: translate(2px, 2px); }
-            80% { transform: translate(2px, -2px); }
-            100% { transform: translate(0); }
-        }
-        @keyframes glitch-2 {
-            0% { transform: translate(0); }
-            20% { transform: translate(2px, -2px); }
-            40% { transform: translate(2px, 2px); }
-            60% { transform: translate(-2px, -2px); }
-            80% { transform: translate(-2px, 2px); }
-            100% { transform: translate(0); }
-        }
-        .scroll-indicator {
-            animation: bounce 2s infinite;
-        }
-        @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-            40% { transform: translateY(-10px); }
-            60% { transform: translateY(-5px); }
-        }
-        .marquee {
-            animation: marquee 30s linear infinite;
-        }
-        @keyframes marquee {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
+        
         .cart-drawer {
             transform: translateX(100%);
             transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         }
+        
         .cart-drawer.open {
             transform: translateX(0);
         }
+        
         .overlay {
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.3s ease;
         }
+        
         .overlay.active {
             opacity: 1;
             pointer-events: all;
         }
+        
         .quantity-btn {
             transition: all 0.2s ease;
         }
+        
         .quantity-btn:hover {
-            background: #27272a;
+            background: rgb(var(--z800));
         }
+        
         .paystack-btn {
             background: linear-gradient(135deg, #00b4d8 0%, #0077b6 100%);
         }
+        
         .paystack-btn:hover {
             background: linear-gradient(135deg, #0096c7 0%, #023e8a 100%);
         }
+        
         .success-modal {
             opacity: 0;
             pointer-events: none;
             transform: scale(0.9);
             transition: all 0.3s ease;
         }
+        
         .success-modal.active {
             opacity: 1;
             pointer-events: all;
             transform: scale(1);
         }
-        .color-option {
-            transition: all 0.3s ease;
-        }
+        
         .size-option {
             transition: all 0.2s ease;
         }
+        
         .size-option.selected {
-            background: white;
-            color: black;
-            border-color: white;
+            background: rgb(var(--c-white));
+            color: rgb(var(--c-black));
+            border-color: rgb(var(--c-white));
         }
-        .product-image {
-            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .gallery-item {
-            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-            overflow: hidden;
-        }
-        .gallery-item:hover {
-            transform: translateY(-8px);
-        }
-        .gallery-item:hover img {
-            transform: scale(1.1);
-        }
-        .gallery-item img {
-            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .gallery-overlay {
-            opacity: 0;
-            transition: opacity 0.4s ease;
-        }
-        .gallery-item:hover .gallery-overlay {
-            opacity: 1;
-        }
+        
         .cart-scroll-area {
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;
             scrollbar-width: thin;
-            scrollbar-color: #3f3f46 #18181b;
+            scrollbar-color: rgb(var(--z700)) rgb(var(--z900));
             /* Prevent keyboard from blocking content on mobile */
             overscroll-behavior: contain;
         }
+        
         .cart-scroll-area::-webkit-scrollbar { width: 6px; }
-        .cart-scroll-area::-webkit-scrollbar-track { background: #18181b; }
-        .cart-scroll-area::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 3px; }
-
-        /* Mobile: when keyboard is open, cart still scrolls fully */
-        @media (max-width: 768px) {
-            .cart-drawer {
-                height: 100%;
-                height: 100dvh; /* dynamic viewport height — shrinks when keyboard opens */
-            }
-            .cart-scroll-area {
-                padding-bottom: env(keyboard-inset-height, 0px);
-            }
-        }
+        
+        .cart-scroll-area::-webkit-scrollbar-track { background: rgb(var(--z900)); }
+        
+        .cart-scroll-area::-webkit-scrollbar-thumb { background: rgb(var(--z700)); border-radius: 3px; }
+        
 
         /* ── Shipbubble Delivery ── */
         .courier-option {
-            border: 1px solid #3f3f46;
+            border: 1px solid rgb(var(--z700));
             border-radius: 12px;
             padding: 12px 14px;
             cursor: pointer;
             transition: all 0.2s ease;
-            background: #09090b;
+            background: rgb(var(--z950));
         }
-        .courier-option:hover { border-color: #71717a; }
+        
+        .courier-option:hover { border-color: rgb(var(--z500)); }
+        
         .courier-option.selected {
-            border-color: #ffffff;
-            background: #18181b;
+            border-color: rgb(var(--c-white));
+            background: rgb(var(--z900));
         }
+        
         .courier-option input[type="radio"] { display: none; }
+        
         .delivery-spinner {
             width: 18px; height: 18px;
-            border: 2px solid #3f3f46;
-            border-top-color: #ffffff;
+            border: 2px solid rgb(var(--z700));
+            border-top-color: rgb(var(--c-white));
             border-radius: 50%;
             animation: spin 0.7s linear infinite;
             display: inline-block;
         }
+        
         @keyframes spin { to { transform: rotate(360deg); } }
-
-        /* ── Referral code input ── */
-        .referral-input-wrap {
-            position: relative;
-        }
+        
         .referral-badge {
             display: none;
             animation: fadeSlide 0.4s cubic-bezier(0.16,1,0.3,1) forwards;
         }
+        
         .referral-badge.show { display: flex; }
+        
         @keyframes fadeSlide {
             from { opacity: 0; transform: translateY(-6px); }
             to   { opacity: 1; transform: translateY(0); }
         }
-
-        /* ── Ambassador section ── */
-        .ambassador-card {
-            background: linear-gradient(135deg, #0f0f0f 0%, #18181b 100%);
-            border: 1px solid #27272a;
-            transition: border-color 0.3s ease;
-        }
-        .ambassador-card:hover { border-color: #52525b; }
-        .perk-pill {
-            background: rgba(255,255,255,0.05);
-            border: 1px solid #27272a;
-        }
-        .amb-form-input {
-            width: 100%;
-            background: #18181b;
-            border: 1px solid #3f3f46;
-            border-radius: 12px;
-            padding: 12px 16px;
-            color: white;
-            font-size: 0.875rem;
-            transition: border-color 0.2s ease;
-            outline: none;
-        }
-        .amb-form-input:focus { border-color: #ffffff; }
-        .amb-form-input::placeholder { color: #52525b; }
-        textarea.amb-form-input { resize: vertical; min-height: 100px; }
-
-        /* pulse ring on ambassador CTA */
-        .pulse-ring {
-            animation: pulseRing 2.5s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
-        }
-        @keyframes pulseRing {
-            0% { box-shadow: 0 0 0 0 rgba(255,255,255,0.15); }
-            70% { box-shadow: 0 0 0 16px rgba(255,255,255,0); }
-            100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); }
-        }
-
-        /* ── Reviews ── */
-        .review-card {
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .review-card:hover {
-            transform: translateY(-6px);
-            border-color: #52525b;
-        }
-        .stars { color: #fbbf24; letter-spacing: 2px; }
-        .review-track {
-            display: flex;
-            gap: 24px;
-            animation: reviewScroll 35s linear infinite;
-            width: max-content;
-        }
-        .review-track:hover { animation-play-state: paused; }
-        @keyframes reviewScroll {
-            0%   { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
+        
 
         /* ── Promo Popups (community invite + cashback explainer) ── */
         .promo-overlay {
@@ -499,24 +359,30 @@
             pointer-events: none;
             transition: opacity 0.4s ease;
         }
+        
         .promo-overlay.show {
             opacity: 1;
             pointer-events: all;
         }
+        
         .promo-popup {
             transform: scale(0.9) translateY(30px);
             opacity: 0;
             transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
         }
+        
         .promo-overlay.show .promo-popup {
             transform: scale(1) translateY(0);
             opacity: 1;
         }
+        
         @keyframes giftFloat {
             0%, 100% { transform: translateY(0) rotate(0deg); }
             50%      { transform: translateY(-6px) rotate(4deg); }
         }
+        
         .gift-float { animation: giftFloat 3s ease-in-out infinite; }
+        
 
         /* ── WhatsApp Widget ── */
         .wa-widget {
@@ -529,6 +395,7 @@
             align-items: flex-end;
             gap: 12px;
         }
+        
         .wa-bubble {
             background: #fff;
             border-radius: 16px;
@@ -541,11 +408,13 @@
             pointer-events: none;
             transition: all 0.35s cubic-bezier(0.16,1,0.3,1);
         }
+        
         .wa-bubble.show {
             transform: scale(1) translateY(0);
             opacity: 1;
             pointer-events: all;
         }
+        
         .wa-bubble::after {
             content: '';
             position: absolute;
@@ -556,7 +425,9 @@
             border-right: 8px solid transparent;
             border-top: 8px solid #fff;
         }
+        
         .wa-bubble p { color: #111; font-size: 0.8rem; line-height: 1.4; margin: 0; }
+        
         .wa-bubble .wa-close {
             position: absolute;
             top: -8px; right: -8px;
@@ -570,6 +441,7 @@
             font-weight: bold;
             line-height: 1;
         }
+        
         .wa-btn {
             width: 58px; height: 58px;
             background: #25D366;
@@ -581,91 +453,69 @@
             text-decoration: none;
             animation: waPulse 2.5s ease-in-out infinite;
         }
+        
         .wa-btn:hover {
             transform: scale(1.1);
             box-shadow: 0 6px 28px rgba(37,211,102,0.7);
         }
+        
         @keyframes waPulse {
             0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.5); }
             50%       { box-shadow: 0 4px 32px rgba(37,211,102,0.8), 0 0 0 8px rgba(37,211,102,0.1); }
         }
+        
         .wa-btn svg { width: 30px; height: 30px; fill: white; }
+        
         .wa-notification-dot {
             position: absolute;
             top: 0; right: 0;
             width: 14px; height: 14px;
             background: #ef4444;
             border-radius: 50%;
-            border: 2px solid #000;
+            border: 2px solid rgb(var(--c-black));
             animation: waDotPulse 1.5s ease-in-out infinite;
         }
+        
         @keyframes waDotPulse {
             0%, 100% { transform: scale(1); }
             50%       { transform: scale(1.2); }
         }
-    
-        /* ── Timenon light editorial theme ── */
-        body.light-theme { background:#fff !important; color:#171717 !important; }
-        body.light-theme .noise { opacity:.012; }
-        body.light-theme [class~="bg-black"], body.light-theme [class~="bg-zinc-950"], body.light-theme [class~="bg-zinc-900"], body.light-theme [class~="bg-zinc-800"] { background-color:#fff !important; }
-        body.light-theme [class~="bg-zinc-950/90"], body.light-theme [class~="bg-black/90"], body.light-theme [class~="bg-black/80"] { background-color:rgba(255,255,255,.94) !important; }
-        body.light-theme [class~="text-white"], body.light-theme [class~="text-zinc-100"], body.light-theme [class~="text-zinc-200"], body.light-theme [class~="text-zinc-300"] { color:#171717 !important; }
-        body.light-theme [class~="text-zinc-400"], body.light-theme [class~="text-zinc-500"], body.light-theme [class~="text-zinc-600"] { color:#737373 !important; }
-        body.light-theme [class~="border-zinc-700"], body.light-theme [class~="border-zinc-800"], body.light-theme [class~="border-zinc-900"] { border-color:#e5e5e5 !important; }
-        body.light-theme .hero-text { background:linear-gradient(180deg,#171717 0%,#737373 100%); -webkit-background-clip:text; background-clip:text; }
-        body.light-theme .magnetic-btn.bg-white, body.light-theme a.bg-white, body.light-theme button.bg-white { background:#171717 !important; color:#fff !important; }
-        body.light-theme .magnetic-btn.bg-white:hover, body.light-theme a.bg-white:hover, body.light-theme button.bg-white:hover { background:#404040 !important; }
-        body.light-theme .paystack-btn { color:#fff !important; }
-        body.light-theme .ambassador-card { background:#fff; border-color:#e5e5e5; }
-        body.light-theme .perk-pill { background:#f5f5f5; border-color:#e5e5e5; }
-        body.light-theme .amb-form-input { background:#fafafa; border-color:#d4d4d4; color:#171717; }
-        body.light-theme .amb-form-input::placeholder { color:#a3a3a3; }
-        body.light-theme .cart-scroll-area { scrollbar-color:#d4d4d4 #f5f5f5; }
-        body.light-theme .cart-scroll-area::-webkit-scrollbar-track { background:#f5f5f5; }
-        body.light-theme .cart-scroll-area::-webkit-scrollbar-thumb { background:#d4d4d4; }
-        body.light-theme .courier-option { background:#fff; border-color:#e5e5e5; }
-        body.light-theme .courier-option.selected { background:#f5f5f5; border-color:#171717; }
-        body.light-theme .size-option.selected { background:#171717; color:#fff; border-color:#171717; }
-        body.light-theme .gallery-overlay { background:linear-gradient(to top,rgba(0,0,0,.65),transparent); }
-        body.light-theme .sidebar-trigger { color:#171717; border-color:#d4d4d4; background:#fff; }
-        body.light-theme footer a:has(i[data-lucide]) { color:#171717 !important; }
-        body.light-theme .store-product-card { min-width:0; }
-        body.light-theme .store-product-card img { transition:transform .5s ease; }
-        body.light-theme .store-product-card button:hover img { transform:scale(1.025); }
-        body.light-theme .paystack-btn { background:#000 !important; color:#fff !important; }
-        .sidebar-backdrop { position:fixed; inset:0; z-index:90; background:rgba(0,0,0,.35); opacity:0; visibility:hidden; transition:opacity .25s ease,visibility .25s ease; }
-        .sidebar-backdrop.open { opacity:1; visibility:visible; }
-        .site-sidebar { position:fixed; z-index:100; top:0; right:0; width:min(390px,88vw); height:100dvh; padding:30px; background:#fff; color:#171717; box-shadow:-20px 0 60px rgba(0,0,0,.12); transform:translateX(105%); transition:transform .35s cubic-bezier(.2,.8,.2,1); display:flex; flex-direction:column; }
-        .site-sidebar.open { transform:translateX(0); }
-        .sidebar-links a { display:flex; align-items:center; justify-content:space-between; padding:17px 0; border-bottom:1px solid #f0f0f0; font-size:1.05rem; font-weight:600; letter-spacing:-.02em; }
-        .sidebar-links a:hover { color:#737373; }
-        .sidebar-links svg { width:17px; height:17px; color:#a3a3a3; }
-        body.drawer-open { overflow:hidden; }
-        /* Dedicated ambassador page: retain the original application and scripts, hide storefront sections. */
-        body.ambassador-page > *:not(#navbar):not(#ambassador):not(footer):not(.noise):not(#sidebarBackdrop):not(#siteSidebar):not(#cartOverlay) { display:none !important; }
-        body.ambassador-page #navbar { position:relative !important; background:#fff; border-bottom:1px solid #eee; }
-        body.ambassador-page #ambassador { display:block !important; padding-top:5rem; background:#fff !important; }
-        body.ambassador-page footer { display:block !important; background:#fafafa !important; }
-        body.ambassador-page #cartOverlay { display:none !important; }
-        @media (max-width:767px) { .site-sidebar { padding:24px; } body.light-theme #navbar { padding-left:1rem; padding-right:1rem; } }
-        
 
-        /* Final storefront refinements */
-        .site-sidebar { left:0; right:auto; transform:translateX(-105%); box-shadow:20px 0 60px rgba(0,0,0,.12); }
-        .site-sidebar.open { transform:translateX(0); }
-        .store-product-card .mt-3.w-full { border:1px solid #171717 !important; }
-        @media (max-width:767px) {
-            body.light-theme #navbar { padding-left:1rem; padding-right:1rem; }
-            #navbar .mobile-nav-inner { position:relative; display:flex; justify-content:space-between; gap:8px; }
-            #navbar .mobile-brand { position:absolute; left:50%; transform:translateX(-50%); white-space:nowrap; font-size:1.2rem; }
-            #navbar #sidebarToggle { flex:0 0 40px; width:40px; height:40px; }
-            #navbar .mobile-cart-button { flex:0 0 auto; padding:.65rem .9rem; }
-            #navbar .desktop-nav-links { display:none !important; }
+        /* ── Theme: light by default, dark when <html class="dark"> ── */
+        :root {
+            --c-black: 255 255 255; --c-white: 9 9 11;
+            --z50: 9 9 11; --z100: 24 24 27; --z200: 39 39 42; --z300: 63 63 70; --z400: 82 82 91; --z500: 113 113 122;
+            --z600: 161 161 170; --z700: 212 212 216; --z800: 228 228 231; --z900: 244 244 245; --z950: 250 250 250;
+            --amber4: 180 83 9; --green4: 21 128 61; --red4: 185 28 28;
+            color-scheme: light;
         }
-        @media (min-width:768px) {
-            #navbar .mobile-brand { margin-right:auto; margin-left:1.5rem; }
+        html.dark {
+            --c-black: 0 0 0; --c-white: 255 255 255;
+            --z50: 250 250 250; --z100: 244 244 245; --z200: 228 228 231; --z300: 212 212 216; --z400: 161 161 170; --z500: 113 113 122;
+            --z600: 82 82 91; --z700: 63 63 70; --z800: 39 39 42; --z900: 24 24 27; --z950: 9 9 11;
+            --amber4: 251 191 36; --green4: 74 222 128; --red4: 248 113 113;
+            color-scheme: dark;
         }
+        .scrim { background: rgba(0,0,0,0.78); }
+        .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .menu-label { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgb(var(--z500)); margin: 1.25rem 0 0.25rem; font-weight: 600; }
+        .menu-link { display: block; padding: 0.7rem 0; font-size: 1rem; font-weight: 500; border-bottom: 1px solid rgb(var(--z900)); }
+        .menu-link:hover { color: rgb(var(--z400)); }
+
+        html { scroll-padding-top: 4.5rem; }
+        .tile-label { background: linear-gradient(to top, rgba(0,0,0,0.72), transparent); color: #ffffff; }
+        .shop-chip { border-color: rgb(var(--z800)); background: transparent; transition: all .2s ease; }
+        .shop-chip.active { background: rgb(var(--c-white)); color: rgb(var(--c-black)); border-color: rgb(var(--c-white)); }
+        details > summary { list-style: none; cursor: pointer; }
+        details > summary::-webkit-details-marker { display: none; }
+        details[open] .faq-chevron { transform: rotate(180deg); }
+        .size-pulse { animation: sizePulse .6s ease 2; }
+        @keyframes sizePulse { 0%,100% { box-shadow: 0 0 0 0 rgba(239,68,68,0); } 50% { box-shadow: 0 0 0 6px rgba(239,68,68,0.35); } }
+        .gal-dot { width: 8px; height: 8px; border-radius: 99px; background: rgb(var(--z800)); transition: all .3s ease; }
+        .gal-dot.active { width: 22px; background: rgb(var(--c-white)); }
     </style>
+
     <!-- Meta Pixel Code -->
     <script>
     !function(f,b,e,v,n,t,s)
@@ -684,42 +534,17 @@
     /></noscript>
     <!-- End Meta Pixel Code -->
 </head>
-<body class="light-theme bg-white text-neutral-900 overflow-x-hidden selection:bg-neutral-900 selection:text-white">
-
-    <!-- Site navigation drawer -->
-    <div id="sidebarBackdrop" class="sidebar-backdrop" onclick="toggleSidebar(false)" aria-hidden="true"></div>
-    <aside id="siteSidebar" class="site-sidebar" aria-label="Main navigation" aria-hidden="true">
-        <div class="flex items-center justify-between pb-8 border-b border-neutral-200">
-            <a href="index.html" class="font-display text-2xl font-bold tracking-tight">TIMENON<span class="text-neutral-400">.</span></a>
-            <button type="button" onclick="toggleSidebar(false)" aria-label="Close navigation menu" class="w-10 h-10 rounded-full border border-neutral-200 flex items-center justify-center hover:bg-neutral-100"><i data-lucide="x" class="w-5 h-5"></i></button>
-        </div>
-        <p class="text-xs uppercase tracking-[.24em] text-neutral-400 mt-8 mb-4">Explore Timenon</p>
-        <nav class="sidebar-links flex flex-col">
-            <a href="index.html">Home <i data-lucide="arrow-up-right"></i></a>
-            <a href="index.html#philosophy" onclick="toggleSidebar(false)">Philosophy <i data-lucide="arrow-up-right"></i></a>
-            <a href="index.html#products" onclick="toggleSidebar(false)">Products <i data-lucide="arrow-up-right"></i></a>
-            <a href="index.html#gallery" onclick="toggleSidebar(false)">Gallery <i data-lucide="arrow-up-right"></i></a>
-            <a href="index.html#community" onclick="toggleSidebar(false)">Community <i data-lucide="arrow-up-right"></i></a>
-            <a href="ambassador.html">Ambassador Program <i data-lucide="arrow-up-right"></i></a>
-            <a href="index.html#reviews" onclick="toggleSidebar(false)">Reviews <i data-lucide="arrow-up-right"></i></a>
-            <a href="index.html#story" onclick="toggleSidebar(false)">Our Story <i data-lucide="arrow-up-right"></i></a>
-        </nav>
-        <div class="mt-auto pt-8 border-t border-neutral-200">
-            <p class="text-sm text-neutral-500 mb-4">Difficult, Not Impossible.</p>
-            <a href="https://wa.me/2349014067515" class="inline-flex items-center gap-2 text-sm font-semibold">Contact us <i data-lucide="arrow-up-right" class="w-4 h-4"></i></a>
-        </div>
-    </aside>
-
+<body class="bg-black text-white overflow-x-hidden selection:bg-white selection:text-black">
     <div class="noise"></div>
 
     <!-- Cart Overlay -->
-    <div class="overlay fixed inset-0 bg-black/80 backdrop-blur-sm z-50" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="overlay fixed inset-0 scrim backdrop-blur-sm z-[1000]" id="cartOverlay" onclick="toggleCart()"></div>
 
     <!-- ══════════════════════════════════════════ -->
     <!-- POPUP 1: JOIN THE COMMUNITY (WhatsApp)    -->
     <!-- ══════════════════════════════════════════ -->
     <div class="promo-overlay fixed inset-0 z-[1000] flex items-center justify-center p-4" id="joinOverlay" onclick="handlePromoOverlayClick(event, 'join')">
-        <div class="absolute inset-0 bg-black/90 backdrop-blur-sm pointer-events-none"></div>
+        <div class="absolute inset-0 scrim backdrop-blur-sm pointer-events-none"></div>
         <div class="promo-popup relative w-full max-w-md max-h-[90vh] flex flex-col bg-zinc-950 border border-zinc-800 rounded-3xl overflow-hidden text-center">
             <button onclick="closeJoinPopup()" aria-label="Close" class="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-zinc-800 flex items-center justify-center hover:bg-zinc-700 transition-colors">
                 <i data-lucide="x" class="w-4 h-4 text-zinc-400"></i>
@@ -752,7 +577,7 @@
             <div class="flex-shrink-0 px-6 pb-5 pt-3">
                 <a href="https://wa.me/2349014067515?text=I%20want%20to%20join%20the%20Timenon%20community"
                    target="_blank" rel="noopener noreferrer" onclick="closeJoinPopup()"
-                   class="magnetic-btn w-full bg-[#25D366] text-white py-4 rounded-full font-semibold flex items-center justify-center gap-2 hover:bg-[#1ebe5d] transition-colors">
+                   class="magnetic-btn w-full bg-[#25D366] text-[#ffffff] py-4 rounded-full font-semibold flex items-center justify-center gap-2 hover:bg-[#1ebe5d] transition-colors">
                     <i data-lucide="message-circle" class="w-5 h-5"></i>
                     Join on WhatsApp
                 </a>
@@ -767,7 +592,7 @@
     <!-- POPUP 2: HOW CASHBACK WORKS               -->
     <!-- ══════════════════════════════════════════ -->
     <div class="promo-overlay fixed inset-0 z-[1000] flex items-center justify-center p-4" id="cashbackOverlay" onclick="handlePromoOverlayClick(event, 'cashback')">
-        <div class="absolute inset-0 bg-black/90 backdrop-blur-sm pointer-events-none"></div>
+        <div class="absolute inset-0 scrim backdrop-blur-sm pointer-events-none"></div>
         <div class="promo-popup relative w-full max-w-md max-h-[90vh] flex flex-col bg-zinc-950 border border-zinc-800 rounded-3xl overflow-hidden text-center">
             <button onclick="closeCashbackPopup()" aria-label="Close" class="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-zinc-800 flex items-center justify-center hover:bg-zinc-700 transition-colors">
                 <i data-lucide="x" class="w-4 h-4 text-zinc-400"></i>
@@ -816,8 +641,8 @@
     </div>
 
     <!-- Success Modal -->
-    <div class="success-modal fixed inset-0 z-[60] flex items-center justify-center p-4" id="successModal">
-        <div class="absolute inset-0 bg-black/90" onclick="closeSuccessModal()"></div>
+    <div class="success-modal fixed inset-0 z-[1001] flex items-center justify-center p-4" id="successModal">
+        <div class="absolute inset-0 scrim" onclick="closeSuccessModal()"></div>
         <div class="relative bg-zinc-900 border border-zinc-700 rounded-2xl p-8 max-w-md w-full text-center">
             <!-- Default: plain success -->
             <div id="successDefault">
@@ -891,46 +716,17 @@
         </div>
     </div>
 
-    <!-- Ambassador Success Modal -->
-    <div class="success-modal fixed inset-0 z-[60] flex items-center justify-center p-6" id="ambassadorSuccessModal">
-        <div class="absolute inset-0 bg-black/90" onclick="closeAmbassadorModal()"></div>
-        <div class="relative bg-zinc-900 border border-zinc-700 rounded-2xl p-8 max-w-md w-full text-center">
-            <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-white/10 flex items-center justify-center">
-                <i data-lucide="star" class="w-10 h-10 text-white"></i>
-            </div>
-            <h3 class="font-display text-2xl font-bold mb-2">Application Received!</h3>
-            <p class="text-zinc-400 mb-6">Thank you for applying to be a Timenon Ambassador. We'll review your application and send your unique referral code to your email within 48 hours.</p>
-            <div class="bg-zinc-800 rounded-xl p-4 mb-6 text-left space-y-2">
-                <div class="flex items-center gap-2 text-sm">
-                    <i data-lucide="mail" class="w-4 h-4 text-zinc-400"></i>
-                    <span class="text-zinc-400">Check your inbox for your referral code</span>
-                </div>
-                <div class="flex items-center gap-2 text-sm">
-                    <i data-lucide="percent" class="w-4 h-4 text-zinc-400"></i>
-                    <span class="text-zinc-400">Earn 10% of every referred order</span>
-                </div>
-                <div class="flex items-center gap-2 text-sm">
-                    <i data-lucide="zap" class="w-4 h-4 text-zinc-400"></i>
-                    <span class="text-zinc-400">No cap on earnings</span>
-                </div>
-            </div>
-            <button onclick="closeAmbassadorModal()" class="magnetic-btn bg-white text-black px-8 py-3 rounded-full font-semibold w-full">
-                Got It
-            </button>
-        </div>
-    </div>
-
     <!-- Product Detail Modal -->
-    <div class="success-modal fixed inset-0 z-[60] flex items-center justify-center p-6" id="productModal">
-        <div class="absolute inset-0 bg-black/90" onclick="closeProductModal()"></div>
-        <div class="relative bg-zinc-900 border border-zinc-800 rounded-2xl p-8 max-w-lg w-full" id="productModalContent"></div>
+    <div class="success-modal fixed inset-0 z-[1002] flex items-center justify-center p-3 md:p-6" id="productModal">
+        <div class="absolute inset-0 scrim" onclick="closeProductModal()"></div>
+        <div class="relative bg-black border border-zinc-800 rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto" id="productModalContent"></div>
     </div>
 
     <!-- Cart Drawer -->
-    <div class="cart-drawer fixed top-0 right-0 h-full w-full max-w-md bg-zinc-950 border-l border-zinc-800 z-[55] flex flex-col" id="cartDrawer">
+    <div class="cart-drawer fixed top-0 right-0 h-full w-full max-w-md bg-zinc-950 border-l border-zinc-800 z-[1001] flex flex-col" id="cartDrawer">
         <!-- Header — always fixed at top -->
         <div class="p-6 border-b border-zinc-800 flex justify-between items-center flex-shrink-0 bg-zinc-950">
-            <h2 class="font-display text-xl font-bold">Your Cart</h2>
+            <h2 class="font-display text-xl font-bold" id="cartTitle">Your Cart</h2>
             <button onclick="toggleCart()" class="w-10 h-10 rounded-full bg-zinc-900 flex items-center justify-center hover:bg-zinc-800 transition-colors">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
@@ -940,7 +736,17 @@
         <div class="flex-1 overflow-y-auto cart-scroll-area" id="cartScrollArea">
 
             <!-- Cart Items -->
-            <div class="p-6 pb-0" id="cartItems"></div>
+            <div id="cartStepCart">
+                <div class="p-6 pb-0" id="cartItems"></div>
+                <!-- Free-delivery progress + suggestions (filled by JavaScript) -->
+                <div class="px-6 pt-4" id="cartExtras"></div>
+            </div>
+
+            <!-- Step 2 only: back link + compact list of what is being bought -->
+            <div id="cartMiniWrap" class="hidden px-6 pt-5">
+                <button type="button" onclick="showCartStep('cart')" class="flex items-center gap-1 text-sm text-zinc-400 hover:text-white transition-colors mb-3"><i data-lucide="arrow-left" class="w-4 h-4"></i> Back to cart</button>
+                <div id="cartMini" class="space-y-1.5 text-sm"></div>
+            </div>
 
             <!-- Order Summary -->
             <div class="px-6 pt-4 pb-2">
@@ -950,7 +756,7 @@
                     </div>
                     <div class="flex justify-between text-sm" id="shippingLine">
                         <span class="text-zinc-400">Shipping</span>
-                        <span id="shippingDisplay" class="text-zinc-500">Enter address below</span>
+                        <span id="shippingDisplay" class="text-zinc-500">Calculated at checkout</span>
                     </div>
                     <div class="flex justify-between text-sm hidden" id="cashbackUsedLine">
                         <span class="text-zinc-400 flex items-center gap-1">
@@ -972,6 +778,16 @@
                 </div>
             </div>
 
+            <!-- Step 1 button -->
+            <div id="cartStepCartCta" class="px-6 pt-4 pb-10">
+                <button type="button" id="checkoutBtn" onclick="proceedToCheckout()" class="w-full bg-white text-black py-4 rounded-full font-semibold flex items-center justify-center gap-2 hover:opacity-85 active:scale-[0.99] transition disabled:opacity-40">
+                    <span>Checkout</span><i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+                <p class="text-center text-zinc-500 text-xs mt-3">Delivery is calculated in the next step</p>
+            </div>
+
+            <!-- Step 2: where to deliver + payment -->
+            <div id="cartStepDetails" class="hidden">
             <!-- Checkout Form -->
             <div class="px-6 pt-4 pb-2 space-y-3" id="checkoutForm">
                 <p class="text-xs text-zinc-500 uppercase tracking-wider font-medium">Your Details</p>
@@ -987,7 +803,7 @@
                     <input type="text" id="city" placeholder="City" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:border-white transition-colors text-sm">
                     <div class="flex gap-2">
                         <input type="text" id="state" placeholder="State" class="flex-1 bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:border-white transition-colors text-sm">
-                        <input type="text" id="country" value="Nigeria" placeholder="Country" class="flex-1 bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:border-white transition-colors text-sm">
+                        <input type="text" id="country" placeholder="Country" class="flex-1 bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:border-white transition-colors text-sm">
                     </div>
                 </div>
 
@@ -1099,436 +915,390 @@
                 </div>
             </div>
 
-            <!-- Pay Button — inside scroll so it's always reachable -->
+            <!-- Final button -->
             <div class="px-6 pt-4 pb-10">
-                <button onclick="checkoutWithPaystack()" class="paystack-btn w-full bg-black text-white py-4 rounded-full font-semibold flex items-center justify-center gap-2 transition-all hover:bg-neutral-800">
-                    <span>Checkout</span>
+                <button type="button" onclick="checkoutWithPaystack()" class="w-full bg-white text-black py-4 rounded-full font-semibold flex items-center justify-center gap-2 hover:opacity-85 active:scale-[0.99] transition">
+                    <span>Checkout</span><i data-lucide="lock" class="w-4 h-4"></i>
                 </button>
-                <p class="text-center text-zinc-600 text-xs mt-3">Secure payment powered by Paystack</p>
+                <p class="text-center text-zinc-500 text-xs mt-3">Secure payment powered by Paystack</p>
             </div>
+            </div><!-- end details step -->
 
         </div><!-- end scroll area -->
     </div>
 
-    <!-- Navigation -->
-    <nav class="fixed top-0 w-full z-40 px-6 py-6 transition-all duration-300" id="navbar">
-        <div class="max-w-7xl mx-auto flex items-center justify-between mobile-nav-inner">
-            <button type="button" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-controls="siteSidebar" aria-expanded="false" id="sidebarToggle" class="sidebar-trigger inline-flex items-center justify-center w-11 h-11 rounded-full border border-zinc-700 hover:border-white transition-colors">
-                <i data-lucide="menu" class="w-5 h-5"></i>
-            </button>
-            <a href="#" class="font-display text-2xl font-bold tracking-tighter glitch-text mobile-brand" data-text="TIMENON">TIMENON</a>
-            <div class="hidden md:flex items-center gap-8 desktop-nav-links">
-                <a href="#philosophy" class="text-sm font-medium text-zinc-400 hover:text-white transition-colors">Philosophy</a>
-                <a href="#products" class="text-sm font-medium text-zinc-400 hover:text-white transition-colors">Products</a>
-                <a href="#gallery" class="text-sm font-medium text-zinc-400 hover:text-white transition-colors">Gallery</a>
-                <a href="#community" class="text-sm font-medium text-zinc-400 hover:text-white transition-colors">Community</a>
-                <a href="#reviews" class="text-sm font-medium text-zinc-400 hover:text-white transition-colors">Reviews</a>
-                <a href="#story" class="text-sm font-medium text-zinc-400 hover:text-white transition-colors">Story</a>
-            </div>
-            <button onclick="toggleCart()" class="relative magnetic-btn bg-white text-black px-6 py-3 rounded-full text-sm font-semibold hover:bg-zinc-200 transition-colors flex items-center gap-2 mobile-cart-button">
-                <i data-lucide="shopping-bag" class="w-4 h-4"></i>
-                <span>Cart</span>
-                <span id="cartCount" class="absolute -top-2 -right-2 bg-zinc-900 text-white text-xs rounded-full w-6 h-6 flex items-center justify-center font-bold border-2 border-white hidden">0</span>
-            </button>
-        </div>
-    </nav>
-
-    <!-- Hero -->
-    <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
-        <div class="absolute inset-0 z-0">
-            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-zinc-800 rounded-full blur-[128px] opacity-20 animate-pulse"></div>
-            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-zinc-700 rounded-full blur-[128px] opacity-20 animate-pulse delay-1000"></div>
-        </div>
-        <div class="relative z-10 max-w-7xl mx-auto px-6 text-center">
-            <div class="reveal active">
-                <p class="text-zinc-500 text-sm tracking-[0.3em] uppercase mb-6 font-medium">THE CONFIDENCE BRAND</p>
-                <h1 class="font-display text-6xl md:text-8xl lg:text-9xl font-bold leading-none mb-8 hero-text tracking-tight">
-                    DIFFICULT,<br>
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-zinc-400 to-white">NOT IMPOSSIBLE.</span>
-                </h1>
-                <p class="max-w-2xl mx-auto text-zinc-400 text-lg md:text-xl mb-12 leading-relaxed">
-                    Timenon is for people who refuse to be defined by where they started. Wear the journey.
-                </p>
-                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                    <a href="#products" class="magnetic-btn bg-white text-black px-8 py-4 rounded-full text-base font-semibold hover:bg-zinc-200 transition-all flex items-center gap-2">
-                        Find Your Level <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                    </a>
-                    <a href="#community" class="magnetic-btn border border-zinc-700 text-white px-8 py-4 rounded-full text-base font-semibold hover:border-white transition-all">
-                        Join the Community
-                    </a>
-                </div>
-            </div>
-        </div>
-        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 scroll-indicator">
-            <div class="w-6 h-10 border-2 border-zinc-600 rounded-full flex justify-center pt-2">
-                <div class="w-1 h-2 bg-white rounded-full animate-bounce"></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Marquee -->
-    <div class="border-y border-zinc-800 py-6 overflow-hidden bg-zinc-950">
-        <div class="marquee whitespace-nowrap flex gap-12 text-zinc-600 text-sm font-medium tracking-widest uppercase">
-            <span>Wear Your Journey</span><span>•</span>
-            <span>Identity Over Trends</span><span>•</span>
-            <span>Difficult, Not Impossible</span><span>•</span>
-            <span>Free Delivery in Uyo</span><span>•</span>
-            <span>Free Delivery on Orders Over NGN 100K</span><span>•</span>
-            <span>Wear Your Journey</span><span>•</span>
-            <span>Identity Over Trends</span><span>•</span>
-            <span>Difficult, Not Impossible</span><span>•</span>
-            <span>Free Delivery in Uyo</span><span>•</span>
-            <span>Free Delivery on Orders Over NGN 100K</span><span>•</span>
-        </div>
+    <!-- Announcement bar -->
+    <div id="announce" class="bg-white text-black text-center text-xs md:text-sm font-medium py-2 px-4">
+        <span id="announceText">Free delivery in Uyo</span>
     </div>
-
-    <!-- Products -->
-    <section id="products" class="py-20 md:py-28 px-4 md:px-6">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-10 md:mb-14 reveal">
-                <p class="text-zinc-500 text-xs md:text-sm tracking-[0.3em] uppercase mb-3">The Collection</p>
-                <h2 class="font-display text-3xl md:text-5xl font-bold">The Timenon Collection</h2>
+    <!-- Header: menu (left) · TIMENON (centre) · cart (right) -->
+    <header id="siteHeader" class="sticky top-0 z-40 bg-black/90 backdrop-blur-md border-b border-zinc-800">
+        <div class="max-w-7xl mx-auto px-4 h-14 md:h-16 grid grid-cols-3 items-center">
+            <div class="flex items-center">
+                <button type="button" id="menuBtn" aria-label="Open menu" class="w-10 h-10 -ml-2 flex items-center justify-center rounded-full hover:bg-zinc-900 transition-colors">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
             </div>
-            <div class="grid grid-cols-2 gap-3 sm:gap-5 md:gap-7">
-                <article class="store-product-card reveal">
-                    <button type="button" onclick="openProductModal('t1','Black')" class="block w-full text-left">
-                        <div class="aspect-[4/5] overflow-hidden rounded-xl md:rounded-2xl bg-neutral-100"><img src="assets/images/T1Black.jpg" alt="Timenon T1 Black" class="w-full h-full object-cover"></div>
-                    </button>
-                    <div class="pt-3 md:pt-4">
-                        <h3 class="font-semibold text-sm md:text-lg">Timenon T1 Black</h3>
-                        <p class="text-sm md:text-base text-neutral-600 mt-1"><span class="text-neutral-400 line-through text-xs md:text-sm mr-2">₦39,900</span><span class="font-semibold text-neutral-900">₦25,000</span></p>
-                        <button onclick="openProductModal('t1','Black')" class="mt-3 w-full bg-black text-white rounded-full py-2.5 md:py-3 text-xs md:text-sm font-semibold hover:bg-neutral-800 transition-colors">Add to Cart</button>
-                    </div>
-                </article>
-                <article class="store-product-card reveal">
-                    <button type="button" onclick="openProductModal('t1','Grey')" class="block w-full text-left">
-                        <div class="aspect-[4/5] overflow-hidden rounded-xl md:rounded-2xl bg-neutral-100"><img src="assets/images/Timenon T1 Grey.jpg" alt="Timenon T1 Grey" class="w-full h-full object-cover"></div>
-                    </button>
-                    <div class="pt-3 md:pt-4">
-                        <h3 class="font-semibold text-sm md:text-lg">Timenon T1 Grey</h3>
-                        <p class="text-sm md:text-base text-neutral-600 mt-1"><span class="text-neutral-400 line-through text-xs md:text-sm mr-2">₦39,900</span><span class="font-semibold text-neutral-900">₦25,000</span></p>
-                        <button onclick="openProductModal('t1','Grey')" class="mt-3 w-full bg-black text-white rounded-full py-2.5 md:py-3 text-xs md:text-sm font-semibold hover:bg-neutral-800 transition-colors">Add to Cart</button>
-                    </div>
-                </article>
-                <article class="store-product-card reveal">
-                    <button type="button" onclick="openProductModal('t1pro','Black')" class="block w-full text-left">
-                        <div class="aspect-[4/5] overflow-hidden rounded-xl md:rounded-2xl bg-neutral-100"><img src="assets/images/proBlack.jpg" alt="Timenon T1 Pro Black" class="w-full h-full object-cover"></div>
-                    </button>
-                    <div class="pt-3 md:pt-4">
-                        <h3 class="font-semibold text-sm md:text-lg">Timenon T1 Pro Black</h3>
-                        <p class="text-sm md:text-base text-neutral-600 mt-1"><span class="text-neutral-400 line-through text-xs md:text-sm mr-2">₦49,900</span><span class="font-semibold text-neutral-900">₦30,000</span></p>
-                        <button onclick="openProductModal('t1pro','Black')" class="mt-3 w-full bg-black text-white rounded-full py-2.5 md:py-3 text-xs md:text-sm font-semibold hover:bg-neutral-800 transition-colors">Add to Cart</button>
-                    </div>
-                </article>
-                <article class="store-product-card reveal">
-                    <button type="button" onclick="openProductModal('t1pro','Grey')" class="block w-full text-left">
-                        <div class="aspect-[4/5] overflow-hidden rounded-xl md:rounded-2xl bg-neutral-100"><img src="assets/images/Timenon T1 pro grey.jpg" alt="Timenon T1 Pro Grey" class="w-full h-full object-cover"></div>
-                    </button>
-                    <div class="pt-3 md:pt-4">
-                        <h3 class="font-semibold text-sm md:text-lg">Timenon T1 Pro Grey</h3>
-                        <p class="text-sm md:text-base text-neutral-600 mt-1"><span class="text-neutral-400 line-through text-xs md:text-sm mr-2">₦49,900</span><span class="font-semibold text-neutral-900">₦30,000</span></p>
-                        <button onclick="openProductModal('t1pro','Grey')" class="mt-3 w-full bg-black text-white rounded-full py-2.5 md:py-3 text-xs md:text-sm font-semibold hover:bg-neutral-800 transition-colors">Add to Cart</button>
-                    </div>
-                </article>
-                <article class="store-product-card reveal">
-                    <button type="button" onclick="openProductModal('aero1','Black')" class="block w-full text-left">
-                        <div class="aspect-[4/5] overflow-hidden rounded-xl md:rounded-2xl bg-neutral-100"><img src="assets/images/Timenon3.jpg" alt="Timenon Aero1 Black" class="w-full h-full object-cover"></div>
-                    </button>
-                    <div class="pt-3 md:pt-4">
-                        <h3 class="font-semibold text-sm md:text-lg">Timenon Aero1 Black</h3>
-                        <p class="text-sm md:text-base text-neutral-600 mt-1"><span class="text-neutral-400 line-through text-xs md:text-sm mr-2">₦9,900</span><span class="font-semibold text-neutral-900">₦5,000</span></p>
-                        <button onclick="openProductModal('aero1','Black')" class="mt-3 w-full bg-black text-white rounded-full py-2.5 md:py-3 text-xs md:text-sm font-semibold hover:bg-neutral-800 transition-colors">Add to Cart</button>
-                    </div>
-                </article>
-                <article class="store-product-card reveal">
-                    <button type="button" onclick="openProductModal('aero1','Grey')" class="block w-full text-left">
-                        <div class="aspect-[4/5] overflow-hidden rounded-xl md:rounded-2xl bg-neutral-100"><img src="assets/images/Aero1.png" alt="Timenon Aero1 Grey" class="w-full h-full object-cover"></div>
-                    </button>
-                    <div class="pt-3 md:pt-4">
-                        <h3 class="font-semibold text-sm md:text-lg">Timenon Aero1 Grey</h3>
-                        <p class="text-sm md:text-base text-neutral-600 mt-1"><span class="text-neutral-400 line-through text-xs md:text-sm mr-2">₦9,900</span><span class="font-semibold text-neutral-900">₦5,000</span></p>
-                        <button onclick="openProductModal('aero1','Grey')" class="mt-3 w-full bg-black text-white rounded-full py-2.5 md:py-3 text-xs md:text-sm font-semibold hover:bg-neutral-800 transition-colors">Add to Cart</button>
-                    </div>
-                </article>
-            </div>
-            <div class="mt-12 rounded-2xl border border-neutral-200 bg-neutral-50 p-6 md:p-8 text-center">
-                <h3 class="font-display text-xl md:text-2xl font-bold mb-2">Free Delivery in Uyo</h3>
-                <p class="text-neutral-600 text-sm md:text-base">All orders within Uyo ship free. Everywhere else in Nigeria gets standard delivery rates.</p>
-                <p class="text-neutral-700 text-sm font-medium mt-3">Free delivery nationwide on orders over ₦100,000</p>
+            <a href="index.html" class="justify-self-center font-display text-xl md:text-2xl font-bold tracking-tighter">TIMENON</a>
+            <div class="flex items-center justify-end">
+                <button type="button" id="cartBtn" aria-label="Open cart" class="relative w-10 h-10 -mr-2 flex items-center justify-center rounded-full hover:bg-zinc-900 transition-colors">
+                    <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+                    <span id="cartCount" class="absolute top-0 right-0 bg-white text-black text-[10px] font-bold rounded-full min-w-[18px] h-[18px] px-1 items-center justify-center flex hidden">0</span>
+                </button>
             </div>
         </div>
-    </section>
+    </header>
 
-    <!-- ══════════════════════════════════════════ -->
-    <!-- REVIEWS SECTION                           -->
-    <!-- ══════════════════════════════════════════ -->
-    <section id="reviews" class="py-24 overflow-hidden bg-black">
-        <div class="max-w-7xl mx-auto px-6 mb-12 reveal">
-            <div class="flex flex-col md:flex-row justify-between items-end gap-4">
-                <div>
-                    <p class="text-zinc-500 text-sm tracking-[0.3em] uppercase mb-4">What They're Saying</p>
-                    <h2 class="font-display text-4xl md:text-5xl font-bold">Real <span class="text-zinc-500">Reviews</span></h2>
-                </div>
-                <div class="text-center md:text-right">
-                    <p class="font-display text-4xl font-bold">60+</p>
-                    <p class="text-zinc-500 text-xs mt-1">Orders Confirmed</p>
-                    <p class="text-zinc-400 text-sm mt-2">Across Uyo, Lagos and Port Harcourt.</p>
-                </div>
+    <!-- Side panel -->
+    <div id="menuOverlay" class="fixed inset-0 z-[1002] scrim opacity-0 pointer-events-none transition-opacity duration-300"></div>
+    <aside id="menuDrawer" aria-hidden="true" class="fixed top-0 left-0 h-full w-[86%] max-w-sm bg-black border-r border-zinc-800 z-[1003] -translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="flex items-center justify-between px-5 h-14 border-b border-zinc-800 flex-shrink-0">
+            <span class="font-display text-xl font-bold tracking-tighter">TIMENON</span>
+            <button type="button" id="menuClose" aria-label="Close menu" class="w-10 h-10 -mr-2 flex items-center justify-center rounded-full hover:bg-zinc-900 transition-colors"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <nav class="flex-1 overflow-y-auto px-5 pb-4">
+            <p class="menu-label">Shop</p>
+            <a class="menu-link" href="index.html#shop" data-filter="all">All products</a>
+            <a class="menu-link" href="index.html#shop" data-filter="hoodies">Hoodies</a>
+            <a class="menu-link" href="index.html#shop" data-filter="caps">Caps</a>
+            <a class="menu-link" href="index.html#gallery">Community gallery</a>
+            <a class="menu-link" href="index.html#reviews">Reviews</a>
+            <a class="menu-link" href="index.html#faq">FAQ</a>
+            <p class="menu-label">About Timenon</p>
+            <a class="menu-link" href="about.html#story">Our story</a>
+            <a class="menu-link" href="about.html#philosophy">Brand philosophy</a>
+            <a class="menu-link" href="about.html#ambassador">Become an ambassador</a>
+            <p class="menu-label">My account</p>
+            <a class="menu-link" href="cashback.html">My cashback wallet</a>
+            <a class="menu-link" href="dashboard.html">Ambassador dashboard</a>
+            <p class="menu-label">Help</p>
+            <a class="menu-link" href="shipping.html">Shipping</a>
+            <a class="menu-link" href="returns.html">Returns</a>
+            <a class="menu-link" href="https://wa.me/2349014067515?text=Hi%20Timenon!" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+        </nav>
+        <div class="border-t border-zinc-800 p-5 flex-shrink-0">
+            <p class="menu-label" style="margin-top:0">Appearance</p>
+            <div class="grid grid-cols-2 gap-2 mt-2">
+                <button type="button" id="themeLight" class="flex items-center justify-center gap-2 py-3 rounded-xl border text-sm font-semibold transition-colors"><i data-lucide="sun" class="w-4 h-4"></i>Light</button>
+                <button type="button" id="themeDark" class="flex items-center justify-center gap-2 py-3 rounded-xl border text-sm font-semibold transition-colors"><i data-lucide="moon" class="w-4 h-4"></i>Dark</button>
             </div>
         </div>
+    </aside>
 
-        <!-- Scrolling review track -->
-        <div class="relative">
-            <!-- Fade edges -->
-            <div class="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-black to-transparent z-10 pointer-events-none"></div>
-            <div class="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-black to-transparent z-10 pointer-events-none"></div>
+    <main id="top">
 
-            <div class="overflow-hidden py-4">
-                <div class="review-track">
-                    <!-- Review 1 -->
-                    <div class="review-card flex-shrink-0 w-80 bg-zinc-900/60 border border-zinc-800 rounded-2xl p-6">
-                        <div class="stars text-sm mb-3">★★★★★</div>
-                        <p class="text-zinc-300 text-sm leading-relaxed mb-4">"The T1 hoodie is easily the most comfortable thing I own. The quality is insane for the price. Already got two of my friends to cop one."</p>
-                        <div class="flex items-center gap-3">
-                            <div class="w-9 h-9 rounded-full bg-zinc-700 flex items-center justify-center font-bold text-sm">AW</div>
-                            <div>
-                                <p class="font-semibold text-sm">Arata W.</p>
-                                <p class="text-zinc-500 text-xs">Timenon T1 — Black, L</p>
-                            </div>
-                            <div class="ml-auto">
-                                <span class="text-xs text-green-400 bg-green-400/10 px-2 py-1 rounded-full">Verified</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Review 2 -->
-                    <div class="review-card flex-shrink-0 w-80 bg-zinc-900/60 border border-zinc-800 rounded-2xl p-6">
-                        <div class="stars text-sm mb-3">★★★★★</div>
-                        <p class="text-zinc-300 text-sm leading-relaxed mb-4">"I wasn't expecting this level of quality from a Nigerian brand honestly. The T1 Pro fits perfectly and the embroidery detail is clean. Very impressed."</p>
-                        <div class="flex items-center gap-3">
-                            <div class="w-9 h-9 rounded-full bg-zinc-700 flex items-center justify-center font-bold text-sm">DS</div>
-                            <div>
-                                <p class="font-semibold text-sm">Defisavvy</p>
-                                <p class="text-zinc-500 text-xs">Timenon T1 Pro — Grey, XL</p>
-                            </div>
-                            <div class="ml-auto">
-                                <span class="text-xs text-green-400 bg-green-400/10 px-2 py-1 rounded-full">Verified</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Review 3 -->
-                    <div class="review-card flex-shrink-0 w-80 bg-zinc-900/60 border border-zinc-800 rounded-2xl p-6">
-                        <div class="stars text-sm mb-3">★★★★★</div>
-                        <p class="text-zinc-300 text-sm leading-relaxed mb-4">"Got the Aero1 cap and it goes with literally everything. Clean, minimal, no unnecessary logos. Exactly what I was looking for."</p>
-                        <div class="flex items-center gap-3">
-                            <div class="w-9 h-9 rounded-full bg-zinc-700 flex items-center justify-center font-bold text-sm">PS</div>
-                            <div>
-                                <p class="font-semibold text-sm">Perez S.</p>
-                                <p class="text-zinc-500 text-xs">Aero1 Cap — Black</p>
-                            </div>
-                            <div class="ml-auto">
-                                <span class="text-xs text-green-400 bg-green-400/10 px-2 py-1 rounded-full">Verified</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Review 4 -->
-                    <div class="review-card flex-shrink-0 w-80 bg-zinc-900/60 border border-zinc-800 rounded-2xl p-6">
-                        <div class="stars text-sm mb-3">★★★★★</div>
-                        <p class="text-zinc-300 text-sm leading-relaxed mb-4">"Free shipping was a pleasant surprise. Got my order in 3 days and the packaging was so clean. Timenon clearly cares about the experience end to end."</p>
-                        <div class="flex items-center gap-3">
-                            <div class="w-9 h-9 rounded-full bg-zinc-700 flex items-center justify-center font-bold text-sm">CC</div>
-                            <div>
-                                <p class="font-semibold text-sm">Chidinma C.</p>
-                                <p class="text-zinc-500 text-xs">Timenon T1 — Grey, L</p>
-                            </div>
-                            <div class="ml-auto">
-                                <span class="text-xs text-green-400 bg-green-400/10 px-2 py-1 rounded-full">Verified</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Review 5 -->
-                    <div class="review-card flex-shrink-0 w-80 bg-zinc-900/60 border border-zinc-800 rounded-2xl p-6">
-                        <div class="stars text-sm mb-3">★★★★★</div>
-                        <p class="text-zinc-300 text-sm leading-relaxed mb-4">"Honestly changed how I feel walking into a room. There's something about wearing Timenon that just hits different. Confidence is real."</p>
-                        <div class="flex items-center gap-3">
-                            <div class="w-9 h-9 rounded-full bg-zinc-700 flex items-center justify-center font-bold text-sm">KO</div>
-                            <div>
-                                <p class="font-semibold text-sm">Kolade O.</p>
-                                <p class="text-zinc-500 text-xs">Timenon T1 Pro — Black, L</p>
-                            </div>
-                            <div class="ml-auto">
-                                <span class="text-xs text-green-400 bg-green-400/10 px-2 py-1 rounded-full">Verified</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Review 6 -->
-                    <div class="review-card flex-shrink-0 w-80 bg-zinc-900/60 border border-zinc-800 rounded-2xl p-6">
-                        <div class="stars text-sm mb-3">★★★★★</div>
-                        <p class="text-zinc-300 text-sm leading-relaxed mb-4">"The hoodie is thick without being heavy. Perfect for Lagos nights. Got compliments the first day I wore it out. Will definitely be ordering again."</p>
-                        <div class="flex items-center gap-3">
-                            <div class="w-9 h-9 rounded-full bg-zinc-700 flex items-center justify-center font-bold text-sm">TA</div>
-                            <div>
-                                <p class="font-semibold text-sm">Taiwo A.</p>
-                                <p class="text-zinc-500 text-xs">Timenon T1 — Black, XL</p>
-                            </div>
-                            <div class="ml-auto">
-                                <span class="text-xs text-green-400 bg-green-400/10 px-2 py-1 rounded-full">Verified</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Review 7 -->
-                    <div class="review-card flex-shrink-0 w-80 bg-zinc-900/60 border border-zinc-800 rounded-2xl p-6">
-                        <div class="stars text-sm mb-3">★★★★★</div>
-                        <p class="text-zinc-300 text-sm leading-relaxed mb-4">"Ordered the grey T1 Pro and it looks even better in person than in the photos. The stitching is immaculate. You can tell this was made with care."</p>
-                        <div class="flex items-center gap-3">
-                            <div class="w-9 h-9 rounded-full bg-zinc-700 flex items-center justify-center font-bold text-sm">EM</div>
-                            <div>
-                                <p class="font-semibold text-sm">Emeka M.</p>
-                                <p class="text-zinc-500 text-xs">Timenon T1 Pro — Grey, L</p>
-                            </div>
-                            <div class="ml-auto">
-                                <span class="text-xs text-green-400 bg-green-400/10 px-2 py-1 rounded-full">Verified</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Philosophy -->
-    <section id="philosophy" class="py-32 px-6 bg-zinc-950 relative overflow-hidden">
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-zinc-900/20 via-black to-black"></div>
-        <div class="max-w-7xl mx-auto relative z-10">
-            <div class="text-center mb-20 reveal">
-                <p class="text-zinc-500 text-sm tracking-[0.3em] uppercase mb-4">Brand Philosophy</p>
-                <h2 class="font-display text-4xl md:text-6xl font-bold mb-6">Not just what you wear. <span class="text-zinc-500">Who you're becoming.</span></h2>
-                <p class="text-zinc-400 max-w-2xl mx-auto text-lg">Timenon started with one belief: how you see yourself changes how you move through the world. Every piece is a reminder that you're on a journey and you're not done.</p>
-            </div>
-            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4 mb-16">
-                <div class="letter-card bg-zinc-900/50 border border-zinc-800 p-6 rounded-xl text-center group cursor-pointer reveal"><div class="font-display text-4xl font-bold mb-2 group-hover:text-zinc-300 transition-colors">T</div><div class="text-xs text-zinc-500 uppercase tracking-wider">Trauma</div></div>
-                <div class="letter-card bg-zinc-900/50 border border-zinc-800 p-6 rounded-xl text-center group cursor-pointer reveal" style="transition-delay:100ms"><div class="font-display text-4xl font-bold mb-2 group-hover:text-zinc-300 transition-colors">I</div><div class="text-xs text-zinc-500 uppercase tracking-wider">Intention</div></div>
-                <div class="letter-card bg-zinc-900/50 border border-zinc-800 p-6 rounded-xl text-center group cursor-pointer reveal" style="transition-delay:200ms"><div class="font-display text-4xl font-bold mb-2 group-hover:text-zinc-300 transition-colors">M</div><div class="text-xs text-zinc-500 uppercase tracking-wider">Mastery</div></div>
-                <div class="letter-card bg-zinc-900/50 border border-zinc-800 p-6 rounded-xl text-center group cursor-pointer reveal" style="transition-delay:300ms"><div class="font-display text-4xl font-bold mb-2 group-hover:text-zinc-300 transition-colors">E</div><div class="text-xs text-zinc-500 uppercase tracking-wider">Excellence</div></div>
-                <div class="letter-card bg-zinc-900/50 border border-zinc-800 p-6 rounded-xl text-center group cursor-pointer reveal" style="transition-delay:400ms"><div class="font-display text-4xl font-bold mb-2 group-hover:text-zinc-300 transition-colors">N</div><div class="text-xs text-zinc-500 uppercase tracking-wider">Neophytism</div></div>
-                <div class="letter-card bg-zinc-900/50 border border-zinc-800 p-6 rounded-xl text-center group cursor-pointer reveal" style="transition-delay:500ms"><div class="font-display text-4xl font-bold mb-2 group-hover:text-zinc-300 transition-colors">O</div><div class="text-xs text-zinc-500 uppercase tracking-wider">Optimism</div></div>
-                <div class="letter-card bg-zinc-900/50 border border-zinc-800 p-6 rounded-xl text-center group cursor-pointer reveal" style="transition-delay:600ms"><div class="font-display text-4xl font-bold mb-2 group-hover:text-zinc-300 transition-colors">N</div><div class="text-xs text-zinc-500 uppercase tracking-wider">Narcissism</div></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Gallery -->
-    <section id="gallery" class="py-32 px-6">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-16 reveal">
-                <p class="text-zinc-500 text-sm tracking-[0.3em] uppercase mb-4">Community Gallery</p>
-                <h2 class="font-display text-4xl md:text-6xl font-bold mb-6">The <span class="text-zinc-500">Timenonians</span></h2>
-                <p class="text-zinc-400 max-w-2xl mx-auto text-lg">Real people, real confidence. See how our community wears their Timenon gear.</p>
-            </div>
-            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                <div class="gallery-item relative aspect-[3/4] rounded-2xl overflow-hidden bg-zinc-900 reveal"><img src="assets/images/X1.jpg" alt="Customer" class="w-full h-full object-cover"><div class="gallery-overlay absolute inset-0 bg-black/60 flex flex-col justify-end p-6"><p class="text-white font-semibold text-sm">@arata_watoshi</p><p class="text-zinc-400 text-xs mt-1">Timenon T1 — Black, L</p></div></div>
-                <div class="gallery-item relative aspect-[3/4] rounded-2xl overflow-hidden bg-zinc-900 reveal" style="transition-delay:100ms"><img src="assets/images/X2.jpg" alt="Customer" class="w-full h-full object-cover"><div class="gallery-overlay absolute inset-0 bg-black/60 flex flex-col justify-end p-6"><p class="text-white font-semibold text-sm">@defisavvy_</p><p class="text-zinc-400 text-xs mt-1">Timenon T1 Pro — Grey, XL</p></div></div>
-                <div class="gallery-item relative aspect-[3/4] rounded-2xl overflow-hidden bg-zinc-900 reveal" style="transition-delay:200ms"><img src="assets/images/X3.jpg" alt="Customer" class="w-full h-full object-cover"><div class="gallery-overlay absolute inset-0 bg-black/60 flex flex-col justify-end p-6"><p class="text-white font-semibold text-sm">@big.joe</p><p class="text-zinc-400 text-xs mt-1">Aero1 Cap — Black</p></div></div>
-                <div class="gallery-item relative aspect-[3/4] rounded-2xl overflow-hidden bg-zinc-900 reveal" style="transition-delay:300ms"><img src="assets/images/X4.jpg" alt="Customer" class="w-full h-full object-cover"><div class="gallery-overlay absolute inset-0 bg-black/60 flex flex-col justify-end p-6"><p class="text-white font-semibold text-sm">@perez.sunshine2</p><p class="text-zinc-400 text-xs mt-1">Timenon T1 — Grey, L</p></div></div>
-                <div class="gallery-item relative aspect-[3/4] rounded-2xl overflow-hidden bg-zinc-900 reveal"><img src="assets/images/X5.jpg" alt="Customer" class="w-full h-full object-cover"><div class="gallery-overlay absolute inset-0 bg-black/60 flex flex-col justify-end p-6"><p class="text-white font-semibold text-sm">@thecreativechidinma</p><p class="text-zinc-400 text-xs mt-1">Timenon T1 Pro — Black, XL</p></div></div>
-                <div class="gallery-item relative aspect-[3/4] rounded-2xl overflow-hidden bg-zinc-900 reveal" style="transition-delay:100ms"><img src="assets/images/X6.jpg" alt="Customer" class="w-full h-full object-cover"><div class="gallery-overlay absolute inset-0 bg-black/60 flex flex-col justify-end p-6"><p class="text-white font-semibold text-sm">@thecreativechidinma</p><p class="text-zinc-400 text-xs mt-1">Aero1 Cap — Grey</p></div></div>
-                <div class="gallery-item relative aspect-[3/4] rounded-2xl overflow-hidden bg-zinc-900 reveal" style="transition-delay:200ms"><img src="assets/images/X7.jpg" alt="Customer" class="w-full h-full object-cover"><div class="gallery-overlay absolute inset-0 bg-black/60 flex flex-col justify-end p-6"><p class="text-white font-semibold text-sm">@perez.sunshine2</p><p class="text-zinc-400 text-xs mt-1">Timenon T1 — Black, XL</p></div></div>
-                <div class="gallery-item relative aspect-[3/4] rounded-2xl overflow-hidden bg-zinc-900 reveal" style="transition-delay:300ms"><img src="assets/images/X8.jpg" alt="Customer" class="w-full h-full object-cover"><div class="gallery-overlay absolute inset-0 bg-black/60 flex flex-col justify-end p-6"><p class="text-white font-semibold text-sm">@arata_watoshi</p><p class="text-zinc-400 text-xs mt-1">Timenon T1 Pro — Grey, L</p></div></div>
-            </div>
-            <div class="mt-16 text-center reveal">
-                <p class="text-zinc-400 mb-4">Want to be featured in our gallery?</p>
-                <a href="mailto:timenontheconfidencebrand@gmail.com?subject=Gallery%20Submission%20-%20Timenon&body=Hi%20Timenon%20Team%2C%0A%0AI'd%20like%20to%20submit%20my%20photo%20for%20the%20community%20gallery.%0A%0AInstagram%20%2F%20Twitter%20Handle%3A%20%0AProduct%20Worn%3A%20%0ALocation%3A%20%0A%0AAttached%20photos%3A%0A%0AThank%20you!" class="magnetic-btn border border-zinc-700 text-white px-8 py-4 rounded-full text-base font-semibold hover:border-white transition-all inline-flex items-center gap-2">
-                    <i data-lucide="camera" class="w-5 h-5"></i> Submit Your Photo
+        <!-- Shop by type -->
+        <section class="max-w-7xl mx-auto px-4 pt-6 md:pt-10">
+            <p class="text-zinc-500 text-xs tracking-[0.25em] uppercase mb-2">The Confidence Brand</p>
+            <h1 class="font-display text-4xl md:text-6xl font-bold tracking-tight leading-[1.05]">Difficult, Not Impossible.</h1>
+            <div class="grid grid-cols-2 gap-3 md:gap-5 mt-6">
+                <a href="#shop" data-filter="hoodies" class="relative block aspect-[4/5] md:aspect-[16/10] rounded-2xl overflow-hidden bg-zinc-900 group">
+                    <img src="assets/images/proBlack.jpg" alt="Timenon hoodies" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    <span class="tile-label absolute inset-x-0 bottom-0 p-4 md:p-6 flex items-center justify-between font-display text-xl md:text-3xl font-bold">Hoodies <i data-lucide="arrow-right" class="w-5 h-5 md:w-7 md:h-7"></i></span>
+                </a>
+                <a href="#shop" data-filter="caps" class="relative block aspect-[4/5] md:aspect-[16/10] rounded-2xl overflow-hidden bg-zinc-900 group">
+                    <img src="assets/images/Timenon3.jpg" alt="Timenon caps" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    <span class="tile-label absolute inset-x-0 bottom-0 p-4 md:p-6 flex items-center justify-between font-display text-xl md:text-3xl font-bold">Caps <i data-lucide="arrow-right" class="w-5 h-5 md:w-7 md:h-7"></i></span>
                 </a>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Community -->
-    <section id="community" class="py-32 px-6">
-        <div class="max-w-7xl mx-auto">
-            <div class="grid md:grid-cols-2 gap-16 items-center">
-                <div class="reveal">
-                    <p class="text-zinc-500 text-sm tracking-[0.3em] uppercase mb-4">The Community</p>
-                    <h2 class="font-display text-4xl md:text-5xl font-bold mb-6">Become a <span class="text-zinc-500">Timenonian.</span></h2>
-                    <p class="text-zinc-400 text-lg mb-8 leading-relaxed">You don't need to buy anything to have the mindset. Timenonians are people building skills, businesses and better lives. Join us.</p>
-                    <a href="https://linktr.ee/timenon" target="_blank" rel="noopener noreferrer" class="magnetic-btn bg-white text-black px-8 py-4 rounded-full text-base font-semibold hover:bg-zinc-200 transition-all inline-flex items-center gap-2">
-                        Join the Community <i data-lucide="external-link" class="w-4 h-4"></i>
-                    </a>
+        <!-- Trust strip -->
+        <section class="max-w-7xl mx-auto px-4 mt-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-4">
+                <div class="flex items-center gap-3 bg-zinc-900 rounded-xl px-3 py-3"><i data-lucide="truck" class="w-5 h-5 flex-shrink-0"></i><span class="text-xs md:text-sm font-medium leading-tight">Free delivery in Uyo</span></div>
+                <div class="flex items-center gap-3 bg-zinc-900 rounded-xl px-3 py-3"><i data-lucide="shield-check" class="w-5 h-5 flex-shrink-0"></i><span class="text-xs md:text-sm font-medium leading-tight">Secure checkout</span></div>
+                <div class="flex items-center gap-3 bg-zinc-900 rounded-xl px-3 py-3"><i data-lucide="gift" class="w-5 h-5 flex-shrink-0"></i><span class="text-xs md:text-sm font-medium leading-tight">10% cashback with a code</span></div>
+                <div class="flex items-center gap-3 bg-zinc-900 rounded-xl px-3 py-3"><i data-lucide="message-circle" class="w-5 h-5 flex-shrink-0"></i><span class="text-xs md:text-sm font-medium leading-tight">WhatsApp support</span></div>
+            </div>
+        </section>
+
+        <!-- Shop -->
+        <section id="shop" class="max-w-7xl mx-auto px-4 pt-10 md:pt-14">
+            <div class="flex items-end justify-between gap-4 mb-5">
+                <h2 class="font-display text-2xl md:text-4xl font-bold tracking-tight">Shop</h2>
+                <div class="flex gap-2" id="shopFilters">
+                    <button type="button" data-filter="all" class="shop-chip px-4 py-2 rounded-full text-sm font-semibold border">All</button>
+                    <button type="button" data-filter="hoodies" class="shop-chip px-4 py-2 rounded-full text-sm font-semibold border">Hoodies</button>
+                    <button type="button" data-filter="caps" class="shop-chip px-4 py-2 rounded-full text-sm font-semibold border">Caps</button>
                 </div>
-                <div class="reveal relative">
-                    <div class="aspect-square bg-zinc-900 rounded-2xl overflow-hidden relative">
-                        <div class="absolute inset-0 bg-gradient-to-br from-zinc-800 to-black"></div>
-                        <div class="absolute inset-0 flex items-center justify-center p-12">
-                            <div class="bg-black/40 backdrop-blur-md p-10 rounded-xl border border-zinc-800 text-center"><div class="text-5xl font-bold font-display mb-2">300+</div><div class="text-zinc-500 text-xs uppercase tracking-wider">Community Members</div></div>
+            </div>
+            <div id="productGrid" class="grid grid-cols-2 lg:grid-cols-3 gap-x-3 gap-y-8 md:gap-x-6 md:gap-y-10">
+                <article class="product-card group" data-cat="hoodies">
+                    <button type="button" onclick="openProductModal('t1','Black')" class="block w-full text-left" aria-label="View Timenon T1 Black">
+                        <div class="relative aspect-[4/5] bg-zinc-900 rounded-2xl overflow-hidden">
+                            <img src="assets/images/T1Black.jpg" alt="Timenon T1 Black hoodie" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                            <span class="absolute top-2 left-2 bg-white text-black text-[10px] font-bold px-2.5 py-1 rounded-full">NEW</span>
                         </div>
+                        <h3 class="mt-3 text-sm md:text-base font-semibold leading-snug">Timenon T1 Black</h3>
+                        <p class="mt-0.5 text-sm md:text-base font-semibold text-zinc-400">NGN 25,000</p>
+                    </button>
+                    <button type="button" onclick="quickAdd('t1','Black')" class="mt-3 w-full bg-white text-black py-3 rounded-full text-sm font-semibold hover:opacity-85 active:scale-[0.98] transition flex items-center justify-center gap-2">
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i> Add to cart
+                    </button>
+                </article>
+                <article class="product-card group" data-cat="hoodies">
+                    <button type="button" onclick="openProductModal('t1','Grey')" class="block w-full text-left" aria-label="View Timenon T1 Grey">
+                        <div class="relative aspect-[4/5] bg-zinc-900 rounded-2xl overflow-hidden">
+                            <img src="assets/images/T1Grey.jpg" alt="Timenon T1 Grey hoodie" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                            <span class="absolute top-2 left-2 bg-white text-black text-[10px] font-bold px-2.5 py-1 rounded-full">NEW</span>
+                        </div>
+                        <h3 class="mt-3 text-sm md:text-base font-semibold leading-snug">Timenon T1 Grey</h3>
+                        <p class="mt-0.5 text-sm md:text-base font-semibold text-zinc-400">NGN 25,000</p>
+                    </button>
+                    <button type="button" onclick="quickAdd('t1','Grey')" class="mt-3 w-full bg-white text-black py-3 rounded-full text-sm font-semibold hover:opacity-85 active:scale-[0.98] transition flex items-center justify-center gap-2">
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i> Add to cart
+                    </button>
+                </article>
+                <article class="product-card group" data-cat="hoodies">
+                    <button type="button" onclick="openProductModal('t1pro','Black')" class="block w-full text-left" aria-label="View Timenon T1 Pro Black">
+                        <div class="relative aspect-[4/5] bg-zinc-900 rounded-2xl overflow-hidden">
+                            <img src="assets/images/proBlack.jpg" alt="Timenon T1 Pro Black hoodie" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                            
+                        </div>
+                        <h3 class="mt-3 text-sm md:text-base font-semibold leading-snug">Timenon T1 Pro Black</h3>
+                        <p class="mt-0.5 text-sm md:text-base font-semibold text-zinc-400">NGN 30,000</p>
+                    </button>
+                    <button type="button" onclick="quickAdd('t1pro','Black')" class="mt-3 w-full bg-white text-black py-3 rounded-full text-sm font-semibold hover:opacity-85 active:scale-[0.98] transition flex items-center justify-center gap-2">
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i> Add to cart
+                    </button>
+                </article>
+                <article class="product-card group" data-cat="hoodies">
+                    <button type="button" onclick="openProductModal('t1pro','Grey')" class="block w-full text-left" aria-label="View Timenon T1 Pro Grey">
+                        <div class="relative aspect-[4/5] bg-zinc-900 rounded-2xl overflow-hidden">
+                            <img src="assets/images/proGrey.jpg" alt="Timenon T1 Pro Grey hoodie" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                            
+                        </div>
+                        <h3 class="mt-3 text-sm md:text-base font-semibold leading-snug">Timenon T1 Pro Grey</h3>
+                        <p class="mt-0.5 text-sm md:text-base font-semibold text-zinc-400">NGN 30,000</p>
+                    </button>
+                    <button type="button" onclick="quickAdd('t1pro','Grey')" class="mt-3 w-full bg-white text-black py-3 rounded-full text-sm font-semibold hover:opacity-85 active:scale-[0.98] transition flex items-center justify-center gap-2">
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i> Add to cart
+                    </button>
+                </article>
+                <article class="product-card group" data-cat="caps">
+                    <button type="button" onclick="openProductModal('aero1','Black')" class="block w-full text-left" aria-label="View Aero1 Cap Black">
+                        <div class="relative aspect-[4/5] bg-zinc-900 rounded-2xl overflow-hidden">
+                            <img src="assets/images/Timenon3.jpg" alt="Aero1 Cap Black cap" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                            <span class="absolute top-2 left-2 bg-[#f59e0b] text-[#000000] text-[10px] font-bold px-2.5 py-1 rounded-full tracking-wide">POPULAR</span>
+                        </div>
+                        <h3 class="mt-3 text-sm md:text-base font-semibold leading-snug">Aero1 Cap Black</h3>
+                        <p class="mt-0.5 text-sm md:text-base font-semibold text-zinc-400">NGN 5,000</p>
+                    </button>
+                    <button type="button" onclick="quickAdd('aero1','Black')" class="mt-3 w-full bg-white text-black py-3 rounded-full text-sm font-semibold hover:opacity-85 active:scale-[0.98] transition flex items-center justify-center gap-2">
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i> Add to cart
+                    </button>
+                </article>
+                <article class="product-card group" data-cat="caps">
+                    <button type="button" onclick="openProductModal('aero1','Grey')" class="block w-full text-left" aria-label="View Aero1 Cap Grey">
+                        <div class="relative aspect-[4/5] bg-zinc-900 rounded-2xl overflow-hidden">
+                            <img src="assets/images/Timenon3Grey.jpg" alt="Aero1 Cap Grey cap" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                            
+                        </div>
+                        <h3 class="mt-3 text-sm md:text-base font-semibold leading-snug">Aero1 Cap Grey</h3>
+                        <p class="mt-0.5 text-sm md:text-base font-semibold text-zinc-400">NGN 5,000</p>
+                    </button>
+                    <button type="button" onclick="quickAdd('aero1','Grey')" class="mt-3 w-full bg-white text-black py-3 rounded-full text-sm font-semibold hover:opacity-85 active:scale-[0.98] transition flex items-center justify-center gap-2">
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i> Add to cart
+                    </button>
+                </article>
+            </div>
+        </section>
+
+        <!-- Community slideshow -->
+        <section id="gallery" class="pt-14 md:pt-20">
+            <div class="max-w-7xl mx-auto px-4 flex items-end justify-between mb-5">
+                <h2 class="font-display text-2xl md:text-4xl font-bold tracking-tight">The Timenonians</h2>
+                <div class="hidden md:flex gap-2">
+                    <button type="button" id="galPrev" aria-label="Previous" class="w-10 h-10 rounded-full border border-zinc-800 flex items-center justify-center hover:bg-zinc-900"><i data-lucide="arrow-left" class="w-4 h-4"></i></button>
+                    <button type="button" id="galNext" aria-label="Next" class="w-10 h-10 rounded-full border border-zinc-800 flex items-center justify-center hover:bg-zinc-900"><i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+                </div>
+            </div>
+            <div id="galTrack" class="flex gap-4 overflow-x-auto snap-x snap-mandatory no-scrollbar px-4 md:px-[max(1rem,calc((100vw-80rem)/2+1rem))]" style="scroll-behavior:smooth">
+                <figure class="snap-center flex-shrink-0 w-[78%] sm:w-[46%] lg:w-[31%]" data-slide>
+                    <div class="aspect-[4/5] bg-zinc-900 rounded-2xl overflow-hidden"><img src="assets/images/X1.jpg" alt="@arata_watoshi wearing Timenon T1 Black" loading="lazy" class="w-full h-full object-cover"></div>
+                    <figcaption class="mt-3 px-1"><p class="text-sm font-semibold">@arata_watoshi</p><p class="text-sm text-zinc-400">Timenon T1 Black</p></figcaption>
+                </figure>
+                <figure class="snap-center flex-shrink-0 w-[78%] sm:w-[46%] lg:w-[31%]" data-slide>
+                    <div class="aspect-[4/5] bg-zinc-900 rounded-2xl overflow-hidden"><img src="assets/images/X2.jpg" alt="@defisavvy_ wearing Timenon T1 Pro Grey" loading="lazy" class="w-full h-full object-cover"></div>
+                    <figcaption class="mt-3 px-1"><p class="text-sm font-semibold">@defisavvy_</p><p class="text-sm text-zinc-400">Timenon T1 Pro Grey</p></figcaption>
+                </figure>
+                <figure class="snap-center flex-shrink-0 w-[78%] sm:w-[46%] lg:w-[31%]" data-slide>
+                    <div class="aspect-[4/5] bg-zinc-900 rounded-2xl overflow-hidden"><img src="assets/images/X3.jpg" alt="@big.joe wearing Aero1 Cap Black" loading="lazy" class="w-full h-full object-cover"></div>
+                    <figcaption class="mt-3 px-1"><p class="text-sm font-semibold">@big.joe</p><p class="text-sm text-zinc-400">Aero1 Cap Black</p></figcaption>
+                </figure>
+                <figure class="snap-center flex-shrink-0 w-[78%] sm:w-[46%] lg:w-[31%]" data-slide>
+                    <div class="aspect-[4/5] bg-zinc-900 rounded-2xl overflow-hidden"><img src="assets/images/X4.jpg" alt="@perez.sunshine2 wearing Timenon T1 Grey" loading="lazy" class="w-full h-full object-cover"></div>
+                    <figcaption class="mt-3 px-1"><p class="text-sm font-semibold">@perez.sunshine2</p><p class="text-sm text-zinc-400">Timenon T1 Grey</p></figcaption>
+                </figure>
+                <figure class="snap-center flex-shrink-0 w-[78%] sm:w-[46%] lg:w-[31%]" data-slide>
+                    <div class="aspect-[4/5] bg-zinc-900 rounded-2xl overflow-hidden"><img src="assets/images/X5.jpg" alt="@thecreativechidinma wearing Timenon T1 Pro Black" loading="lazy" class="w-full h-full object-cover"></div>
+                    <figcaption class="mt-3 px-1"><p class="text-sm font-semibold">@thecreativechidinma</p><p class="text-sm text-zinc-400">Timenon T1 Pro Black</p></figcaption>
+                </figure>
+                <figure class="snap-center flex-shrink-0 w-[78%] sm:w-[46%] lg:w-[31%]" data-slide>
+                    <div class="aspect-[4/5] bg-zinc-900 rounded-2xl overflow-hidden"><img src="assets/images/X6.jpg" alt="@thecreativechidinma wearing Aero1 Cap Grey" loading="lazy" class="w-full h-full object-cover"></div>
+                    <figcaption class="mt-3 px-1"><p class="text-sm font-semibold">@thecreativechidinma</p><p class="text-sm text-zinc-400">Aero1 Cap Grey</p></figcaption>
+                </figure>
+                <figure class="snap-center flex-shrink-0 w-[78%] sm:w-[46%] lg:w-[31%]" data-slide>
+                    <div class="aspect-[4/5] bg-zinc-900 rounded-2xl overflow-hidden"><img src="assets/images/X7.jpg" alt="@perez.sunshine2 wearing Timenon T1 Black" loading="lazy" class="w-full h-full object-cover"></div>
+                    <figcaption class="mt-3 px-1"><p class="text-sm font-semibold">@perez.sunshine2</p><p class="text-sm text-zinc-400">Timenon T1 Black</p></figcaption>
+                </figure>
+                <figure class="snap-center flex-shrink-0 w-[78%] sm:w-[46%] lg:w-[31%]" data-slide>
+                    <div class="aspect-[4/5] bg-zinc-900 rounded-2xl overflow-hidden"><img src="assets/images/X8.jpg" alt="@arata_watoshi wearing Timenon T1 Pro Grey" loading="lazy" class="w-full h-full object-cover"></div>
+                    <figcaption class="mt-3 px-1"><p class="text-sm font-semibold">@arata_watoshi</p><p class="text-sm text-zinc-400">Timenon T1 Pro Grey</p></figcaption>
+                </figure>
+            </div>
+            <div id="galDots" class="flex justify-center gap-2 mt-5"></div>
+        </section>
+
+        <!-- Reviews -->
+        <section id="reviews" class="max-w-7xl mx-auto pt-14 md:pt-20">
+            <div class="px-4 mb-5">
+                <h2 class="font-display text-2xl md:text-4xl font-bold tracking-tight">Reviews</h2>
+                <p class="text-zinc-400 text-sm mt-1"><span class="font-semibold text-white">60+</span> orders confirmed across Uyo, Lagos and Port Harcourt.</p>
+            </div>
+            <div class="flex gap-4 overflow-x-auto snap-x no-scrollbar px-4 pb-2">
+                <div class="snap-start flex-shrink-0 w-72 bg-zinc-900 border border-zinc-800 rounded-2xl p-5">
+                    <div class="text-amber-400 text-sm mb-2 tracking-widest">★★★★★</div>
+                    <p class="text-zinc-400 text-sm leading-relaxed mb-4">"The T1 hoodie is easily the most comfortable thing I own. The quality is insane for the price. Already got two of my friends to cop one."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-zinc-800 flex items-center justify-center font-bold text-xs">AW</div>
+                        <div class="min-w-0"><p class="font-semibold text-sm">Arata W.</p><p class="text-zinc-500 text-xs">Timenon T1 — Black, L</p></div>
+                        <span class="ml-auto text-[10px] text-green-400 bg-green-400/10 px-2 py-1 rounded-full">Verified</span>
+                    </div>
+                </div>
+                <div class="snap-start flex-shrink-0 w-72 bg-zinc-900 border border-zinc-800 rounded-2xl p-5">
+                    <div class="text-amber-400 text-sm mb-2 tracking-widest">★★★★★</div>
+                    <p class="text-zinc-400 text-sm leading-relaxed mb-4">"I wasn't expecting this level of quality from a Nigerian brand honestly. The T1 Pro fits perfectly and the embroidery detail is clean. Very impressed."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-zinc-800 flex items-center justify-center font-bold text-xs">DS</div>
+                        <div class="min-w-0"><p class="font-semibold text-sm">Defisavvy</p><p class="text-zinc-500 text-xs">Timenon T1 Pro — Grey, XL</p></div>
+                        <span class="ml-auto text-[10px] text-green-400 bg-green-400/10 px-2 py-1 rounded-full">Verified</span>
+                    </div>
+                </div>
+                <div class="snap-start flex-shrink-0 w-72 bg-zinc-900 border border-zinc-800 rounded-2xl p-5">
+                    <div class="text-amber-400 text-sm mb-2 tracking-widest">★★★★★</div>
+                    <p class="text-zinc-400 text-sm leading-relaxed mb-4">"Got the Aero1 cap and it goes with literally everything. Clean, minimal, no unnecessary logos. Exactly what I was looking for."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-zinc-800 flex items-center justify-center font-bold text-xs">PS</div>
+                        <div class="min-w-0"><p class="font-semibold text-sm">Perez S.</p><p class="text-zinc-500 text-xs">Aero1 Cap — Black</p></div>
+                        <span class="ml-auto text-[10px] text-green-400 bg-green-400/10 px-2 py-1 rounded-full">Verified</span>
+                    </div>
+                </div>
+                <div class="snap-start flex-shrink-0 w-72 bg-zinc-900 border border-zinc-800 rounded-2xl p-5">
+                    <div class="text-amber-400 text-sm mb-2 tracking-widest">★★★★★</div>
+                    <p class="text-zinc-400 text-sm leading-relaxed mb-4">"Free shipping was a pleasant surprise. Got my order in 3 days and the packaging was so clean. Timenon clearly cares about the experience end to end."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-zinc-800 flex items-center justify-center font-bold text-xs">CC</div>
+                        <div class="min-w-0"><p class="font-semibold text-sm">Chidinma C.</p><p class="text-zinc-500 text-xs">Timenon T1 — Grey, L</p></div>
+                        <span class="ml-auto text-[10px] text-green-400 bg-green-400/10 px-2 py-1 rounded-full">Verified</span>
+                    </div>
+                </div>
+                <div class="snap-start flex-shrink-0 w-72 bg-zinc-900 border border-zinc-800 rounded-2xl p-5">
+                    <div class="text-amber-400 text-sm mb-2 tracking-widest">★★★★★</div>
+                    <p class="text-zinc-400 text-sm leading-relaxed mb-4">"Honestly changed how I feel walking into a room. There's something about wearing Timenon that just hits different. Confidence is real."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-zinc-800 flex items-center justify-center font-bold text-xs">KO</div>
+                        <div class="min-w-0"><p class="font-semibold text-sm">Kolade O.</p><p class="text-zinc-500 text-xs">Timenon T1 Pro — Black, L</p></div>
+                        <span class="ml-auto text-[10px] text-green-400 bg-green-400/10 px-2 py-1 rounded-full">Verified</span>
+                    </div>
+                </div>
+                <div class="snap-start flex-shrink-0 w-72 bg-zinc-900 border border-zinc-800 rounded-2xl p-5">
+                    <div class="text-amber-400 text-sm mb-2 tracking-widest">★★★★★</div>
+                    <p class="text-zinc-400 text-sm leading-relaxed mb-4">"The hoodie is thick without being heavy. Perfect for Lagos nights. Got compliments the first day I wore it out. Will definitely be ordering again."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-zinc-800 flex items-center justify-center font-bold text-xs">TA</div>
+                        <div class="min-w-0"><p class="font-semibold text-sm">Taiwo A.</p><p class="text-zinc-500 text-xs">Timenon T1 — Black, XL</p></div>
+                        <span class="ml-auto text-[10px] text-green-400 bg-green-400/10 px-2 py-1 rounded-full">Verified</span>
+                    </div>
+                </div>
+                <div class="snap-start flex-shrink-0 w-72 bg-zinc-900 border border-zinc-800 rounded-2xl p-5">
+                    <div class="text-amber-400 text-sm mb-2 tracking-widest">★★★★★</div>
+                    <p class="text-zinc-400 text-sm leading-relaxed mb-4">"Ordered the grey T1 Pro and it looks even better in person than in the photos. The stitching is immaculate. You can tell this was made with care."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-zinc-800 flex items-center justify-center font-bold text-xs">EM</div>
+                        <div class="min-w-0"><p class="font-semibold text-sm">Emeka M.</p><p class="text-zinc-500 text-xs">Timenon T1 Pro — Grey, L</p></div>
+                        <span class="ml-auto text-[10px] text-green-400 bg-green-400/10 px-2 py-1 rounded-full">Verified</span>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- ══════════════════════════════════════════ -->
-    <!-- AMBASSADOR SECTION                        -->
-    <!-- ══════════════════════════════════════════ -->
+        <!-- FAQ -->
+        <section id="faq" class="max-w-3xl mx-auto px-4 pt-14 md:pt-20">
+            <h2 class="font-display text-2xl md:text-4xl font-bold tracking-tight mb-4">Questions</h2>
+            <details class="border-b border-zinc-800 py-4 group">
+                <summary class="flex items-center justify-between gap-4 font-semibold text-sm md:text-base">How much is delivery?<i data-lucide="chevron-down" class="w-4 h-4 flex-shrink-0 faq-chevron transition-transform"></i></summary>
+                <p class="mt-3 text-sm text-zinc-400 leading-relaxed">Free in Uyo. Free anywhere in Nigeria on orders over NGN 100,000. Everywhere else, you see the delivery price at checkout before you pay.</p>
+            </details>
+            <details class="border-b border-zinc-800 py-4 group">
+                <summary class="flex items-center justify-between gap-4 font-semibold text-sm md:text-base">How long does delivery take?<i data-lucide="chevron-down" class="w-4 h-4 flex-shrink-0 faq-chevron transition-transform"></i></summary>
+                <p class="mt-3 text-sm text-zinc-400 leading-relaxed">See our <a href="shipping.html" class="underline underline-offset-2">shipping policy</a> for delivery times.</p>
+            </details>
+            <details class="border-b border-zinc-800 py-4 group">
+                <summary class="flex items-center justify-between gap-4 font-semibold text-sm md:text-base">What sizes do you have?<i data-lucide="chevron-down" class="w-4 h-4 flex-shrink-0 faq-chevron transition-transform"></i></summary>
+                <p class="mt-3 text-sm text-zinc-400 leading-relaxed">Hoodies come in L and XL. Caps are one size.</p>
+            </details>
+            <details class="border-b border-zinc-800 py-4 group">
+                <summary class="flex items-center justify-between gap-4 font-semibold text-sm md:text-base">How do I pay?<i data-lucide="chevron-down" class="w-4 h-4 flex-shrink-0 faq-chevron transition-transform"></i></summary>
+                <p class="mt-3 text-sm text-zinc-400 leading-relaxed">Secure checkout with Paystack.</p>
+            </details>
+            <details class="border-b border-zinc-800 py-4 group">
+                <summary class="flex items-center justify-between gap-4 font-semibold text-sm md:text-base">What is cashback?<i data-lucide="chevron-down" class="w-4 h-4 flex-shrink-0 faq-chevron transition-transform"></i></summary>
+                <p class="mt-3 text-sm text-zinc-400 leading-relaxed">Use a referral code at checkout and get 10% of your order back as cashback to spend on your next order.</p>
+            </details>
+            <details class="border-b border-zinc-800 py-4 group">
+                <summary class="flex items-center justify-between gap-4 font-semibold text-sm md:text-base">Can I return an item?<i data-lucide="chevron-down" class="w-4 h-4 flex-shrink-0 faq-chevron transition-transform"></i></summary>
+                <p class="mt-3 text-sm text-zinc-400 leading-relaxed">Please read our <a href="returns.html" class="underline underline-offset-2">returns policy</a>.</p>
+            </details>
+        </section>
 
-
-    <!-- Story -->
-    <section id="story" class="py-32 px-6 bg-zinc-950">
-        <div class="max-w-4xl mx-auto text-center reveal">
-            <p class="text-zinc-500 text-sm tracking-[0.3em] uppercase mb-6">Our Story</p>
-            <h2 class="font-display text-4xl md:text-6xl font-bold mb-8">From trauma to <span class="text-zinc-500">transformation.</span></h2>
-            <h3 class="font-display text-xl md:text-2xl font-semibold text-zinc-300 mb-6">Not just what you wear. Who you're becoming.</h3>
-            <p class="text-zinc-400 text-lg leading-relaxed max-w-2xl mx-auto">
-                Timenon began with a boy who was bullied in secondary school and felt small. In university, he started designing and wearing hoodies that made him feel like himself. That feeling became a brand. Timenon is still being built, one customer at a time, and you're welcome to be part of it.
-            </p>
-        </div>
-    </section>
+        <!-- Community -->
+        <section class="max-w-7xl mx-auto px-4 pt-14 md:pt-20 pb-6">
+            <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 md:p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+                <div>
+                    <h2 class="font-display text-2xl md:text-3xl font-bold tracking-tight">Join the Timenon community</h2>
+                    <p class="text-zinc-400 text-sm mt-1"><span class="font-semibold text-white">300+</span> members. Message us and get a mystery gift 🎁</p>
+                </div>
+                <a href="https://wa.me/2349014067515?text=I%20want%20to%20join%20the%20Timenon%20community" target="_blank" rel="noopener noreferrer" class="flex-shrink-0 bg-[#25D366] text-[#ffffff] px-7 py-4 rounded-full font-semibold text-center hover:opacity-90 transition">Join on WhatsApp</a>
+            </div>
+        </section>
+    </main>
 
     <!-- Footer -->
-    <footer class="border-t border-zinc-800 py-16 px-6 bg-black">
-        <div class="max-w-7xl mx-auto">
-            <div class="grid md:grid-cols-4 gap-12 mb-12">
-                <div class="md:col-span-2">
-                    <h3 class="font-display text-3xl font-bold mb-4 glitch-text" data-text="TIMENON">TIMENON</h3>
-                    <p class="text-zinc-500 max-w-sm mb-6">A confidence brand. Built one customer at a time.</p>
-                    <div class="flex gap-4">
-                        <a href="#" class="w-10 h-10 rounded-full bg-neutral-100 text-black flex items-center justify-center hover:bg-neutral-200 transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
-                        <a href="#" class="w-10 h-10 rounded-full bg-neutral-100 text-black flex items-center justify-center hover:bg-neutral-200 transition-colors"><i data-lucide="twitter" class="w-5 h-5"></i></a>
-                        <a href="#" class="w-10 h-10 rounded-full bg-neutral-100 text-black flex items-center justify-center hover:bg-neutral-200 transition-colors"><i data-lucide="youtube" class="w-5 h-5"></i></a>
-                        <a href="#" class="w-10 h-10 rounded-full bg-neutral-100 text-black flex items-center justify-center hover:bg-neutral-200 transition-colors"><i data-lucide="send" class="w-5 h-5"></i></a>
-                    </div>
+    <footer class="border-t border-zinc-800 bg-black mt-4">
+        <div class="max-w-7xl mx-auto px-4 py-12">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-10">
+                <div class="col-span-2">
+                    <h3 class="font-display text-2xl font-bold tracking-tighter mb-3">TIMENON</h3>
+                    <p class="text-zinc-400 text-sm max-w-xs">A confidence brand. Built one customer at a time.</p>
                 </div>
                 <div>
-                    <h4 class="font-semibold mb-4 text-zinc-300">Collection</h4>
-                    <ul class="space-y-3 text-zinc-500 text-sm">
-                        <li><a href="#products" class="hover:text-black transition-colors">Timenon T1 Black / Grey — ₦25,000</a></li>
-                        <li><a href="#products" class="hover:text-black transition-colors">Timenon T1 Pro Black / Grey — ₦30,000</a></li>
-                        <li><a href="#products" class="hover:text-black transition-colors">Timenon Aero1 Black / Grey — ₦5,000</a></li>
+                    <h4 class="font-semibold mb-3 text-sm">Shop</h4>
+                    <ul class="space-y-2 text-zinc-400 text-sm">
+                        <li><a href="index.html#shop" class="hover:text-white transition-colors">All products</a></li>
+                        <li><a href="index.html#gallery" class="hover:text-white transition-colors">Community</a></li>
+                        <li><a href="about.html" class="hover:text-white transition-colors">Our story</a></li>
+                        <li><a href="about.html#ambassador" class="hover:text-white transition-colors">Ambassadors</a></li>
                     </ul>
                 </div>
                 <div>
-                    <h4 class="font-semibold mb-4 text-zinc-300">Support</h4>
-                    <ul class="space-y-3 text-zinc-500 text-sm">
-                        <li><a href="mailto:timenontheconfidencebrand@gmail.com" class="hover:text-white transition-colors">Contact Us</a></li>
-                        <li><a href="shipping.html" class="hover:text-white transition-colors">Shipping Policy</a></li>
-                        <li><a href="returns.html" class="hover:text-white transition-colors">Returns & Exchanges</a></li>
-                        <li><a href="ambassador.html" class="hover:text-white transition-colors">Ambassador Program</a></li>
-                        <li><a href="cashback.html" class="hover:text-white transition-colors">My Cashback Wallet</a></li>
-                        <li><a href="dashboard.html" class="hover:text-white transition-colors">Ambassador Dashboard</a></li>
+                    <h4 class="font-semibold mb-3 text-sm">Help</h4>
+                    <ul class="space-y-2 text-zinc-400 text-sm">
+                        <li><a href="shipping.html" class="hover:text-white transition-colors">Shipping</a></li>
+                        <li><a href="returns.html" class="hover:text-white transition-colors">Returns</a></li>
+                        <li><a href="cashback.html" class="hover:text-white transition-colors">My cashback wallet</a></li>
+                        <li><a href="https://wa.me/2349014067515?text=Hi%20Timenon!" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">WhatsApp</a></li>
+                        <li><a href="mailto:timenontheconfidencebrand@gmail.com" class="hover:text-white transition-colors">Email us</a></li>
                     </ul>
                 </div>
             </div>
-            <div class="border-t border-zinc-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-                <p class="text-zinc-600 text-sm">2026 Timenon. All rights reserved.</p>
-                <div class="flex gap-6 text-zinc-600 text-sm">
+            <div class="border-t border-zinc-800 pt-6 flex flex-col md:flex-row justify-between items-center gap-3 text-zinc-500 text-xs">
+                <p>2026 Timenon. All rights reserved.</p>
+                <div class="flex gap-5">
                     <a href="privacy.html" class="hover:text-white transition-colors">Privacy Policy</a>
                     <a href="terms.html" class="hover:text-white transition-colors">Terms of Service</a>
+                    <a href="https://linktr.ee/timenon" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Linktree</a>
                 </div>
             </div>
         </div>
@@ -1536,22 +1306,6 @@
 
     <script>
         lucide.createIcons();
-
-        // Sidebar navigation drawer
-        function toggleSidebar(force) {
-            const drawer = document.getElementById('siteSidebar');
-            const backdrop = document.getElementById('sidebarBackdrop');
-            const trigger = document.getElementById('sidebarToggle');
-            if (!drawer || !backdrop) return;
-            const shouldOpen = typeof force === 'boolean' ? force : !drawer.classList.contains('open');
-            drawer.classList.toggle('open', shouldOpen);
-            backdrop.classList.toggle('open', shouldOpen);
-            drawer.setAttribute('aria-hidden', String(!shouldOpen));
-            if (trigger) trigger.setAttribute('aria-expanded', String(shouldOpen));
-            document.body.classList.toggle('drawer-open', shouldOpen);
-        }
-        document.addEventListener('keydown', (event) => { if (event.key === 'Escape') toggleSidebar(false); });
-
 
         // ════════════════════════════════════════
         // CONFIG
@@ -1624,33 +1378,83 @@
         // PRODUCTS
         // ════════════════════════════════════════
         const products = {
-            t1: {
-                id: 't1', name: 'Timenon T1', description: 'A minimalist hoodie for the Believer. Quiet, intentional design for showing up and building toward what matters.', priceNGN: 25000,
-                image: 'assets/images/T1Black.jpg', sizes: ['L', 'XL'],
-                colors: [
-                    { name: 'Black', hex: '#000000', border: '#27272a', image: 'assets/images/T1Black.jpg' },
-                    { name: 'Grey',  hex: '#52525b', border: '#71717a', image: 'assets/images/T1Grey.jpg' }
-                ]
+    "aero1": {
+        "id": "aero1",
+        "name": "Aero1 Cap",
+        "description": "Functional Cap",
+        "priceNGN": 5000,
+        "sizes": [
+            "One Size"
+        ],
+        "cat": "caps",
+        "tag": "The Dreamer",
+        "blurb": "The vision is clear. Nobody else can see it yet. Wear it as proof that you're starting.",
+        "colors": [
+            {
+                "name": "Black",
+                "image": "assets/images/Timenon3.jpg",
+                "popular": true
             },
-            t1pro: {
-                id: 't1pro', name: 'Timenon T1 Pro', description: 'A statement hoodie for the Achiever, featuring the Difficult, Not Impossible message across the back.', priceNGN: 30000,
-                image: 'assets/images/proBlack.jpg', sizes: ['L', 'XL'],
-                colors: [
-                    { name: 'Black', hex: '#000000', border: '#27272a', image: 'assets/images/proBlack.jpg' },
-                    { name: 'Grey',  hex: '#52525b', border: '#71717a', image: 'assets/images/proGrey.jpg' }
-                ]
-            },
-            aero1: {
-                id: 'aero1', name: 'Timenon Aero1', description: 'A clean, versatile cap for the Dreamer. A simple everyday piece to carry your vision with you.', priceNGN: 5000,
-                image: 'assets/images/Timenon3.jpg', sizes: ['One Size'],
-                colors: [
-                    { name: 'Black', hex: '#000000', border: '#27272a', image: 'assets/images/Timenon3.jpg' },
-                    { name: 'Grey',  hex: '#71717a', border: '#a1a1aa', image: 'assets/images/Timenon3Grey.jpg' }
-                ]
+            {
+                "name": "Grey",
+                "image": "assets/images/Timenon3Grey.jpg",
+                "popular": false
             }
-        };
+        ]
+    },
+    "t1": {
+        "id": "t1",
+        "name": "Timenon T1",
+        "description": "Hoodie",
+        "priceNGN": 25000,
+        "sizes": [
+            "L",
+            "XL"
+        ],
+        "cat": "hoodies",
+        "tag": "The Believer",
+        "blurb": "You're building, even when the results aren't showing yet. Minimal. Quiet. Intentional.",
+        "colors": [
+            {
+                "name": "Black",
+                "image": "assets/images/T1Black.jpg",
+                "popular": false
+            },
+            {
+                "name": "Grey",
+                "image": "assets/images/T1Grey.jpg",
+                "popular": false
+            }
+        ]
+    },
+    "t1pro": {
+        "id": "t1pro",
+        "name": "Timenon T1 Pro",
+        "description": "Hoodie",
+        "priceNGN": 30000,
+        "sizes": [
+            "L",
+            "XL"
+        ],
+        "cat": "hoodies",
+        "tag": "The Achiever",
+        "blurb": "Bold on the chest. “Difficult, Not Impossible” across the back. For the one building toward the summit, or already standing on it.",
+        "colors": [
+            {
+                "name": "Black",
+                "image": "assets/images/proBlack.jpg",
+                "popular": false
+            },
+            {
+                "name": "Grey",
+                "image": "assets/images/proGrey.jpg",
+                "popular": false
+            }
+        ]
+    }
+};
 
-        let selectedOptions = { color: null, size: null };
+        let selectedOptions = { productId: null, color: null, size: null };
 
         // ════════════════════════════════════════
         // REFERRAL CODE STATE
@@ -1837,93 +1641,101 @@
         }
 
         // ════════════════════════════════════════
-        // PRODUCT MODAL
+        // PRODUCT PAGE (opens from the grid)
         // ════════════════════════════════════════
-        function openProductModal(productId, preferredColor) {
-            const product = products[productId];
-            selectedOptions = { color: preferredColor || product.colors[0].name, size: product.sizes[0] };
-            const initialColor = product.colors.find(c => c.name === selectedOptions.color) || product.colors[0];
+        function openProductModal(productId, color) {
+            const p = products[productId]; color = color || p.colors[0].name;
+            const col = p.colors.find(c => c.name === color);
+            selectedOptions = { productId: productId, color: color, size: p.sizes.length === 1 ? p.sizes[0] : null };
+            const title = p.name + ' ' + color;
+            const other = p.colors.filter(c => c.name !== color);
 
-            // Meta Pixel: ViewContent
             if (typeof fbq !== 'undefined') {
-                fbq('track', 'ViewContent', {
-                    content_ids:  [productId],
-                    content_name: product.name,
-                    content_type: 'product',
-                    value:        product.priceNGN,
-                    currency:     'NGN'
-                });
+                fbq('track', 'ViewContent', { content_ids: [productId], content_name: title, content_type: 'product', value: p.priceNGN, currency: 'NGN' });
             }
 
-            const mc = document.getElementById('productModalContent');
-            mc.innerHTML = `
-                <button onclick="closeProductModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-zinc-800 flex items-center justify-center hover:bg-zinc-700 transition-colors">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-                <div class="flex items-center gap-4 mb-6">
-                    <div class="w-20 h-20 bg-zinc-800 rounded-xl overflow-hidden">
-                        <img id="productModalImage" src="${initialColor.image}" alt="${product.name} ${selectedOptions.color}" class="w-full h-full object-cover">
-                    </div>
-                    <div>
-                        <h3 class="font-display text-2xl font-bold">${product.name}</h3>
-                        <p class="text-zinc-400">${product.description}</p>
-                        <p class="text-xl font-mono mt-1">NGN ${product.priceNGN.toLocaleString()}</p>
-                    </div>
+            const sizes = p.sizes.length > 1 ? `
+                <div class="mt-5" id="sizeBlock">
+                    <div class="flex items-center justify-between mb-2"><p class="text-sm font-semibold">Size</p><p class="text-xs text-red-400 hidden" id="sizeHint">Please choose a size</p></div>
+                    <div class="flex gap-3">${p.sizes.map(s => `<button type="button" onclick="selectSize('${s}')" class="size-option w-16 h-12 rounded-xl border border-zinc-700 font-bold text-sm" data-size="${s}">${s}</button>`).join('')}</div>
+                </div>` : `<p class="mt-5 text-sm text-zinc-400">One size</p>`;
+            const others = other.map(o => `<button type="button" onclick="openProductModal('${productId}','${o.name}')" class="flex items-center gap-3 mt-5 w-full bg-zinc-900 border border-zinc-800 rounded-2xl p-2 pr-4 hover:border-zinc-600 transition-colors text-left">
+                    <img src="${o.image}" alt="${p.name} ${o.name}" class="w-14 h-14 rounded-xl object-cover"><span class="text-sm"><span class="font-semibold">Also in ${o.name}</span><br><span class="text-zinc-400">${formatNGN(p.priceNGN)}</span></span></button>`).join('');
+
+            document.getElementById('productModalContent').innerHTML = `
+                <button type="button" onclick="closeProductModal()" aria-label="Close" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-black/80 border border-zinc-800 flex items-center justify-center"><i data-lucide="x" class="w-5 h-5"></i></button>
+                <div class="aspect-[4/5] max-h-[48vh] w-full bg-zinc-900 rounded-t-3xl overflow-hidden"><img src="${col.image}" alt="${title}" class="w-full h-full object-cover"></div>
+                <div class="p-5">
+                    <p class="text-xs tracking-[0.2em] uppercase text-zinc-500">${p.tag}${col.popular ? ' <span class="ml-2 bg-[#f59e0b] text-[#000000] text-[10px] font-bold px-2 py-0.5 rounded-full tracking-wide align-middle">POPULAR</span>' : ''}</p>
+                    <h3 class="font-display text-2xl font-bold mt-1">${title}</h3>
+                    <p class="text-xl font-semibold mt-1">${formatNGN(p.priceNGN)}</p>
+                    <p class="text-zinc-400 text-sm leading-relaxed mt-3">${p.blurb}</p>
+                    ${sizes}
+                    ${others}
+                    <ul class="mt-5 space-y-2 text-xs text-zinc-400">
+                        <li class="flex items-center gap-2"><i data-lucide="truck" class="w-4 h-4 flex-shrink-0"></i>Free delivery in Uyo. Free anywhere in Nigeria over NGN 100,000.</li>
+                        <li class="flex items-center gap-2"><i data-lucide="shield-check" class="w-4 h-4 flex-shrink-0"></i>Secure checkout with Paystack</li>
+                        <li class="flex items-center gap-2"><i data-lucide="message-circle" class="w-4 h-4 flex-shrink-0"></i><a href="https://wa.me/2349014067515?text=${encodeURIComponent('Hi Timenon! I have a question about the ' + title)}" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2">Ask us about this product on WhatsApp</a></li>
+                    </ul>
                 </div>
-                <div class="mb-6">
-                    <p class="text-sm text-zinc-400 mb-3">Select Color: <span class="text-white font-medium" id="selectedColorName">${selectedOptions.color}</span></p>
-                    <div class="flex gap-3">
-                        ${product.colors.map(c => `
-                            <button onclick="selectColor('${c.name}','${productId}')" class="color-option w-12 h-12 rounded-full border-2" style="background-color:${c.hex};border-color:${selectedOptions.color===c.name?'#ffffff':c.border}" data-color="${c.name}"></button>
-                        `).join('')}
-                    </div>
-                </div>
-                <div class="mb-8">
-                    <p class="text-sm text-zinc-400 mb-3">Select Size: <span class="text-white font-medium" id="selectedSizeName">${selectedOptions.size}</span></p>
-                    <div class="flex gap-3">
-                        ${product.sizes.map(s => `
-                            <button onclick="selectSize('${s}')" class="size-option w-14 h-14 rounded-xl border border-zinc-700 font-bold ${selectedOptions.size===s?'selected':'text-zinc-400 hover:text-white'}" data-size="${s}">${s}</button>
-                        `).join('')}
-                    </div>
-                </div>
-                <button onclick="addToCartFromModal('${productId}')" class="w-full bg-white text-black py-4 rounded-full font-semibold hover:bg-zinc-200 transition-all flex items-center justify-center gap-2">
-                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
-                    Add to Cart — NGN ${product.priceNGN.toLocaleString()}
-                </button>`;
+                <div class="sticky bottom-0 bg-black/95 backdrop-blur border-t border-zinc-800 p-4 rounded-b-3xl">
+                    <button type="button" onclick="addToCartFromModal()" class="w-full bg-white text-black py-4 rounded-full font-semibold flex items-center justify-center gap-2 hover:opacity-85 transition">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i> Add to cart · ${formatNGN(p.priceNGN)}
+                    </button>
+                </div>`;
             document.getElementById('productModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
             lucide.createIcons();
         }
 
-        function closeProductModal() { document.getElementById('productModal').classList.remove('active'); }
-
-        function selectColor(colorName, productId) {
-            selectedOptions.color = colorName;
-            document.getElementById('selectedColorName').textContent = colorName;
-            const selectedImage = products[productId].colors.find(x => x.name === colorName);
-            const modalImage = document.getElementById('productModalImage');
-            if (modalImage && selectedImage) { modalImage.src = selectedImage.image; modalImage.alt = products[productId].name + ' ' + colorName; }
-            document.querySelectorAll('.color-option').forEach(btn => {
-                const c = products[productId].colors.find(x => x.name === btn.dataset.color);
-                btn.style.borderColor = btn.dataset.color === colorName ? '#ffffff' : c.border;
-            });
+        function closeProductModal() {
+            document.getElementById('productModal').classList.remove('active');
+            document.body.style.overflow = '';
         }
 
         function selectSize(sizeName) {
             selectedOptions.size = sizeName;
-            document.getElementById('selectedSizeName').textContent = sizeName;
-            document.querySelectorAll('.size-option').forEach(btn => {
-                btn.classList.toggle('selected', btn.dataset.size === sizeName);
-                btn.classList.toggle('text-zinc-400', btn.dataset.size !== sizeName);
-            });
+            document.querySelectorAll('#productModalContent .size-option').forEach(btn => btn.classList.toggle('selected', btn.dataset.size === sizeName));
+            const hint = document.getElementById('sizeHint'); if (hint) hint.classList.add('hidden');
         }
 
-        function addToCartFromModal(productId) {
-            const product = products[productId];
-            const cartId   = `${productId}_${selectedOptions.color}_${selectedOptions.size}`;
-            const cartName = `${product.name} (${selectedOptions.color}, ${selectedOptions.size})`;
-            addToCart(cartId, cartName, product.priceNGN, product.description);
+        function nudgeSize() {
+            const block = document.getElementById('sizeBlock'); if (!block) return;
+            const hint = document.getElementById('sizeHint'); if (hint) hint.classList.remove('hidden');
+            block.classList.remove('size-pulse'); void block.offsetWidth; block.classList.add('size-pulse');
+            block.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function addVariantToCart(productId, color, size, opts) {
+            const p = products[productId], col = p.colors.find(c => c.name === color);
+            const id = productId + '_' + color + '_' + size;
+            const name = p.name + ' ' + color + ' (' + size + ')';
+            addToCart(id, name, p.priceNGN, p.description, { stay: !!(opts && opts.stay), image: col.image });
+        }
+
+        function addToCartFromModal() {
+            const o = selectedOptions;
+            if (!o.size) { nudgeSize(); return; }
+            addVariantToCart(o.productId, o.color, o.size);
             closeProductModal();
         }
+
+        // "Add to cart" on a grid card: caps (one size) go straight in; hoodies ask for a size first
+        function quickAdd(productId, color) {
+            const p = products[productId];
+            if (p.sizes.length === 1) { addVariantToCart(productId, color, p.sizes[0]); return; }
+            openProductModal(productId, color);
+            setTimeout(nudgeSize, 350);
+        }
+
+        function addCapUpsell() { addVariantToCart('aero1', 'Black', 'One Size', { stay: true }); }
+
+        // Grid filter (All / Hoodies / Caps)
+        function setShopFilter(f) {
+            document.querySelectorAll('#productGrid .product-card').forEach(c => c.classList.toggle('hidden', f !== 'all' && c.dataset.cat !== f));
+            document.querySelectorAll('.shop-chip').forEach(b => b.classList.toggle('active', b.dataset.filter === f));
+        }
+
 
         // ════════════════════════════════════════
         // CART
@@ -1932,26 +1744,20 @@
 
         function saveCart() { localStorage.setItem('timenonCart', JSON.stringify(cart)); updateCartUI(); }
 
-        function addToCart(id, name, priceNGN, description) {
+        function addToCart(id, name, priceNGN, description, opts) {
+            opts = opts || {};
             const existing = cart.find(i => i.id === id);
             if (existing) existing.quantity += 1;
-            else cart.push({ id, name, priceNGN, description, quantity: 1 });
+            else cart.push({ id, name, priceNGN, description, quantity: 1, image: opts.image || '' });
             saveCart();
 
             // Meta Pixel: AddToCart
             if (typeof fbq !== 'undefined') {
-                fbq('track', 'AddToCart', {
-                    content_ids:  [id],
-                    content_name: name,
-                    content_type: 'product',
-                    value:        priceNGN,
-                    currency:     'NGN'
-                });
+                fbq('track', 'AddToCart', { content_ids: [id], content_name: name, content_type: 'product', value: priceNGN, currency: 'NGN' });
             }
 
-            toggleCart();
+            if (!opts.stay && !document.getElementById('cartDrawer').classList.contains('open')) toggleCart();
         }
-
         function removeFromCart(id) { cart = cart.filter(i => i.id !== id); saveCart(); }
 
         function updateQuantity(id, change) {
@@ -1987,8 +1793,8 @@
             } else {
                 container.innerHTML = cart.map(item => `
                     <div class="flex gap-4 mb-6 pb-6 border-b border-zinc-800">
-                        <div class="w-20 h-20 bg-zinc-900 rounded-xl flex items-center justify-center flex-shrink-0">
-                            <span class="font-display font-bold text-sm text-center px-2">${item.name.split(' ')[0]}</span>
+                        <div class="w-20 h-20 bg-zinc-900 rounded-xl flex items-center justify-center flex-shrink-0 overflow-hidden">
+                            ${item.image ? `<img src="${item.image}" alt="" class="w-full h-full object-cover rounded-xl">` : `<span class="font-display font-bold text-sm text-center px-2">${item.name.split(' ')[0]}</span>`}
                         </div>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-semibold mb-1 truncate">${item.name}</h4>
@@ -2014,6 +1820,8 @@
 
             const subtotal  = cart.reduce((s, i) => s + (i.priceNGN * i.quantity), 0);
             const shipFee   = (typeof deliveryFee !== 'undefined') ? deliveryFee : 0;
+            renderCartExtras(subtotal);
+            renderCartMini();
             const cashbackUsedNow = getCashbackUsed(subtotal);
             const grandTotal = subtotal + shipFee - cashbackUsedNow;
 
@@ -2042,6 +1850,68 @@
             lucide.createIcons();
         }
 
+        // Free-delivery progress + "you may also like" (shown while the cart has items)
+        function renderCartExtras(subtotal) {
+            const box = document.getElementById('cartExtras'); if (!box) return;
+            if (cart.length === 0) { box.innerHTML = ''; return; }
+            const FREE_AT = 100000, left = FREE_AT - subtotal;
+            let html = left > 0
+                ? `<div class="mb-5"><p class="text-xs text-zinc-400 mb-2">Add <span class="font-semibold text-white">${formatNGN(left).replace('.00', '')}</span> more for free delivery anywhere in Nigeria</p><div class="h-1.5 bg-zinc-800 rounded-full overflow-hidden"><div class="h-full bg-white rounded-full transition-all duration-500" style="width:${Math.min(100, subtotal / FREE_AT * 100)}%"></div></div></div>`
+                : `<p class="text-xs text-green-400 font-semibold mb-5">You unlocked free delivery anywhere in Nigeria 🎉</p>`;
+            const inCart = key => cart.some(i => i.id.indexOf(key + '_') === 0);
+            const order = [['aero1', 'Black'], ['t1', 'Black'], ['t1pro', 'Black'], ['aero1', 'Grey'], ['t1', 'Grey'], ['t1pro', 'Grey']];
+            const picks = order.filter(o => !inCart(o[0] + '_' + o[1])).slice(0, 4);
+            if (picks.length) {
+                html += '<p class="text-sm font-semibold mb-3">You may also like</p><div class="flex gap-3 overflow-x-auto no-scrollbar pb-2">' + picks.map(o => {
+                    const pr = products[o[0]], col = pr.colors.find(x => x.name === o[1]);
+                    return `<div class="w-32 flex-shrink-0">
+                        <button type="button" onclick="openProductModal('${o[0]}','${o[1]}')" class="block w-full text-left">
+                            <div class="aspect-[4/5] bg-zinc-900 rounded-xl overflow-hidden"><img src="${col.image}" alt="" class="w-full h-full object-cover"></div>
+                            <p class="mt-2 text-xs font-semibold leading-tight">${pr.name} ${o[1]}</p>
+                            <p class="text-xs text-zinc-400">${formatNGN(pr.priceNGN).replace('.00', '')}</p>
+                        </button>
+                        <button type="button" onclick="suggestAdd('${o[0]}','${o[1]}')" class="mt-2 w-full bg-white text-black py-2 rounded-full text-xs font-semibold hover:opacity-85 transition">Add</button></div>`;
+                }).join('') + '</div>';
+            }
+            box.innerHTML = html;
+        }
+
+        // Add a suggestion without leaving the cart (hoodies ask for a size first)
+        function suggestAdd(productId, color) {
+            const p = products[productId];
+            if (p.sizes.length === 1) { addVariantToCart(productId, color, p.sizes[0], { stay: true }); return; }
+            openProductModal(productId, color);
+            setTimeout(nudgeSize, 350);
+        }
+
+        // ── Cart steps: 1) cart  2) delivery + checkout ──
+        function showCartStep(step) {
+            if (step === 'details' && cart.length === 0) step = 'cart';
+            const det = step === 'details';
+            [['cartStepCart', !det], ['cartStepCartCta', !det], ['cartMiniWrap', det], ['cartStepDetails', det]].forEach(p => {
+                const el = document.getElementById(p[0]); if (el) el.classList.toggle('hidden', !p[1]);
+            });
+            const t = document.getElementById('cartTitle'); if (t) t.textContent = det ? 'Checkout' : 'Your Cart';
+            const area = document.getElementById('cartScrollArea'); if (area) area.scrollTop = 0;
+            window.cartStep = step;
+            lucide.createIcons();
+        }
+
+        function proceedToCheckout() {
+            if (cart.length === 0) return;
+            if (typeof fbq !== 'undefined') {
+                fbq('track', 'InitiateCheckout', { value: cart.reduce((s, i) => s + i.priceNGN * i.quantity, 0), currency: 'NGN', num_items: cart.reduce((s, i) => s + i.quantity, 0) });
+            }
+            showCartStep('details');
+        }
+
+        function renderCartMini() {
+            const el = document.getElementById('cartMini'); if (!el) return;
+            el.innerHTML = cart.map(i => `<div class="flex justify-between gap-3 text-zinc-400"><span class="truncate">${i.quantity} × ${i.name}</span><span class="flex-shrink-0">${formatNGN(i.priceNGN * i.quantity).replace('.00', '')}</span></div>`).join('');
+            const btn = document.getElementById('checkoutBtn'); if (btn) btn.disabled = cart.length === 0;
+            if (cart.length === 0 && window.cartStep === 'details') showCartStep('cart');
+        }
+
         function toggleCart() {
             const drawer  = document.getElementById('cartDrawer');
             const overlay = document.getElementById('cartOverlay');
@@ -2049,14 +1919,7 @@
             overlay.classList.toggle('active');
             document.body.style.overflow = drawer.classList.contains('open') ? 'hidden' : '';
 
-            // Meta Pixel: InitiateCheckout when cart is opened with items
-            if (drawer.classList.contains('open') && cart.length > 0 && typeof fbq !== 'undefined') {
-                fbq('track', 'InitiateCheckout', {
-                    value:     cart.reduce((s, i) => s + (i.priceNGN * i.quantity), 0),
-                    currency:  'NGN',
-                    num_items: cart.reduce((s, i) => s + i.quantity, 0)
-                });
-            }
+            if (drawer.classList.contains('open')) showCartStep('cart');
         }
 
         // ════════════════════════════════════════
@@ -2064,66 +1927,54 @@
         // ════════════════════════════════════════
         // ════════════════════════════════════════
         // SHIPBUBBLE DELIVERY RATES
-        // API credentials are kept server-side in Netlify environment variables.
         // ════════════════════════════════════════
-        const SHIPBUBBLE_URL = '/.netlify/functions/shipbubble';
+        const SHIPBUBBLE_KEY = 'sb_prod_90b8d67fc0c70382a6f5b63de7dcf9b1497a30118f7e930085086ebc80572fa2';
+        const SHIPBUBBLE_URL = '/.netlify/functions/shipbubble'; // proxied via Netlify function
 
         const SENDER = {
-            name: 'Timenon',
-            email: 'timenontheconfidencebrand@gmail.com',
-            phone: '09014067515',
-            address: '48 Itiam Street, Uyo, Akwa Ibom, Nigeria'
+            name:    'Timenon',
+            email:   'timenontheconfidencebrand@gmail.com',
+            phone:   '09014067515',
+            address: '48 Itiam Street',
+            city:    'Uyo',
+            state:   'Akwa Ibom',
+            country: 'NG'
         };
 
-        // IMPORTANT: confirm these are the actual packed weights/dimensions before going live.
-        const PRODUCT_WEIGHTS = { t1: 0.4, t1pro: 0.4, aero1: 0.09 }; // kilograms
-        const PACKAGE_DIMENSION = { length: 35, width: 30, height: 10 }; // centimetres
+        // Weight per product in grams
+        const PRODUCT_WEIGHTS = {
+            't1':    400,
+            't1pro': 400,
+            'aero1': 90
+        };
+
         const UYO_KEYWORDS = ['uyo', 'akwa ibom', 'akwaibom'];
 
-        let selectedCourier = null;
-        let deliveryFee = 0;
-        let isFreeDelivery = false;
+        let selectedCourier    = null;  // { name, price, courier_id }
+        let deliveryFee        = 0;
+        let isFreeDelivery     = false;
 
         function isUyoDelivery(city, state) {
             const combined = (city + ' ' + state).toLowerCase();
             return UYO_KEYWORDS.some(k => combined.includes(k));
         }
 
-        function getShippingQuoteKey() {
-            const address = ['streetAddress', 'city', 'state', 'country']
-                .map(id => document.getElementById(id).value.trim().toLowerCase()).join('|');
-            const items = cart.map(item => `${item.id}:${item.quantity}:${item.priceNGN}`).sort().join('|');
-            return `${address}::${items}`;
-        }
-
-        function getPackageItems() {
-            return cart.map(item => {
-                const productId = item.id.split('_')[0];
-                return {
-                    name: item.name,
-                    description: item.description || 'Timenon fashion item',
-                    unit_weight: String(PRODUCT_WEIGHTS[productId] || 0.3),
-                    unit_amount: String(item.priceNGN),
-                    quantity: String(item.quantity)
-                };
-            });
+        function getTotalWeightGrams() {
+            return cart.reduce((total, item) => {
+                const productId = item.id.split('_')[0]; // extract base product id
+                const weight    = PRODUCT_WEIGHTS[productId] || 300;
+                return total + (weight * item.quantity);
+            }, 0);
         }
 
         async function getDeliveryRate() {
-            const name = document.getElementById('customerName').value.trim();
-            const email = document.getElementById('customerEmail').value.trim();
-            const phone = document.getElementById('customerPhone').value.trim();
-            const street = document.getElementById('streetAddress').value.trim();
-            const city = document.getElementById('city').value.trim();
-            const state = document.getElementById('state').value.trim();
-            const country = document.getElementById('country').value.trim() || 'Nigeria';
+            const city    = document.getElementById('city').value.trim();
+            const state   = document.getElementById('state').value.trim();
+            const street  = document.getElementById('streetAddress').value.trim();
+            const country = document.getElementById('country').value.trim();
 
-            if (!name || !email || !phone || !street || !city || !state) {
-                showRateError('Enter your name, email, phone number and complete delivery address before requesting rates.');
-                return;
-            }
-            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-                showRateError('Enter a valid email address before requesting rates.');
+            if (!city || !state) {
+                showRateError('Please enter your city and state first.');
                 return;
             }
             if (cart.length === 0) {
@@ -2131,118 +1982,179 @@
                 return;
             }
 
+            // Reset UI
             hideRateError();
             document.getElementById('freeDeliveryBadge').classList.add('hidden');
             document.getElementById('freeDeliveryBadge').classList.remove('flex');
             document.getElementById('courierList').classList.add('hidden');
-            document.getElementById('courierList').innerHTML = '';
             document.getElementById('rateLoading').classList.remove('hidden');
             document.getElementById('rateLoading').classList.add('flex');
             selectedCourier = null;
-            deliveryFee = 0;
-            isFreeDelivery = isUyoDelivery(city, state) || cart.reduce((s, i) => s + i.priceNGN * i.quantity, 0) >= 100000;
-            updateShippingDisplay(0, false);
+            deliveryFee     = 0;
+            isFreeDelivery  = false;
 
+            // Check for free delivery: Uyo or order over NGN 100,000
+            const subtotalCheck = cart.reduce((s, i) => s + (i.priceNGN * i.quantity), 0);
+            const isOver100k    = subtotalCheck >= 100000;
+
+            if (isUyoDelivery(city, state) || isOver100k) {
+                isFreeDelivery = true;
+                deliveryFee    = 0;
+                document.getElementById('rateLoading').classList.add('hidden');
+                document.getElementById('rateLoading').classList.remove('flex');
+
+                const badge = document.getElementById('freeDeliveryBadge');
+                const msg   = badge.querySelector('p');
+                if (isOver100k && !isUyoDelivery(city, state)) {
+                    msg.textContent = 'Free delivery on orders over NGN 100,000! 🎉';
+                } else if (isUyoDelivery(city, state) && isOver100k) {
+                    msg.textContent = 'Free delivery in Uyo + order over NGN 100,000! 🎉';
+                } else {
+                    msg.textContent = 'Free delivery in Uyo! Your order ships at no cost. 🎉';
+                }
+                badge.classList.remove('hidden');
+                badge.classList.add('flex');
+                updateShippingDisplay(0, true);
+                lucide.createIcons();
+                return;
+            }
+
+            // Call Shipbubble API
             try {
-                const response = await fetch(SHIPBUBBLE_URL, {
+                const payload = {
+                    delivery: {
+                        name:    document.getElementById('customerName').value.trim() || 'Customer',
+                        email:   document.getElementById('customerEmail').value.trim() || 'customer@email.com',
+                        phone:   document.getElementById('customerPhone').value.trim() || '08000000000',
+                        address: `${street}, ${city}, ${state}`
+                    },
+                    items: cart.map(item => ({
+                        name:        item.name,
+                        description: item.description || 'Fashion item',
+                        unit_weight: String((PRODUCT_WEIGHTS[item.id.split('_')[0]] || 300) / 1000),
+                        unit_amount: String(item.priceNGN),
+                        quantity:    String(item.quantity)
+                    })),
+                    dimension: { length: 35, width: 30, height: 10 }
+                };
+
+                console.log('[Shipbubble] Sending payload:', payload);
+
+                const res = await fetch(SHIPBUBBLE_URL, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        recipient: { name, email, phone, address: `${street}, ${city}, ${state}, ${country}` },
-                        package_items: getPackageItems(),
-                        package_dimension: PACKAGE_DIMENSION
-                    })
+                    body: JSON.stringify(payload)
                 });
-                const data = await response.json().catch(() => ({}));
-                if (!response.ok || data.status !== 'success' || !data.data) {
-                    throw new Error(data.message || 'Shipbubble could not return rates for this address.');
-                }
 
-                const couriers = data.data.couriers || [];
-                const requestToken = data.data.request_token;
-                if (!couriers.length || !requestToken) {
-                    throw new Error('No courier rates are currently available for this delivery address.');
+                const rawText = await res.text();
+                console.log('[Shipbubble] Raw response:', rawText);
+
+                let data;
+                try { data = JSON.parse(rawText); }
+                catch(e) {
+                    throw new Error('Invalid response: ' + rawText.slice(0, 200));
                 }
 
                 document.getElementById('rateLoading').classList.add('hidden');
                 document.getElementById('rateLoading').classList.remove('flex');
 
-                if (isFreeDelivery) {
-                    const badge = document.getElementById('freeDeliveryBadge');
-                    const msg = badge.querySelector('p');
-                    msg.textContent = isUyoDelivery(city, state)
-                        ? 'Free delivery in Uyo. Choose a courier; Timenon covers the delivery cost. 🎉'
-                        : 'Free nationwide delivery on orders over NGN 100,000. Timenon covers the delivery cost. 🎉';
-                    badge.classList.remove('hidden');
-                    badge.classList.add('flex');
+                // Handle no_coverage (Uyo not in Shipbubble yet)
+                if (data && data.status === 'no_coverage') {
+                    deliveryFee = 3500;
+                    selectedCourier = { name: 'Standard Delivery', price: 3500 };
+                    updateShippingDisplay(3500, false);
+                    document.getElementById('courierList').innerHTML = `
+                        <div class="courier-option selected">
+                            <div class="flex items-center justify-between gap-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-lg bg-zinc-800 flex items-center justify-center text-xs font-bold">📦</div>
+                                    <div>
+                                        <p class="text-white text-sm font-semibold">Standard Delivery</p>
+                                        <p class="text-zinc-500 text-xs">3–5 business days</p>
+                                    </div>
+                                </div>
+                                <p class="text-white font-bold text-sm">NGN 3,500</p>
+                            </div>
+                        </div>`;
+                    document.getElementById('courierList').classList.remove('hidden');
+                // Shipbubble returns data.data.couriers
+                } else if (data && data.status === 'success' && data.data) {
+                    const couriers = data.data.couriers || [];
+                    if (couriers.length > 0) {
+                        renderCourierOptions(couriers);
+                    } else {
+                        showRateError('No couriers available for this route. A flat rate of NGN 3,500 will apply.');
+                        deliveryFee = 3500;
+                        selectedCourier = { name: 'Standard Delivery', price: 3500 };
+                        updateShippingDisplay(3500, false);
+                    }
+                } else {
+                    const errMsg = data?.message || 'Could not fetch rates.';
+                    console.warn('[Shipbubble] Error:', errMsg, data?.detail);
+                    showRateError(errMsg + ' A flat rate of NGN 3,500 will apply.');
+                    deliveryFee = 3500;
+                    selectedCourier = { name: 'Standard Delivery', price: 3500 };
+                    updateShippingDisplay(3500, false);
                 }
-                renderCourierOptions(couriers, requestToken);
-                lucide.createIcons();
+
             } catch (err) {
-                console.error('[Shipbubble] Rate request failed:', err);
+                console.error('[Shipbubble] Error:', err);
                 document.getElementById('rateLoading').classList.add('hidden');
                 document.getElementById('rateLoading').classList.remove('flex');
-                selectedCourier = null;
-                deliveryFee = 0;
-                isFreeDelivery = false;
-                updateShippingDisplay(0, false);
-                showRateError(err.message || 'Could not fetch live shipping rates. Please check the address and try again.');
+                showRateError('Could not fetch rates. A flat rate of NGN 3,500 will apply.');
+                deliveryFee = 3500;
+                selectedCourier = { name: 'Standard Delivery', price: 3500 };
+                updateShippingDisplay(3500, false);
             }
         }
 
-        function renderCourierOptions(rates, requestToken) {
+        function renderCourierOptions(rates) {
             const list = document.getElementById('courierList');
             list.innerHTML = '';
-            const sorted = [...rates].sort((a, b) => Number(a.rate_card_amount ?? a.total ?? 0) - Number(b.rate_card_amount ?? b.total ?? 0));
 
-            sorted.forEach((rate, index) => {
-                const actualPrice = Number(rate.rate_card_amount ?? rate.total ?? 0);
-                const name = rate.courier_name || 'Courier';
-                const duration = rate.delivery_eta || rate.delivery_eta_time || 'Delivery estimate unavailable';
-                const logo = rate.courier_image || '';
-                const div = document.createElement('div');
-                div.className = 'courier-option' + (index === 0 ? ' selected' : '');
-                div.onclick = () => selectCourier(div, rate, requestToken);
-                const shownPrice = isFreeDelivery ? 'FREE' : formatNGN(actualPrice);
-                const logoMarkup = logo
-                    ? `<img src="${logo}" alt="" class="w-8 h-8 object-contain rounded">`
-                    : `<div class="w-8 h-8 rounded-lg bg-zinc-800 flex items-center justify-center text-xs font-bold">${String(name).charAt(0)}</div>`;
+            // Sort by price ascending
+            const sorted = [...rates].sort((a, b) => (a.total || 0) - (b.total || 0));
+
+            sorted.forEach((rate, i) => {
+                const price    = rate.rate_card_amount || rate.total || 0;
+                const name     = rate.courier_name || 'Courier';
+                const duration = rate.delivery_eta || '2-4 business days';
+                const logo     = rate.courier_image || '';
+
+                const div  = document.createElement('div');
+                div.className = 'courier-option' + (i === 0 ? ' selected' : '');
+                div.onclick   = () => selectCourier(div, name, price, rate.courier_id || rate.id || name);
                 div.innerHTML = `
                     <div class="flex items-center justify-between gap-3">
-                        <div class="flex items-center gap-3 min-w-0">
-                            ${logoMarkup}
-                            <div class="min-w-0">
+                        <div class="flex items-center gap-3">
+                            ${logo ? `<img src="${logo}" alt="${name}" class="w-8 h-8 object-contain rounded">` : `<div class="w-8 h-8 rounded-lg bg-zinc-800 flex items-center justify-center text-xs font-bold">${name.charAt(0)}</div>`}
+                            <div>
                                 <p class="text-white text-sm font-semibold">${name}</p>
                                 <p class="text-zinc-500 text-xs">${duration}</p>
-                                <p class="text-zinc-600 text-[10px]">${rate.service_type === 'dropoff' ? 'Drop-off service' : 'Pickup service'}</p>
                             </div>
                         </div>
-                        <p class="text-white font-bold text-sm flex-shrink-0">${shownPrice}</p>
+                        <p class="text-white font-bold text-sm flex-shrink-0">${formatNGN(price)}</p>
                     </div>`;
                 list.appendChild(div);
-                if (index === 0) selectCourier(div, rate, requestToken);
+
+                // Auto-select cheapest
+                if (i === 0) {
+                    selectedCourier = { name, price, id: rate.courier_id || rate.id || name };
+                    deliveryFee     = price;
+                    updateShippingDisplay(price, false);
+                }
             });
+
             list.classList.remove('hidden');
             updateCartUI();
         }
 
-        function selectCourier(el, rate, requestToken) {
-            document.querySelectorAll('.courier-option').forEach(option => option.classList.remove('selected'));
+        function selectCourier(el, name, price, id) {
+            document.querySelectorAll('.courier-option').forEach(o => o.classList.remove('selected'));
             el.classList.add('selected');
-            const actualPrice = Number(rate.rate_card_amount ?? rate.total ?? 0);
-            selectedCourier = {
-                name: rate.courier_name || 'Courier',
-                id: rate.courier_id || '',
-                serviceCode: rate.service_code || '',
-                serviceType: rate.service_type || '',
-                requestToken,
-                actualPrice,
-                price: isFreeDelivery ? 0 : actualPrice,
-                quoteKey: getShippingQuoteKey(),
-                deliveryEta: rate.delivery_eta || ''
-            };
-            deliveryFee = selectedCourier.price;
-            updateShippingDisplay(deliveryFee, isFreeDelivery);
+            selectedCourier = { name, price, id };
+            deliveryFee     = price;
+            updateShippingDisplay(price, false);
             updateCartUI();
         }
 
@@ -2259,21 +2171,6 @@
                 el.className    = 'text-zinc-500';
             }
         }
-
-        ['streetAddress', 'city', 'state', 'country', 'customerName', 'customerEmail', 'customerPhone'].forEach(id => {
-            const field = document.getElementById(id);
-            if (field) field.addEventListener('input', () => {
-                if (selectedCourier) {
-                    selectedCourier = null;
-                    deliveryFee = 0;
-                    isFreeDelivery = false;
-                    document.getElementById('courierList').classList.add('hidden');
-                    document.getElementById('freeDeliveryBadge').classList.add('hidden');
-                    updateShippingDisplay(0, false);
-                    updateCartUI();
-                }
-            });
-        });
 
         function showRateError(msg) {
             const el = document.getElementById('rateError');
@@ -2308,8 +2205,8 @@
             if (!country){ alert('Please enter your country.');           document.getElementById('country').focus();         return; }
 
             // Validate delivery rate selected
-            if (!selectedCourier || selectedCourier.quoteKey !== getShippingQuoteKey()) {
-                alert('Please fetch live delivery rates again and select a courier before paying.');
+            if (!isFreeDelivery && !selectedCourier) {
+                alert('Please click "Get Rate" to fetch delivery rates and select a courier before paying.');
                 document.getElementById('getRateBtn').scrollIntoView({ behavior: 'smooth', block: 'center' });
                 return;
             }
@@ -2351,8 +2248,6 @@
                             { display_name: 'Cashback Used',      variable_name: 'cashback_used',     value: cashbackUsed > 0 ? `NGN ${cashbackUsed.toLocaleString()}` : 'None' },
                             { display_name: 'Delivery Fee',       variable_name: 'delivery_fee',      value: shipFee > 0 ? `NGN ${shipFee.toLocaleString()}` : 'Free' },
                             { display_name: 'Courier',            variable_name: 'courier',           value: courierName },
-                            { display_name: 'Shipbubble Service',  variable_name: 'shipbubble_service', value: selectedCourier ? selectedCourier.serviceCode : 'Free delivery policy' },
-                            { display_name: 'Shipbubble Rate Token', variable_name: 'shipbubble_rate_token', value: selectedCourier ? selectedCourier.requestToken : '' },
                         ]
                     },
                     callback: function(response) {
@@ -2370,12 +2265,6 @@
                             cashbackEarned:  cashbackAmt,
                             referralCode:    appliedReferralCode || '',
                             orderItems:      orderItems,
-                            courierName:     selectedCourier ? selectedCourier.name : courierName,
-                            courierId:       selectedCourier ? selectedCourier.id : '',
-                            courierServiceCode: selectedCourier ? selectedCourier.serviceCode : '',
-                            courierServiceType: selectedCourier ? selectedCourier.serviceType : '',
-                            shipbubbleRequestToken: selectedCourier ? selectedCourier.requestToken : '',
-                            courierQuotedRate: selectedCourier ? selectedCourier.actualPrice : 0,
                             orderDate:       new Date().toLocaleString('en-NG', { timeZone: 'Africa/Lagos' })
                         };
 
@@ -2476,10 +2365,8 @@
                 saved.classList.add('flex');
             }
             // Update wallet balance (cumulative from localStorage)
-            const walletEmail = document.getElementById('customerEmail')
-                ? (document.getElementById('customerEmail').value.trim() || 'guest')
-                : 'guest';
-            const walletKey = 'timenonWallet_' + walletEmail;
+            const walletKey = 'timenonWallet_' + document.getElementById('customerEmail') ? 
+                              (document.getElementById('customerEmail').value || 'guest') : 'guest';
             const existing  = parseInt(localStorage.getItem(walletKey) || '0');
             const newBal    = existing + cashbackAmt;
             localStorage.setItem(walletKey, newBal);
@@ -2489,85 +2376,6 @@
 
         function closeSuccessModal() { document.getElementById('successModal').classList.remove('active'); }
 
-        // ════════════════════════════════════════
-        // AMBASSADOR FORM SUBMISSION
-        // ════════════════════════════════════════
-        function submitAmbassadorForm() {
-            const name     = document.getElementById('ambName').value.trim();
-            const email    = document.getElementById('ambEmail').value.trim();
-            const handle   = document.getElementById('ambHandle').value.trim();
-            const platform = document.getElementById('ambPlatform').value;
-            const bio      = document.getElementById('ambBio').value.trim();
-
-            if (!name)     { alert('Please enter your full name.');         document.getElementById('ambName').focus();     return; }
-            if (!email)    { alert('Please enter your email address.');     document.getElementById('ambEmail').focus();    return; }
-            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { alert('Please enter a valid email address.'); document.getElementById('ambEmail').focus(); return; }
-            if (!handle)   { alert('Please enter your social media handle.'); document.getElementById('ambHandle').focus(); return; }
-            if (!platform) { alert('Please select your main platform.');    document.getElementById('ambPlatform').focus(); return; }
-            if (!bio)      { alert('Please tell us about yourself.');       document.getElementById('ambBio').focus();      return; }
-
-            // Build mailto link — this opens the user's mail client pre-filled
-            const subject = encodeURIComponent(`Ambassador Application — ${name} (@${handle})`);
-            const body = encodeURIComponent(
-`New Timenon Ambassador Application
-
-Name: ${name}
-Email: ${email}
-Handle: @${handle}
-Platform: ${platform}
-
-About:
-${bio}
-
----
-Submitted via timenon.com Ambassador Form`
-            );
-            const mailtoLink = `mailto:timenontheconfidencebrand@gmail.com?subject=${subject}&body=${body}`;
-
-            // Open the mailto
-            window.location.href = mailtoLink;
-
-            // Show confirmation after a short delay (mailto may navigate away briefly)
-            setTimeout(() => {
-                document.getElementById('ambassadorSuccessModal').classList.add('active');
-                // Clear form
-                document.getElementById('ambName').value     = '';
-                document.getElementById('ambEmail').value    = '';
-                document.getElementById('ambHandle').value   = '';
-                document.getElementById('ambPlatform').value = '';
-                document.getElementById('ambBio').value      = '';
-                lucide.createIcons();
-            }, 800);
-        }
-
-        function closeAmbassadorModal() { document.getElementById('ambassadorSuccessModal').classList.remove('active'); }
-
-        // ════════════════════════════════════════
-        // SCROLL & NAVBAR
-        // ════════════════════════════════════════
-        // Opt-in to animations only after JS loads
-        document.body.classList.add('js-animate');
-
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
-        }, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
-
-        document.querySelectorAll('.reveal').forEach(el => {
-            const rect = el.getBoundingClientRect();
-            if (rect.top < window.innerHeight && rect.bottom >= 0) {
-                el.classList.add('active');
-            } else {
-                observer.observe(el);
-            }
-        });
-
-        const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => {
-            navbar.classList.toggle('bg-black/80', window.pageYOffset > 100);
-            navbar.classList.toggle('backdrop-blur-md', window.pageYOffset > 100);
-            navbar.classList.toggle('border-b', window.pageYOffset > 100);
-            navbar.classList.toggle('border-zinc-800', window.pageYOffset > 100);
-        });
 
         // ════════════════════════════════════════
         // PROMO POPUPS: community invite, then cashback explainer
@@ -2609,7 +2417,7 @@ Submitted via timenon.com Ambassador Form`
 
         // Never interrupt someone who is choosing a product or checking out
         function promoCanShow() {
-            const cartOpen = document.getElementById('cartDrawer').classList.contains('open');
+            const cartOpen = document.getElementById('cartDrawer').classList.contains('open') || !document.getElementById('menuDrawer').classList.contains('-translate-x-full');
             const modalOpen = ['productModal', 'successModal'].some(function (id) {
                 const el = document.getElementById(id); return el && el.classList.contains('active');
             });
@@ -2628,16 +2436,6 @@ Submitted via timenon.com Ambassador Form`
 
         initJoinPopup();
 
-        // ── Reviews loop: each review is written once in the HTML; clones are added only for the seamless scroll ──
-        (function () {
-            const track = document.querySelector('.review-track');
-            if (!track) return;
-            Array.from(track.children).forEach(function (card) {
-                const clone = card.cloneNode(true);
-                clone.setAttribute('aria-hidden', 'true');
-                track.appendChild(clone);
-            });
-        })();
 
         // Cashback: look up the email as soon as it is entered; any edit removes verified cashback
         (function () {
@@ -2650,9 +2448,98 @@ Submitted via timenon.com Ambassador Form`
             });
         })();
 
+        // ── Homepage behaviour: filters, slideshow, open cart from ?cart=1 ──
+        (function () {
+            document.querySelectorAll('[data-filter]').forEach(el => el.addEventListener('click', () => setShopFilter(el.dataset.filter)));
+            setShopFilter('all');
+            if (/[?&]cart=1/.test(location.search)) toggleCart();
+
+            // Community slideshow
+            const track = document.getElementById('galTrack'); if (!track) return;
+            const slides = Array.from(track.querySelectorAll('[data-slide]')), dots = document.getElementById('galDots');
+            slides.forEach((s, i) => { const d = document.createElement('button'); d.type = 'button'; d.className = 'gal-dot'; d.setAttribute('aria-label', 'Go to slide ' + (i + 1)); d.addEventListener('click', () => { go(i); stop(); }); dots.appendChild(d); });
+            const dotEls = Array.from(dots.children);
+            const slideLeft = i => slides[i].offsetLeft - track.offsetLeft - (track.clientWidth - slides[i].clientWidth) / 2;
+            function current() { let best = 0, d = 1e9; slides.forEach((s, i) => { const x = Math.abs(slideLeft(i) - track.scrollLeft); if (x < d) { d = x; best = i; } }); return best; }
+            function go(i) { track.scrollTo({ left: slideLeft((i + slides.length) % slides.length), behavior: 'smooth' }); }
+            function paint() { const c = current(); dotEls.forEach((d, i) => d.classList.toggle('active', i === c)); }
+            track.addEventListener('scroll', () => { clearTimeout(track._t); track._t = setTimeout(paint, 60); }, { passive: true });
+            const prev = document.getElementById('galPrev'), next = document.getElementById('galNext');
+            if (prev) prev.addEventListener('click', () => { go(current() - 1); stop(); });
+            if (next) next.addEventListener('click', () => { go(current() + 1); stop(); });
+            let timer = null;
+            function start() { stop(); timer = setInterval(() => { go(current() + 1); }, 4500); }
+            function stop() { if (timer) { clearInterval(timer); timer = null; } }
+            ['touchstart', 'pointerdown', 'wheel'].forEach(ev => track.addEventListener(ev, stop, { passive: true }));
+            track.addEventListener('mouseenter', stop); track.addEventListener('mouseleave', start);
+            paint(); start();
+        })();
+
         // Init
         updateCartUI();
+
+        // ── Shared chrome: side panel, light/dark theme, announcement bar, cart button ──
+        (function () {
+            var root = document.documentElement;
+            var onHome = !!document.getElementById('shop');
+
+            // On the homepage, "index.html#x" links should just scroll
+            if (onHome) document.querySelectorAll('a[href^="index.html#"]').forEach(function (a) {
+                a.setAttribute('href', a.getAttribute('href').replace('index.html', ''));
+            });
+
+            var drawer = document.getElementById('menuDrawer'), overlay = document.getElementById('menuOverlay');
+            function openMenu() {
+                drawer.classList.remove('-translate-x-full'); overlay.classList.remove('opacity-0', 'pointer-events-none');
+                drawer.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden';
+            }
+            window.closeMenu = function () {
+                drawer.classList.add('-translate-x-full'); overlay.classList.add('opacity-0', 'pointer-events-none');
+                drawer.setAttribute('aria-hidden', 'true'); document.body.style.overflow = '';
+            };
+            document.getElementById('menuBtn').addEventListener('click', openMenu);
+            document.getElementById('menuClose').addEventListener('click', window.closeMenu);
+            overlay.addEventListener('click', window.closeMenu);
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape') window.closeMenu(); });
+            drawer.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', window.closeMenu); });
+
+            // Theme
+            var bLight = document.getElementById('themeLight'), bDark = document.getElementById('themeDark');
+            function paint() {
+                var dark = root.classList.contains('dark');
+                [[bLight, !dark], [bDark, dark]].forEach(function (p) {
+                    p[0].className = 'flex items-center justify-center gap-2 py-3 rounded-xl border text-sm font-semibold transition-colors ' +
+                        (p[1] ? 'bg-white text-black border-white' : 'bg-black text-white border-zinc-800 hover:border-zinc-600');
+                });
+            }
+            function setTheme(t) {
+                root.classList.toggle('dark', t === 'dark'); root.classList.toggle('light', t !== 'dark');
+                try { localStorage.setItem('timenonTheme', t); } catch (e) {}
+                paint();
+            }
+            bLight.addEventListener('click', function () { setTheme('light'); });
+            bDark.addEventListener('click', function () { setTheme('dark'); });
+            paint();
+
+            // Cart button: opens the cart on the homepage, otherwise goes to the homepage cart
+            document.getElementById('cartBtn').addEventListener('click', function () {
+                if (typeof toggleCart === 'function') toggleCart(); else window.location.href = 'index.html?cart=1';
+            });
+            if (!onHome) {   // other pages still show how many items are in the cart
+                try {
+                    var n = (JSON.parse(localStorage.getItem('timenonCart')) || []).reduce(function (s, i) { return s + (i.quantity || 0); }, 0);
+                    var c = document.getElementById('cartCount'); if (n > 0) { c.textContent = n; c.classList.remove('hidden'); }
+                } catch (e) {}
+            }
+
+            // Announcement bar
+            var msgs = ['Free delivery in Uyo', 'Free delivery on orders over NGN 100,000', 'Join our WhatsApp community and get a mystery gift 🎁'];
+            var el = document.getElementById('announceText'), k = 0;
+            if (el) setInterval(function () { k = (k + 1) % msgs.length; el.style.opacity = 0; setTimeout(function () { el.textContent = msgs[k]; el.style.opacity = 1; }, 250); }, 4200);
+            if (el) el.style.transition = 'opacity .25s ease';
+        })();
     </script>
+
     <!-- ══════════════════════════════════════════ -->
     <!-- WHATSAPP WIDGET                           -->
     <!-- ══════════════════════════════════════════ -->

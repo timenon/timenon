@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q82M6P5CS6"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-Q82M6P5CS6');
+    </script>
+    <title>Our Story, Philosophy and Ambassadors | Timenon</title>
+    <meta name="description" content="The story behind Timenon, what T.I.M.E.N.O.N. stands for, and how to become a Timenon Ambassador and earn 10% of every order placed with your code.">
+    <link rel="canonical" href="https://www.timenon.org/about.html">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.timenon.org/about.html">
+    <meta property="og:title" content="Our Story, Philosophy and Ambassadors | Timenon">
+    <meta property="og:description" content="The story behind Timenon and how to become a Timenon Ambassador.">
+    <meta property="og:image" content="https://www.timenon.org/assets/images/T1Black.jpg">
+    <script>(function(){try{var t=localStorage.getItem('timenonTheme');document.documentElement.classList.add(t==='dark'?'dark':'light');}catch(e){document.documentElement.classList.add('light');}})();</script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+tailwind.config = {
+  theme: { extend: { colors: (function () {
+    var v = function (n) { return 'rgb(var(--' + n + ') / <alpha-value>)'; };
+    return {
+      black: v('c-black'), white: v('c-white'),
+      zinc: { 50: v('z50'), 100: v('z100'), 200: v('z200'), 300: v('z300'), 400: v('z400'), 500: v('z500'),
+              600: v('z600'), 700: v('z700'), 800: v('z800'), 900: v('z900'), 950: v('z950') },
+      amber: { 400: v('amber4') }, green: { 400: v('green4') }, red: { 400: v('red4') }
+    };
+  })() } }
+};
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        
+        * { font-family: 'Inter', sans-serif; }
+
+        .font-display { font-family: 'Space Grotesk', sans-serif; }
+
+        .noise {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        .letter-card {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .letter-card:hover {
+            transform: translateY(-10px) scale(1.05);
+        }
+
+        .magnetic-btn {
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .magnetic-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px -10px rgba(255,255,255,0.2);
+        }
+
+        .success-modal {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.9);
+            transition: all 0.3s ease;
+        }
+
+        .success-modal.active {
+            opacity: 1;
+            pointer-events: all;
+            transform: scale(1);
+        }
+
+        .ambassador-card:hover { border-color: rgb(var(--z600)); }
+
+        .perk-pill {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgb(var(--z800));
+        }
+
+        .amb-form-input {
+            width: 100%;
+            background: rgb(var(--z900));
+            border: 1px solid rgb(var(--z700));
+            border-radius: 12px;
+            padding: 12px 16px;
+            color: rgb(var(--c-white));
+            font-size: 0.875rem;
+            transition: border-color 0.2s ease;
+            outline: none;
+        }
+
+        .amb-form-input:focus { border-color: rgb(var(--c-white)); }
+
+        .amb-form-input::placeholder { color: rgb(var(--z600)); }
+
+        textarea.amb-form-input { resize: vertical; min-height: 100px; }
+
+        @keyframes pulseRing {
+            0% { box-shadow: 0 0 0 0 rgba(255,255,255,0.15); }
+            70% { box-shadow: 0 0 0 16px rgba(255,255,255,0); }
+            100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+        }
+
+        /* ── Theme: light by default, dark when <html class="dark"> ── */
+        :root {
+            --c-black: 255 255 255; --c-white: 9 9 11;
+            --z50: 9 9 11; --z100: 24 24 27; --z200: 39 39 42; --z300: 63 63 70; --z400: 82 82 91; --z500: 113 113 122;
+            --z600: 161 161 170; --z700: 212 212 216; --z800: 228 228 231; --z900: 244 244 245; --z950: 250 250 250;
+            --amber4: 180 83 9; --green4: 21 128 61; --red4: 185 28 28;
+            color-scheme: light;
+        }
+        html.dark {
+            --c-black: 0 0 0; --c-white: 255 255 255;
+            --z50: 250 250 250; --z100: 244 244 245; --z200: 228 228 231; --z300: 212 212 216; --z400: 161 161 170; --z500: 113 113 122;
+            --z600: 82 82 91; --z700: 63 63 70; --z800: 39 39 42; --z900: 24 24 27; --z950: 9 9 11;
+            --amber4: 251 191 36; --green4: 74 222 128; --red4: 248 113 113;
+            color-scheme: dark;
+        }
+        .scrim { background: rgba(0,0,0,0.78); }
+        .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .menu-label { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgb(var(--z500)); margin: 1.25rem 0 0.25rem; font-weight: 600; }
+        .menu-link { display: block; padding: 0.7rem 0; font-size: 1rem; font-weight: 500; border-bottom: 1px solid rgb(var(--z900)); }
+        .menu-link:hover { color: rgb(var(--z400)); }
+
+        html { scroll-padding-top: 4.5rem; }
+    </style>
+
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1124329792104824');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1124329792104824&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+</head>
+<body class="bg-black text-white overflow-x-hidden selection:bg-white selection:text-black">
+    <div class="noise"></div>
+    <!-- Ambassador Success Modal -->
+    <div class="success-modal fixed inset-0 z-[60] flex items-center justify-center p-6" id="ambassadorSuccessModal">
+        <div class="absolute inset-0 scrim" onclick="closeAmbassadorModal()"></div>
+        <div class="relative bg-zinc-900 border border-zinc-700 rounded-2xl p-8 max-w-md w-full text-center">
+            <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-white/10 flex items-center justify-center">
+                <i data-lucide="star" class="w-10 h-10 text-white"></i>
+            </div>
+            <h3 class="font-display text-2xl font-bold mb-2">Application Received!</h3>
+            <p class="text-zinc-400 mb-6">Thank you for applying to be a Timenon Ambassador. We'll review your application and send your unique referral code to your email within 48 hours.</p>
+            <div class="bg-zinc-800 rounded-xl p-4 mb-6 text-left space-y-2">
+                <div class="flex items-center gap-2 text-sm">
+                    <i data-lucide="mail" class="w-4 h-4 text-zinc-400"></i>
+                    <span class="text-zinc-400">Check your inbox for your referral code</span>
+                </div>
+                <div class="flex items-center gap-2 text-sm">
+                    <i data-lucide="percent" class="w-4 h-4 text-zinc-400"></i>
+                    <span class="text-zinc-400">Earn 10% of every referred order</span>
+                </div>
+                <div class="flex items-center gap-2 text-sm">
+                    <i data-lucide="zap" class="w-4 h-4 text-zinc-400"></i>
+                    <span class="text-zinc-400">No cap on earnings</span>
+                </div>
+            </div>
+            <button onclick="closeAmbassadorModal()" class="magnetic-btn bg-white text-black px-8 py-3 rounded-full font-semibold w-full">
+                Got It
+            </button>
+        </div>
+    </div>
+
+
+    <!-- Announcement bar -->
+    <div id="announce" class="bg-white text-black text-center text-xs md:text-sm font-medium py-2 px-4">
+        <span id="announceText">Free delivery in Uyo</span>
+    </div>
+    <!-- Header: menu (left) · TIMENON (centre) · cart (right) -->
+    <header id="siteHeader" class="sticky top-0 z-40 bg-black/90 backdrop-blur-md border-b border-zinc-800">
+        <div class="max-w-7xl mx-auto px-4 h-14 md:h-16 grid grid-cols-3 items-center">
+            <div class="flex items-center">
+                <button type="button" id="menuBtn" aria-label="Open menu" class="w-10 h-10 -ml-2 flex items-center justify-center rounded-full hover:bg-zinc-900 transition-colors">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <a href="index.html" class="justify-self-center font-display text-xl md:text-2xl font-bold tracking-tighter">TIMENON</a>
+            <div class="flex items-center justify-end">
+                <button type="button" id="cartBtn" aria-label="Open cart" class="relative w-10 h-10 -mr-2 flex items-center justify-center rounded-full hover:bg-zinc-900 transition-colors">
+                    <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+                    <span id="cartCount" class="absolute top-0 right-0 bg-white text-black text-[10px] font-bold rounded-full min-w-[18px] h-[18px] px-1 items-center justify-center flex hidden">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Side panel -->
+    <div id="menuOverlay" class="fixed inset-0 z-[1002] scrim opacity-0 pointer-events-none transition-opacity duration-300"></div>
+    <aside id="menuDrawer" aria-hidden="true" class="fixed top-0 left-0 h-full w-[86%] max-w-sm bg-black border-r border-zinc-800 z-[1003] -translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="flex items-center justify-between px-5 h-14 border-b border-zinc-800 flex-shrink-0">
+            <span class="font-display text-xl font-bold tracking-tighter">TIMENON</span>
+            <button type="button" id="menuClose" aria-label="Close menu" class="w-10 h-10 -mr-2 flex items-center justify-center rounded-full hover:bg-zinc-900 transition-colors"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <nav class="flex-1 overflow-y-auto px-5 pb-4">
+            <p class="menu-label">Shop</p>
+            <a class="menu-link" href="index.html#shop" data-filter="all">All products</a>
+            <a class="menu-link" href="index.html#shop" data-filter="hoodies">Hoodies</a>
+            <a class="menu-link" href="index.html#shop" data-filter="caps">Caps</a>
+            <a class="menu-link" href="index.html#gallery">Community gallery</a>
+            <a class="menu-link" href="index.html#reviews">Reviews</a>
+            <a class="menu-link" href="index.html#faq">FAQ</a>
+            <p class="menu-label">About Timenon</p>
+            <a class="menu-link" href="about.html#story">Our story</a>
+            <a class="menu-link" href="about.html#philosophy">Brand philosophy</a>
+            <a class="menu-link" href="about.html#ambassador">Become an ambassador</a>
+            <p class="menu-label">My account</p>
+            <a class="menu-link" href="cashback.html">My cashback wallet</a>
+            <a class="menu-link" href="dashboard.html">Ambassador dashboard</a>
+            <p class="menu-label">Help</p>
+            <a class="menu-link" href="shipping.html">Shipping</a>
+            <a class="menu-link" href="returns.html">Returns</a>
+            <a class="menu-link" href="https://wa.me/2349014067515?text=Hi%20Timenon!" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+        </nav>
+        <div class="border-t border-zinc-800 p-5 flex-shrink-0">
+            <p class="menu-label" style="margin-top:0">Appearance</p>
+            <div class="grid grid-cols-2 gap-2 mt-2">
+                <button type="button" id="themeLight" class="flex items-center justify-center gap-2 py-3 rounded-xl border text-sm font-semibold transition-colors"><i data-lucide="sun" class="w-4 h-4"></i>Light</button>
+                <button type="button" id="themeDark" class="flex items-center justify-center gap-2 py-3 rounded-xl border text-sm font-semibold transition-colors"><i data-lucide="moon" class="w-4 h-4"></i>Dark</button>
+            </div>
+        </div>
+    </aside>
+
+    <main>
+        <section class="max-w-3xl mx-auto px-4 pt-10 md:pt-14 text-center">
+            <p class="text-zinc-500 text-xs tracking-[0.25em] uppercase mb-2">About Timenon</p>
+            <h1 class="font-display text-3xl md:text-5xl font-bold tracking-tight">Story, philosophy and ambassadors</h1>
+            <div class="flex flex-wrap justify-center gap-2 mt-6">
+                <a href="#story" class="px-4 py-2 rounded-full border border-zinc-800 text-sm font-semibold hover:bg-zinc-900 transition-colors">Our story</a>
+                <a href="#philosophy" class="px-4 py-2 rounded-full border border-zinc-800 text-sm font-semibold hover:bg-zinc-900 transition-colors">Philosophy</a>
+                <a href="#ambassador" class="px-4 py-2 rounded-full border border-zinc-800 text-sm font-semibold hover:bg-zinc-900 transition-colors">Ambassadors</a>
+                <a href="index.html#shop" class="px-4 py-2 rounded-full bg-white text-black text-sm font-semibold hover:opacity-85 transition">Shop</a>
+            </div>
+        </section>
+    <section id="story" class="py-16 md:py-24 px-6 bg-zinc-950">
+        <div class="max-w-4xl mx-auto text-center">
+            <p class="text-zinc-500 text-sm tracking-[0.3em] uppercase mb-6">Our Story</p>
+            <h2 class="font-display text-4xl md:text-6xl font-bold mb-8">From trauma to <span class="text-zinc-500">transformation.</span></h2>
+            <h3 class="font-display text-xl md:text-2xl font-semibold text-zinc-300 mb-6">Not just what you wear. Who you're becoming.</h3>
+            <p class="text-zinc-400 text-lg leading-relaxed max-w-2xl mx-auto">
+                Timenon began with a boy who was bullied in secondary school and felt small. In university, he started designing and wearing hoodies that made him feel like himself. That feeling became a brand. Timenon is still being built, one customer at a time, and you're welcome to be part of it.
+            </p>
+        </div>
+    </section>
+
+    <section id="philosophy" class="py-16 md:py-24 px-6 bg-zinc-950 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-zinc-900/20 via-black to-black"></div>
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="text-center mb-20">
+                <p class="text-zinc-500 text-sm tracking-[0.3em] uppercase mb-4">Brand Philosophy</p>
+                <h2 class="font-display text-4xl md:text-6xl font-bold mb-6">Not just what you wear. <span class="text-zinc-500">Who you're becoming.</span></h2>
+                <p class="text-zinc-400 max-w-2xl mx-auto text-lg">Timenon started with one belief: how you see yourself changes how you move through the world. Every piece is a reminder that you're on a journey and you're not done.</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4 mb-16">
+                <div class="letter-card bg-zinc-900/50 border border-zinc-800 p-6 rounded-xl text-center group cursor-pointer"><div class="font-display text-4xl font-bold mb-2 group-hover:text-zinc-300 transition-colors">T</div><div class="text-xs text-zinc-500 uppercase tracking-wider">Trauma</div></div>
+                <div class="letter-card bg-zinc-900/50 border border-zinc-800 p-6 rounded-xl text-center group cursor-pointer" style="transition-delay:100ms"><div class="font-display text-4xl font-bold mb-2 group-hover:text-zinc-300 transition-colors">I</div><div class="text-xs text-zinc-500 uppercase tracking-wider">Intention</div></div>
+                <div class="letter-card bg-zinc-900/50 border border-zinc-800 p-6 rounded-xl text-center group cursor-pointer" style="transition-delay:200ms"><div class="font-display text-4xl font-bold mb-2 group-hover:text-zinc-300 transition-colors">M</div><div class="text-xs text-zinc-500 uppercase tracking-wider">Mastery</div></div>
+                <div class="letter-card bg-zinc-900/50 border border-zinc-800 p-6 rounded-xl text-center group cursor-pointer" style="transition-delay:300ms"><div class="font-display text-4xl font-bold mb-2 group-hover:text-zinc-300 transition-colors">E</div><div class="text-xs text-zinc-500 uppercase tracking-wider">Excellence</div></div>
+                <div class="letter-card bg-zinc-900/50 border border-zinc-800 p-6 rounded-xl text-center group cursor-pointer" style="transition-delay:400ms"><div class="font-display text-4xl font-bold mb-2 group-hover:text-zinc-300 transition-colors">N</div><div class="text-xs text-zinc-500 uppercase tracking-wider">Neophytism</div></div>
+                <div class="letter-card bg-zinc-900/50 border border-zinc-800 p-6 rounded-xl text-center group cursor-pointer" style="transition-delay:500ms"><div class="font-display text-4xl font-bold mb-2 group-hover:text-zinc-300 transition-colors">O</div><div class="text-xs text-zinc-500 uppercase tracking-wider">Optimism</div></div>
+                <div class="letter-card bg-zinc-900/50 border border-zinc-800 p-6 rounded-xl text-center group cursor-pointer" style="transition-delay:600ms"><div class="font-display text-4xl font-bold mb-2 group-hover:text-zinc-300 transition-colors">N</div><div class="text-xs text-zinc-500 uppercase tracking-wider">Narcissism</div></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ambassador" class="py-16 md:py-24 px-6 bg-zinc-950 relative overflow-hidden">
+        <!-- Ambient glow -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-white/[0.02] rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto relative z-10">
+            <!-- Header -->
+            <div class="text-center mb-20">
+                <p class="text-zinc-500 text-sm tracking-[0.3em] uppercase mb-4">Timenon Ambassador Program</p>
+                <h2 class="font-display text-4xl md:text-6xl font-bold mb-6">
+                    Wear it. Share it.<br>
+                    <span class="text-zinc-500">Earn.</span>
+                </h2>
+                <p class="text-zinc-400 max-w-2xl mx-auto text-lg leading-relaxed">
+                    Apply to become a Timenon Ambassador. Get your own code and earn <span class="text-white font-semibold">10% of every order</span> placed with it. Shoppers who use your code get 10% cashback on their next order.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12 items-start">
+
+                <!-- Left: How it works + perks -->
+                <div class="space-y-8">
+                    <!-- How it works -->
+                    <div>
+                        <h3 class="font-display text-2xl font-bold mb-6">How It Works</h3>
+                        <div class="space-y-5">
+                            <div class="flex gap-4 items-start">
+                                <div class="w-10 h-10 rounded-xl bg-white/5 border border-zinc-800 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <span class="font-display font-bold text-sm text-zinc-300">01</span>
+                                </div>
+                                <div>
+                                    <p class="font-semibold mb-1">Apply Below</p>
+                                    <p class="text-zinc-500 text-sm leading-relaxed">Fill out the ambassador form with your details and social media handle.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 items-start">
+                                <div class="w-10 h-10 rounded-xl bg-white/5 border border-zinc-800 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <span class="font-display font-bold text-sm text-zinc-300">02</span>
+                                </div>
+                                <div>
+                                    <p class="font-semibold mb-1">Receive Your Unique Code</p>
+                                    <p class="text-zinc-500 text-sm leading-relaxed">We'll email you a personal referral code (e.g. TIMENON-YOURNAME) within 48 hours.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 items-start">
+                                <div class="w-10 h-10 rounded-xl bg-white/5 border border-zinc-800 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <span class="font-display font-bold text-sm text-zinc-300">03</span>
+                                </div>
+                                <div>
+                                    <p class="font-semibold mb-1">Share & Earn</p>
+                                    <p class="text-zinc-500 text-sm leading-relaxed">Every purchase made with your code puts 10% of that order value directly in your pocket.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 items-start">
+                                <div class="w-10 h-10 rounded-xl bg-white/5 border border-zinc-800 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <span class="font-display font-bold text-sm text-zinc-300">04</span>
+                                </div>
+                                <div>
+                                    <p class="font-semibold mb-1">Get Paid</p>
+                                    <p class="text-zinc-500 text-sm leading-relaxed">Earnings are tracked on your dashboard. Request a withdrawal on the 10th of every month. No minimums, no nonsense.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Perks grid -->
+                    <div>
+                        <h3 class="font-display text-xl font-bold mb-4">What You Get</h3>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="perk-pill rounded-xl p-4 flex items-start gap-3">
+                                <i data-lucide="percent" class="w-5 h-5 text-white flex-shrink-0 mt-0.5"></i>
+                                <div>
+                                    <p class="font-semibold text-sm">10% Per Referral</p>
+                                    <p class="text-zinc-500 text-xs mt-0.5">Of every referred order</p>
+                                </div>
+                            </div>
+                            <div class="perk-pill rounded-xl p-4 flex items-start gap-3">
+                                <i data-lucide="infinity" class="w-5 h-5 text-white flex-shrink-0 mt-0.5"></i>
+                                <div>
+                                    <p class="font-semibold text-sm">No Earnings Cap</p>
+                                    <p class="text-zinc-500 text-xs mt-0.5">Refer as many as you want</p>
+                                </div>
+                            </div>
+                            <div class="perk-pill rounded-xl p-4 flex items-start gap-3">
+                                <i data-lucide="users" class="w-5 h-5 text-white flex-shrink-0 mt-0.5"></i>
+                                <div>
+                                    <p class="font-semibold text-sm">Community Status</p>
+                                    <p class="text-zinc-500 text-xs mt-0.5">Official Timenon Ambassador</p>
+                                </div>
+                            </div>
+                            <div class="perk-pill rounded-xl p-4 flex items-start gap-3">
+                                <i data-lucide="tag" class="w-5 h-5 text-white flex-shrink-0 mt-0.5"></i>
+                                <div>
+                                    <p class="font-semibold text-sm">Early Access</p>
+                                    <p class="text-zinc-500 text-xs mt-0.5">New drops before anyone else</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cashback note -->
+                    <div class="bg-amber-500/5 border border-amber-500/20 rounded-xl p-5">
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="gift" class="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5"></i>
+                            <div>
+                                <p class="font-semibold text-amber-400 text-sm mb-1">Shoppers get 10% Cashback Too</p>
+                                <p class="text-zinc-500 text-sm leading-relaxed">When a customer uses a valid ambassador code at checkout, they earn 10% cashback credit redeemable on their next Timenon order—making your code even more attractive to share.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Application Form -->
+                <div class="reveal" style="transition-delay:150ms">
+                    <div class="ambassador-card rounded-2xl p-8">
+                        <div class="mb-6">
+                            <h3 class="font-display text-2xl font-bold mb-2">Apply to Be an Ambassador</h3>
+                            <p class="text-zinc-500 text-sm">We review every application personally. Expect a response within 48 hours.</p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-xs text-zinc-500 uppercase tracking-wider mb-2">Full Name *</label>
+                                <input type="text" id="ambName" placeholder="Your full name" class="amb-form-input">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-zinc-500 uppercase tracking-wider mb-2">Email Address *</label>
+                                <input type="email" id="ambEmail" placeholder="your@email.com" class="amb-form-input">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-zinc-500 uppercase tracking-wider mb-2">Social Media Handle *</label>
+                                <div class="relative">
+                                    <span class="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500 text-sm">@</span>
+                                    <input type="text" id="ambHandle" placeholder="yourhandle" class="amb-form-input" style="padding-left:2rem;">
+                                </div>
+                                <p class="text-zinc-600 text-xs mt-1">Instagram, Twitter/X, TikTok — whichever is your main platform</p>
+                            </div>
+                            <div>
+                                <label class="block text-xs text-zinc-500 uppercase tracking-wider mb-2">Platform *</label>
+                                <select id="ambPlatform" class="amb-form-input" style="appearance:none; cursor:pointer;">
+                                    <option value="" disabled selected style="color:#52525b;">Select your main platform</option>
+                                    <option value="instagram">Instagram</option>
+                                    <option value="twitter">Twitter / X</option>
+                                    <option value="tiktok">TikTok</option>
+                                    <option value="youtube">YouTube</option>
+                                    <option value="facebook">Facebook</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs text-zinc-500 uppercase tracking-wider mb-2">Tell Us About Yourself *</label>
+                                <textarea id="ambBio" placeholder="Why do you want to be a Timenon Ambassador? Tell us about your audience, your style, and how you embody the Timenon mindset..." class="amb-form-input"></textarea>
+                            </div>
+
+                            <!-- Agreement -->
+                            <div class="bg-zinc-900 rounded-xl p-4 text-xs text-zinc-500 leading-relaxed border border-zinc-800">
+                                By submitting this form, you agree that Timenon will review your application and contact you at the email provided. Your unique referral code will be emailed to you upon approval. Referral earnings (10% per referred order) can be withdrawn on the 10th of every month from your ambassador dashboard, where you sign in with a code we email you.</div>
+
+                            <button onclick="submitAmbassadorForm()" class="pulse-ring w-full bg-white text-black py-4 rounded-full font-semibold flex items-center justify-center gap-2 hover:bg-zinc-100 transition-colors mt-2">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                Submit Application
+                            </button>
+                        </div>
+
+                        <!-- Already an ambassador -->
+                        <div class="mt-6 pt-6 border-t border-zinc-800 text-center">
+                            <p class="text-zinc-600 text-sm mb-3">Already an ambassador?</p>
+                            <a href="dashboard.html" class="magnetic-btn inline-flex items-center gap-2 bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-white px-6 py-3 rounded-full text-sm font-semibold transition-all">
+                                <i data-lucide="bar-chart-2" class="w-4 h-4"></i>
+                                View My Dashboard
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-zinc-800 bg-black mt-4">
+        <div class="max-w-7xl mx-auto px-4 py-12">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-10">
+                <div class="col-span-2">
+                    <h3 class="font-display text-2xl font-bold tracking-tighter mb-3">TIMENON</h3>
+                    <p class="text-zinc-400 text-sm max-w-xs">A confidence brand. Built one customer at a time.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-3 text-sm">Shop</h4>
+                    <ul class="space-y-2 text-zinc-400 text-sm">
+                        <li><a href="index.html#shop" class="hover:text-white transition-colors">All products</a></li>
+                        <li><a href="index.html#gallery" class="hover:text-white transition-colors">Community</a></li>
+                        <li><a href="about.html" class="hover:text-white transition-colors">Our story</a></li>
+                        <li><a href="about.html#ambassador" class="hover:text-white transition-colors">Ambassadors</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-3 text-sm">Help</h4>
+                    <ul class="space-y-2 text-zinc-400 text-sm">
+                        <li><a href="shipping.html" class="hover:text-white transition-colors">Shipping</a></li>
+                        <li><a href="returns.html" class="hover:text-white transition-colors">Returns</a></li>
+                        <li><a href="cashback.html" class="hover:text-white transition-colors">My cashback wallet</a></li>
+                        <li><a href="https://wa.me/2349014067515?text=Hi%20Timenon!" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">WhatsApp</a></li>
+                        <li><a href="mailto:timenontheconfidencebrand@gmail.com" class="hover:text-white transition-colors">Email us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-zinc-800 pt-6 flex flex-col md:flex-row justify-between items-center gap-3 text-zinc-500 text-xs">
+                <p>2026 Timenon. All rights reserved.</p>
+                <div class="flex gap-5">
+                    <a href="privacy.html" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="terms.html" class="hover:text-white transition-colors">Terms of Service</a>
+                    <a href="https://linktr.ee/timenon" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Linktree</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // ════════════════════════════════════════
+        // AMBASSADOR FORM SUBMISSION
+        // ════════════════════════════════════════
+        function submitAmbassadorForm() {
+            const name     = document.getElementById('ambName').value.trim();
+            const email    = document.getElementById('ambEmail').value.trim();
+            const handle   = document.getElementById('ambHandle').value.trim();
+            const platform = document.getElementById('ambPlatform').value;
+            const bio      = document.getElementById('ambBio').value.trim();
+
+            if (!name)     { alert('Please enter your full name.');         document.getElementById('ambName').focus();     return; }
+            if (!email)    { alert('Please enter your email address.');     document.getElementById('ambEmail').focus();    return; }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { alert('Please enter a valid email address.'); document.getElementById('ambEmail').focus(); return; }
+            if (!handle)   { alert('Please enter your social media handle.'); document.getElementById('ambHandle').focus(); return; }
+            if (!platform) { alert('Please select your main platform.');    document.getElementById('ambPlatform').focus(); return; }
+            if (!bio)      { alert('Please tell us about yourself.');       document.getElementById('ambBio').focus();      return; }
+
+            // Build mailto link — this opens the user's mail client pre-filled
+            const subject = encodeURIComponent(`Ambassador Application — ${name} (@${handle})`);
+            const body = encodeURIComponent(
+`New Timenon Ambassador Application
+
+Name: ${name}
+Email: ${email}
+Handle: @${handle}
+Platform: ${platform}
+
+About:
+${bio}
+
+---
+Submitted via timenon.com Ambassador Form`
+            );
+            const mailtoLink = `mailto:timenontheconfidencebrand@gmail.com?subject=${subject}&body=${body}`;
+
+            // Open the mailto
+            window.location.href = mailtoLink;
+
+            // Show confirmation after a short delay (mailto may navigate away briefly)
+            setTimeout(() => {
+                document.getElementById('ambassadorSuccessModal').classList.add('active');
+                // Clear form
+                document.getElementById('ambName').value     = '';
+                document.getElementById('ambEmail').value    = '';
+                document.getElementById('ambHandle').value   = '';
+                document.getElementById('ambPlatform').value = '';
+                document.getElementById('ambBio').value      = '';
+                lucide.createIcons();
+            }, 800);
+        }
+
+        function closeAmbassadorModal() { document.getElementById('ambassadorSuccessModal').classList.remove('active'); }
+
+
+
+        // ── Shared chrome: side panel, light/dark theme, announcement bar, cart button ──
+        (function () {
+            var root = document.documentElement;
+            var onHome = !!document.getElementById('shop');
+
+            // On the homepage, "index.html#x" links should just scroll
+            if (onHome) document.querySelectorAll('a[href^="index.html#"]').forEach(function (a) {
+                a.setAttribute('href', a.getAttribute('href').replace('index.html', ''));
+            });
+
+            var drawer = document.getElementById('menuDrawer'), overlay = document.getElementById('menuOverlay');
+            function openMenu() {
+                drawer.classList.remove('-translate-x-full'); overlay.classList.remove('opacity-0', 'pointer-events-none');
+                drawer.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden';
+            }
+            window.closeMenu = function () {
+                drawer.classList.add('-translate-x-full'); overlay.classList.add('opacity-0', 'pointer-events-none');
+                drawer.setAttribute('aria-hidden', 'true'); document.body.style.overflow = '';
+            };
+            document.getElementById('menuBtn').addEventListener('click', openMenu);
+            document.getElementById('menuClose').addEventListener('click', window.closeMenu);
+            overlay.addEventListener('click', window.closeMenu);
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape') window.closeMenu(); });
+            drawer.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', window.closeMenu); });
+
+            // Theme
+            var bLight = document.getElementById('themeLight'), bDark = document.getElementById('themeDark');
+            function paint() {
+                var dark = root.classList.contains('dark');
+                [[bLight, !dark], [bDark, dark]].forEach(function (p) {
+                    p[0].className = 'flex items-center justify-center gap-2 py-3 rounded-xl border text-sm font-semibold transition-colors ' +
+                        (p[1] ? 'bg-white text-black border-white' : 'bg-black text-white border-zinc-800 hover:border-zinc-600');
+                });
+            }
+            function setTheme(t) {
+                root.classList.toggle('dark', t === 'dark'); root.classList.toggle('light', t !== 'dark');
+                try { localStorage.setItem('timenonTheme', t); } catch (e) {}
+                paint();
+            }
+            bLight.addEventListener('click', function () { setTheme('light'); });
+            bDark.addEventListener('click', function () { setTheme('dark'); });
+            paint();
+
+            // Cart button: opens the cart on the homepage, otherwise goes to the homepage cart
+            document.getElementById('cartBtn').addEventListener('click', function () {
+                if (typeof toggleCart === 'function') toggleCart(); else window.location.href = 'index.html?cart=1';
+            });
+            if (!onHome) {   // other pages still show how many items are in the cart
+                try {
+                    var n = (JSON.parse(localStorage.getItem('timenonCart')) || []).reduce(function (s, i) { return s + (i.quantity || 0); }, 0);
+                    var c = document.getElementById('cartCount'); if (n > 0) { c.textContent = n; c.classList.remove('hidden'); }
+                } catch (e) {}
+            }
+
+            // Announcement bar
+            var msgs = ['Free delivery in Uyo', 'Free delivery on orders over NGN 100,000', 'Join our WhatsApp community and get a mystery gift 🎁'];
+            var el = document.getElementById('announceText'), k = 0;
+            if (el) setInterval(function () { k = (k + 1) % msgs.length; el.style.opacity = 0; setTimeout(function () { el.textContent = msgs[k]; el.style.opacity = 1; }, 250); }, 4200);
+            if (el) el.style.transition = 'opacity .25s ease';
+        })();
+
+    </script>
+</body>
+</html>
